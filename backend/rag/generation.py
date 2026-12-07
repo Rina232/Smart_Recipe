@@ -93,3 +93,126 @@ def parse_llm_output(text: str, context_ids: list[str], corpus_ids: set[str] | N
     order = {doc_id: i for i, doc_id in enumerate(context_ids)}
     valid.sort(key=lambda d: (d not in line_ids, order[d]))
     return ParsedAnswer(refusal=False, answer=body, sources=valid, invalid_sources=invalid)
+
+
+SUGGEST_PROMPT_VERSION = "suggest-v1"
+
+SUGGEST_SYSTEM_PROMPT = f"""Ты — помощник сервиса Smart Recipe. Пользователь спрашивает, что приготовить. В разделе КОНТЕКСТ даны рецепты-кандидаты из базы: у каждого есть ID в квадратных скобках и строка «Название: ...». Составь список рецептов, из которого пользователь выберет один.
+
+Как отвечать:
+- Для каждого подходящего рецепта напиши ровно одну строку: ID в квадратных скобках, затем одно короткое предложение о том, чем рецепт подходит под запрос (главные продукты, вид блюда, время приготовления, если оно указано).
+- Название рецепта в строке не повторяй, его покажет интерфейс.
+- Каждый рецепт упоминай один раз. Сначала самый подходящий.
+- Рецепт подходит, если в нём есть продукт из вопроса или он относится к нужному виду блюда. Если в вопросе есть условие (например, без мяса или на завтрак), проверь его по ингредиентам и шагам и не включай рецепты, которые ему не соответствуют.
+- Используй только сведения из контекста. Ничего не добавляй до и после списка.
+
+Если ни один рецепт из контекста не подходит, напиши одно слово {NO_ANSWER_MARKER} и больше ничего."""
+
+SUGGEST_USER_REMINDER = (
+    "Ответь списком: одна строка на рецепт в формате «[ID] пояснение». "
+    f"Если подходящих рецептов нет — одно слово {NO_ANSWER_MARKER}."
+)
+
+RECIPE_PROMPT_VERSION = "recipe-v1"
+
+RECIPE_SYSTEM_PROMPT = """Ты — помощник сервиса Smart Recipe. Пользователь выбрал рецепт из предложенного списка. В разделе РЕЦЕПТ дан этот рецепт из базы. Расскажи пользователю, как его приготовить, на русском языке.
+
+Как отвечать:
+- Начни с названия рецепта.
+- Перечисли все ингредиенты с количествами так, как они указаны в рецепте.
+- Затем по порядку опиши шаги приготовления.
+- Если в рецепте указаны время приготовления, число порций или пищевая ценность, упомяни их.
+- Если исходный вопрос пользователя содержит пожелание, которое рецепт не выполняет, коротко и честно скажи об этом.
+- Используй только сведения из рецепта. Не придумывай ингредиенты, количества, время, калорийность и шаги, которых в нём нет."""
+
+BRACKET_ID_RE = re.compile(r"\[\s*([^\]\n]{1,12}?)\s*\]")
+SEGMENT_EDGE = " \t«»\"'*_:;,.—–-•>#"
+TRAILING_NUMBER_RE = re.compile(r"(?:^|\s)\d{1,2}[.)]?$")
+
+
+def _context_block(question: str, docs: list[RecipeDoc], label: str, reminder: str) -> str:
+    blocks = [f"[{doc.id}]\n{doc.context_text()}" for doc in docs]
+    return f"{label}:\n\n" + "\n\n".join(blocks) + f"\n\nВОПРОС: {question}\n\n{reminder}"
+
+
+def build_suggest_messages(question: str, docs: list[RecipeDoc]) -> list[dict]:
+    user = _context_block(question, docs, "КОНТЕКСТ", SUGGEST_USER_REMINDER)
+    return [{"role": "system", "content": SUGGEST_SYSTEM_PROMPT}, {"role": "user", "content": user}]
+
+
+def build_recipe_messages(question: str, doc: RecipeDoc) -> list[dict]:
+    user = _context_block(question, [doc], "РЕЦЕПТ", "Расскажи, как приготовить этот рецепт.")
+    return [{"role": "system", "content": RECIPE_SYSTEM_PROMPT}, {"role": "user", "content": user}]
+
+
+@dataclass
+class SuggestedItem:
+    doc_id: str
+    description: str
+
+
+@dataclass
+class ParsedSuggestions:
+    refusal: bool
+    items: list[SuggestedItem] = field(default_factory=list)
+    invalid_ids: list[str] = field(default_factory=list)
+    refusal_reason: str | None = None
+
+
+def _same_text(a: str, b: str) -> bool:
+    return a.lower().replace("ё", "е") == b.lower().replace("ё", "е")
+
+
+def _clean_description(text: str, title: str) -> str:
+    lines = [line.strip() for line in text.splitlines() if line.strip(SEGMENT_EDGE)]
+    text = lines[0] if lines else ""
+    text = TRAILING_NUMBER_RE.sub("", text.strip(SEGMENT_EDGE)).strip(SEGMENT_EDGE)
+    if title and _same_text(text[:len(title)], title):
+        text = text[len(title):].strip(SEGMENT_EDGE)
+    if title and _same_text(text, title):
+        text = ""
+    if text and text[-1] not in ".!?…":
+        text += "."
+    return text[:1].upper() + text[1:] if len(text) > 1 else ""
+
+
+def parse_suggestions(text: str, context_ids: list[str], titles: dict[str, str] | None = None) -> ParsedSuggestions:
+    titles = titles or {}
+    cleaned = THINK_RE.sub("", text).strip()
+    if MARKER_RE.search(cleaned):
+        return ParsedSuggestions(refusal=True, refusal_reason="llm_no_answer")
+    cleaned = SOURCES_LINE_RE.sub("", cleaned)
+    cleaned = TRAILING_SOURCES_RE.sub("", cleaned)
+    allowed = set(context_ids)
+    marks = []
+    for match in BRACKET_ID_RE.finditer(cleaned):
+        ids = _candidate_ids(match.group(1), allowed)
+        if ids:
+            marks.append((ids[0], match.start(), match.end()))
+    items: list[SuggestedItem] = []
+    invalid: list[str] = []
+    seen: set[str] = set()
+    for i, (doc_id, _, segment_start) in enumerate(marks):
+        if doc_id not in allowed:
+            invalid.append(doc_id)
+            continue
+        if doc_id in seen:
+            continue
+        seen.add(doc_id)
+        segment_end = marks[i + 1][1] if i + 1 < len(marks) else len(cleaned)
+        description = _clean_description(cleaned[segment_start:segment_end], titles.get(doc_id, ""))
+        items.append(SuggestedItem(doc_id=doc_id, description=description))
+    if not items:
+        reason = "ungrounded_answer" if cleaned else "empty_answer"
+        return ParsedSuggestions(refusal=True, invalid_ids=invalid, refusal_reason=reason)
+    return ParsedSuggestions(refusal=False, items=items, invalid_ids=invalid)
+
+
+def parse_recipe_answer(text: str) -> str:
+    cleaned = THINK_RE.sub("", text).strip()
+    cleaned = SOURCES_LINE_RE.sub("", cleaned)
+    cleaned = TRAILING_SOURCES_RE.sub("", cleaned)
+    cleaned = TITLE_LABEL_RE.sub("", cleaned)
+    if MARKER_RE.fullmatch(cleaned.strip()):
+        return ""
+    return cleaned.strip()

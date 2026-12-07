@@ -5,6 +5,7 @@ from pathlib import Path
 RAG_DIR = Path(__file__).resolve().parent
 DATA_DIR = RAG_DIR / "data"
 DEFAULT_CORPUS_PATH = DATA_DIR / "corpus.json"
+DEFAULT_BENCHMARK_CORPUS_PATH = DATA_DIR / "benchmark_corpus.json"
 DEFAULT_QUESTIONS_PATH = DATA_DIR / "benchmark_questions.json"
 DEFAULT_RESULTS_PATH = RAG_DIR / "results" / "benchmark_results.json"
 ENV_FILE = RAG_DIR / ".env"
@@ -15,8 +16,12 @@ DEFAULT_CONTEXT_TOP_K = 3
 DEFAULT_BENCHMARK_K = 5
 DEFAULT_MRR_DEPTH = 10
 MIN_SCORE = 0.0
+DEFAULT_SUGGEST_TOP_K = 3
+DEFAULT_SUGGEST_MIN_RELATIVE_SCORE = 0.5
+DEFAULT_SUGGEST_MIN_COVERAGE = 0.3
 
 REFUSAL_TEXT = "В корпусе рецептов нет достаточной информации для ответа на этот вопрос."
+SUGGEST_INTRO_TEXT = "Вот что можно приготовить. Выберите рецепт, и я расскажу, как его готовить:"
 
 PROVIDERS = ("gigachat", "ollama", "openai")
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
@@ -174,3 +179,23 @@ def get_context_top_k() -> int:
     if value is None or value < 1:
         raise ValueError("RAG_CONTEXT_TOP_K должен быть целым числом >= 1")
     return value
+
+
+@dataclass(frozen=True)
+class SuggestSettings:
+    top_k: int
+    min_relative_score: float
+    min_coverage: float
+
+
+def get_suggest_settings() -> SuggestSettings:
+    load_env_file()
+    top_k = _env_int("RAG_SUGGEST_TOP_K", DEFAULT_SUGGEST_TOP_K)
+    if top_k is None or top_k < 1:
+        raise ValueError("RAG_SUGGEST_TOP_K должен быть целым числом >= 1")
+    relative = _env_float("RAG_SUGGEST_MIN_RELATIVE_SCORE", DEFAULT_SUGGEST_MIN_RELATIVE_SCORE)
+    coverage = _env_float("RAG_SUGGEST_MIN_COVERAGE", DEFAULT_SUGGEST_MIN_COVERAGE)
+    for name, value in (("RAG_SUGGEST_MIN_RELATIVE_SCORE", relative), ("RAG_SUGGEST_MIN_COVERAGE", coverage)):
+        if not 0 <= value <= 1:
+            raise ValueError(f"{name} должен быть в диапазоне [0, 1]")
+    return SuggestSettings(top_k=top_k, min_relative_score=relative, min_coverage=coverage)

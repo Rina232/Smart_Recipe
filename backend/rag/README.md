@@ -20,6 +20,7 @@ rag/
 ├── benchmark.py
 ├── data/
 │   ├── corpus.json
+│   ├── benchmark_corpus.json
 │   └── benchmark_questions.json
 ├── results/
 ├── tests/
@@ -27,7 +28,7 @@ rag/
 └── requirements-rag.txt
 ```
 
-- **`pipeline.py`** — `answer_question(question)` для backend и `retrieve(question, k)` для бенчмарка.
+- **`pipeline.py`** — `answer_question(question)` для backend, `retrieve(question, k)` для бенчмарка и сценарий выбора рецепта: `suggest_recipes(question)` и `answer_with_recipe(question, recipe_id)`.
 - **`bm25.py`** — индекс и ранжирование BM25.
 - **`text.py`**, **`stemmer.py`** — токенизация, стоп-слова, лемматизация через pymorphy3 и запасной стеммер Snowball.
 - **`corpus.py`** — загрузка и проверка корпуса и тестового набора.
@@ -36,7 +37,7 @@ rag/
 - **`config.py`** — параметры и переменные окружения.
 - **`metrics.py`** — Recall@k и MRR.
 - **`benchmark.py`** — бенчмарк, запускается командой `python -m rag.benchmark`.
-- **`data/`** — корпус из 30 рецептов и тестовый набор из 15 вопросов.
+- **`data/`** — корпус приложения из 200 рецептов (`corpus.json`), корпус бенчмарка из 30 рецептов (`benchmark_corpus.json`) и тестовый набор из 15 вопросов.
 - **`results/`** — результаты прогонов бенчмарка в JSON: `benchmark_results.json` — последний прогон (GigaChat), `benchmark_results_qwen.json` — прогон на локальной модели `qwen2.5:7b`.
 
 ## 2. Установка
@@ -121,11 +122,27 @@ RAG_LLM_API_KEY=<ключ>
 | `RAG_LLM_MAX_TOKENS` | `800` | максимальная длина ответа |
 | `RAG_LLM_TIMEOUT` | `600` | время ожидания ответа, секунды |
 | `RAG_CONTEXT_TOP_K` | `3` | сколько найденных рецептов передаётся модели |
+| `RAG_SUGGEST_TOP_K` | `3` | сколько рецептов максимум попадает в список вариантов |
+| `RAG_SUGGEST_MIN_RELATIVE_SCORE` | `0.5` | минимальная оценка кандидата относительно лучшего найденного |
+| `RAG_SUGGEST_MIN_COVERAGE` | `0.3` | минимальная доля термов запроса (по IDF), найденных в рецепте |
 | `RAG_NORMALIZER` | `auto` | `auto`, `pymorphy3`, `stem` или `none` |
 
 Переменные, заданные в PowerShell (`$env:RAG_LLM_MODEL="qwen2.5:7b"`), имеют приоритет над `rag\.env`.
 
 Если модель не настроена или недоступна, `answer_question` завершается ошибкой и backend возвращает код 503. Если BM25 не нашёл ни одного подходящего рецепта, модель не вызывается и сразу возвращается отказ.
+
+### Выбор рецепта из списка
+
+Сценарий в два шага:
+
+```python
+from rag.pipeline import suggest_recipes, answer_with_recipe
+
+variants = suggest_recipes("Что приготовить из курицы и грибов?")
+answer = answer_with_recipe("Что приготовить из курицы и грибов?", variants["options"][0]["id"])
+```
+
+`suggest_recipes` возвращает `{"answer": ..., "options": [{"id", "title", "description", "recipe"}]}`, вариантов от 0 до 3. `answer_with_recipe` возвращает `{"answer", "sources", "recipe"}` — тот же формат, что у `answer_question`. Как отбираются кандидаты, описано в [docs/rag/rag.md](../../docs/rag/rag.md#6-выбор-рецепта-из-списка). `answer_question` и бенчмарк работают по-прежнему.
 
 ## 4. Бенчмарк
 
@@ -151,7 +168,12 @@ RAG_LLM_API_KEY=<ключ>
 
 ## 5. Корпус
 
-Корпус хранится в `data/corpus.json` в кодировке UTF-8. Каждый рецепт — отдельный документ с постоянным ID вида `D01`.
+Корпусов два, оба в кодировке UTF-8:
+
+- `data/corpus.json` — 200 рецептов (`D01`–`D200`), по нему ищет `answer_question`, то есть backend и интерфейс;
+- `data/benchmark_corpus.json` — 30 рецептов (`D01`–`D30`), по нему работает бенчмарк. Тестовый набор размечен именно под эти 30 документов, поэтому при пополнении корпуса приложения метрики не меняются.
+
+Первые 30 документов корпуса приложения совпадают с корпусом бенчмарка; тест `test_app_corpus_extends_benchmark_corpus` следит, чтобы они не разошлись. Каждый рецепт — отдельный документ с постоянным ID вида `D01`.
 
 ```json
 {
@@ -170,12 +192,12 @@ RAG_LLM_API_KEY=<ключ>
 Обязательны только `id`, `title` и хотя бы одно из полей `ingredients`, `steps` или `text`. Документ можно задать и обычным текстом:
 
 ```json
-{"id": "D31", "title": "Название рецепта", "text": "Ингредиенты и шаги приготовления"}
+{"id": "D201", "title": "Название рецепта", "text": "Ингредиенты и шаги приготовления"}
 ```
 
 В индекс попадают название, названия ингредиентов, шаги и `text`. Карточка рецепта для интерфейса строится только из документов со списком ингредиентов. Значения КБЖУ в `nutrition` указываются на порцию и только если они есть в источнике.
 
-После изменения корпуса нужно проверить его и тестовый набор:
+После изменения корпуса бенчмарка нужно проверить его и тестовый набор:
 
 ```powershell
 .\.venv\Scripts\python.exe -m rag.benchmark --no-llm
