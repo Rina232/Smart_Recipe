@@ -216,3 +216,49 @@ def parse_recipe_answer(text: str) -> str:
     if MARKER_RE.fullmatch(cleaned.strip()):
         return ""
     return cleaned.strip()
+
+
+TITLE_PROMPT_VERSION = "title-v1"
+
+TITLE_SYSTEM_PROMPT = """Ты придумываешь названия для чатов сервиса Smart Recipe, где пользователи спрашивают, что приготовить. По первому сообщению пользователя напиши короткое название чата на русском языке.
+
+Правила:
+- От двух до пяти слов, не длиннее 40 символов.
+- Отрази главное: продукты, вид блюда или повод. Например: «Курица с грибами», «Десерт из яблок», «Быстрый завтрак без яиц».
+- Пиши только название: без кавычек, без точки в конце, без слов «Название» и «Чат», без пояснений.
+- Если сообщение не про еду или непонятно, всё равно кратко передай его смысл."""
+
+TITLE_LABEL_PREFIX_RE = re.compile(r"^(?:название(?:\s+чата)?|заголовок|тема)\s*[:—–-]\s*", re.IGNORECASE)
+TITLE_EDGE = " \t«»\"'“”„`*_#.:;,—–-"
+SPACES_RE = re.compile(r"\s+")
+
+
+def build_title_messages(question: str) -> list[dict]:
+    return [
+        {"role": "system", "content": TITLE_SYSTEM_PROMPT},
+        {"role": "user", "content": f"Сообщение пользователя: {question}\n\nНазвание чата:"},
+    ]
+
+
+def shorten(text: str, max_length: int) -> str:
+    text = SPACES_RE.sub(" ", text).strip()
+    if len(text) <= max_length:
+        return text
+    cut = text[:max_length - 1]
+    if " " in cut and not text[max_length - 1].isspace():
+        cut = cut[:cut.rfind(" ")]
+    return cut.rstrip(TITLE_EDGE) + "…"
+
+
+def parse_title(text: str, max_length: int) -> str:
+    cleaned = THINK_RE.sub("", text or "")
+    lines = [line.strip(TITLE_EDGE) for line in cleaned.splitlines()]
+    lines = [line for line in lines if line]
+    if not lines or MARKER_RE.search(lines[0]):
+        return ""
+    title = TITLE_LABEL_PREFIX_RE.sub("", lines[0]).strip(TITLE_EDGE)
+    title = SPACES_RE.sub(" ", title)
+    if not title:
+        return ""
+    title = title[:1].upper() + title[1:]
+    return shorten(title, max_length)

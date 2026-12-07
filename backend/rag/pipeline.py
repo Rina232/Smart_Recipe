@@ -1,3 +1,4 @@
+import logging
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -10,14 +11,19 @@ from .generation import (
     build_messages,
     build_recipe_messages,
     build_suggest_messages,
+    build_title_messages,
     parse_llm_output,
     parse_recipe_answer,
     parse_suggestions,
+    parse_title,
+    shorten,
 )
-from .llm import chat
+from .llm import LLMError, chat
 from .text import Normalizer
 
 LLMCall = Callable[[list[dict]], str]
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -246,3 +252,20 @@ def suggest_recipes(question: str) -> dict:
 
 def answer_with_recipe(question: str, recipe_id: str) -> dict:
     return get_engine().answer_with_recipe(question, recipe_id).to_contract()
+
+
+def fallback_chat_title(question: str, max_length: int = config.CHAT_TITLE_MAX_LENGTH) -> str:
+    title = shorten(question or "", max_length)
+    return title or config.DEFAULT_CHAT_TITLE
+
+
+def generate_chat_title(question: str, llm_call: LLMCall | None = None) -> str:
+    question = (question or "").strip()
+    if not question:
+        return config.DEFAULT_CHAT_TITLE
+    try:
+        raw = (llm_call or chat)(build_title_messages(question))
+    except LLMError:
+        logger.warning("Не удалось получить название чата от LLM, используется начало сообщения", exc_info=True)
+        return fallback_chat_title(question)
+    return parse_title(raw, config.CHAT_TITLE_MAX_LENGTH) or fallback_chat_title(question)

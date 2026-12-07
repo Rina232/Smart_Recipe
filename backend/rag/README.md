@@ -28,7 +28,7 @@ rag/
 └── requirements-rag.txt
 ```
 
-- **`pipeline.py`** — `answer_question(question)` для backend, `retrieve(question, k)` для бенчмарка и сценарий выбора рецепта: `suggest_recipes(question)` и `answer_with_recipe(question, recipe_id)`.
+- **`pipeline.py`** — `answer_question(question)` для backend, `retrieve(question, k)` для бенчмарка сценарий выбора рецепта: `suggest_recipes(question)` и `answer_with_recipe(question, recipe_id)`, название чата: `generate_chat_title(question)`.
 - **`bm25.py`** — индекс и ранжирование BM25.
 - **`text.py`**, **`stemmer.py`** — токенизация, стоп-слова, лемматизация через pymorphy3 и запасной стеммер Snowball.
 - **`corpus.py`** — загрузка и проверка корпуса и тестового набора.
@@ -143,6 +143,16 @@ answer = answer_with_recipe("Что приготовить из курицы и 
 ```
 
 `suggest_recipes` возвращает `{"answer": ..., "options": [{"id", "title", "description", "recipe"}]}`, вариантов от 0 до 3. `answer_with_recipe` возвращает `{"answer", "sources", "recipe"}` — тот же формат, что у `answer_question`. Как отбираются кандидаты, описано в [docs/rag/rag.md](../../docs/rag/rag.md#6-выбор-рецепта-из-списка). `answer_question` и бенчмарк работают по-прежнему.
+
+### Название чата
+
+```python
+from rag.pipeline import generate_chat_title
+
+generate_chat_title("Что я могу приготовить из курицы и помидоров?")
+```
+
+Возвращает короткое название чата не длиннее 60 символов, например `Курица с помидорами`. Если модель недоступна или вернула пустой ответ, функция не завершается ошибкой, а возвращает начало сообщения, обрезанное до 60 символов. Подробнее — в [docs/rag/rag.md](../../docs/rag/rag.md#7-название-чата).
 
 ## 4. Бенчмарк
 

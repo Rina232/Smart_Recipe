@@ -21,6 +21,8 @@ DEFAULT_SUGGEST_MIN_RELATIVE_SCORE = 0.5
 DEFAULT_SUGGEST_MIN_COVERAGE = 0.3
 
 REFUSAL_TEXT = "В корпусе рецептов нет достаточной информации для ответа на этот вопрос."
+DEFAULT_CHAT_TITLE = "Новый чат"
+CHAT_TITLE_MAX_LENGTH = 60
 SUGGEST_INTRO_TEXT = "Вот что можно приготовить. Выберите рецепт, и я расскажу, как его готовить:"
 
 PROVIDERS = ("gigachat", "ollama", "openai")
