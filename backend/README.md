@@ -6,8 +6,7 @@
 
 - Python 3.11 или новее.
 - Git.
-- [Ollama](https://ollama.com) с моделью `qwen2.5:7b` для генерации ответов (или доступ к OpenAI-совместимому API).
-- Около 8 ГБ оперативной памяти для локальной модели.
+- Ключ авторизации GigaChat API для генерации ответов. Вместо GigaChat можно подключить локальную модель через [Ollama](https://ollama.com), см. [rag/README.md](rag/README.md#3-языковая-модель).
 
 Docker, PostgreSQL и Node.js для backend не нужны. Node.js понадобится только для запуска фронтенда.
 
@@ -60,19 +59,19 @@ python -m venv .venv
 
 ## 4. Настройка языковой модели
 
-1. Установить и запустить Ollama.
-2. Скачать модель и создать файл настроек:
+1. Получить ключ авторизации в [личном кабинете GigaChat API](https://developers.sber.ru/studio).
+2. Создать файл настроек и скачать корневой сертификат Минцифры, который нужен для подключения к GigaChat:
 
 ```powershell
-ollama pull qwen2.5:7b
 copy rag\.env.example rag\.env
+Invoke-WebRequest "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" -OutFile rag\russian_trusted_root_ca_pem.crt
 ```
 
-Файл `rag\.env` не попадает в Git. Подключение облачного API и остальные параметры описаны в [rag/README.md](rag/README.md#3-языковая-модель).
+3. Вставить ключ в `rag\.env` после `RAG_LLM_API_KEY=`.
+
+Файл `rag\.env` не попадает в Git. Модели GigaChat, подключение Ollama и остальные параметры описаны в [rag/README.md](rag/README.md#3-языковая-модель).
 
 ## 5. Запуск
-
-Перед запуском сервера приложение Ollama должно быть открыто.
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
@@ -91,7 +90,7 @@ copy rag\.env.example rag\.env
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Запускаются тесты API из `tests/` и тесты пакета `rag` из `rag/tests/`. Тесты API работают с отдельной базой в памяти и подставляют вместо RAG тестовый ответ, поэтому они не обращаются к модели и не затрагивают `smart_recipe.db`. Тесты `rag` используют подставной ответ модели и тоже проходят без Ollama.
+Запускаются тесты API из `tests/` и тесты пакета `rag` из `rag/tests/`. Тесты API работают с отдельной базой в памяти и подставляют вместо RAG тестовый ответ, поэтому они не обращаются к модели и не затрагивают `smart_recipe.db`. Тесты `rag` используют подставной ответ модели и тоже проходят без GigaChat и без сети.
 
 ### 6.2. Бенчмарк
 
@@ -99,7 +98,7 @@ copy rag\.env.example rag\.env
 .\.venv\Scripts\python.exe -m rag.benchmark
 ```
 
-Бенчмарк прогоняет 15 вопросов через настоящий поиск и настоящую модель и выводит Recall@5, MRR, Accuracy и Correct Rejection Rate. Прогон занимает около 20 минут. Для итоговой оценки ответов используется ручной режим:
+Бенчмарк прогоняет 15 вопросов через настоящий поиск и настоящую модель и выводит Recall@5, MRR, Accuracy и Correct Rejection Rate. Через GigaChat прогон занимает меньше минуты, на локальной модели через Ollama — около получаса. Для итоговой оценки ответов используется ручной режим:
 
 ```powershell
 .\.venv\Scripts\python.exe -m rag.benchmark --manual
@@ -185,7 +184,7 @@ $env:SMART_RECIPE_DATABASE_URL="sqlite:///C:/projects/test_smart_recipe.db"
 ## 9. Ограничения
 
 - RAG получает только текущий вопрос, история чата при генерации ответа не учитывается.
-- На процессоре ответ модели занимает 1–2 минуты, весь бенчмарк — около 20 минут.
+- Для ответов нужен доступ в интернет и ключ GigaChat API, каждый запрос расходует токены из пакета. С локальной моделью через Ollama ответ на процессоре занимает 1–2 минуты.
 - Если модель недоступна, запросы `/ask` и `/chats/{chat_id}/messages` возвращают 503, сообщения в историю не сохраняются.
 - В карточке рецепта нет фотографии и КБЖУ: этих данных нет в корпусе.
 - `POST /ask` не сохраняет переписку. Для чата используется `POST /chats/{chat_id}/messages`.

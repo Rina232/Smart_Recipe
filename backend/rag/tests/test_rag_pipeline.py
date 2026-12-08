@@ -16,7 +16,7 @@ except ImportError:
 
 @pytest.fixture(scope="module")
 def engine():
-    return RagEngine(normalizer_mode="stem")
+    return RagEngine(corpus_path=config.DEFAULT_BENCHMARK_CORPUS_PATH, normalizer_mode="stem")
 
 
 def fake_llm(reply):
@@ -43,14 +43,26 @@ def assert_contract(result: dict, corpus_ids: set[str]):
         RagAnswer.model_validate(result)
 
 
-def test_corpus_has_30_documents_with_stable_ids():
-    docs = load_corpus()
+def test_benchmark_corpus_has_30_documents_with_stable_ids():
+    docs = load_corpus(config.DEFAULT_BENCHMARK_CORPUS_PATH)
     assert [d.id for d in docs] == [f"D{i:02d}" for i in range(1, 31)]
     assert all(d.title and d.ingredients and d.steps for d in docs)
 
 
+def test_app_corpus_extends_benchmark_corpus():
+    docs = load_corpus()
+    benchmark_docs = load_corpus(config.DEFAULT_BENCHMARK_CORPUS_PATH)
+    assert [d.id for d in docs] == [f"D{i:02d}" for i in range(1, 201)]
+    assert docs[:30] == benchmark_docs
+    assert all(d.title and d.ingredients and d.steps for d in docs)
+    urls = [d.source["url"] for d in docs]
+    assert len(set(urls)) == len(urls)
+    titles = [d.title.lower() for d in docs]
+    assert len(set(titles)) == len(titles)
+
+
 def test_benchmark_dataset_is_valid():
-    assert validate_benchmark(load_corpus(), load_questions()) == []
+    assert validate_benchmark(load_corpus(config.DEFAULT_BENCHMARK_CORPUS_PATH), load_questions()) == []
 
 
 def test_retrieve_finds_chicken_and_mushrooms(engine):
