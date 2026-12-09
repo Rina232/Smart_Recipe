@@ -1,13 +1,14 @@
-export type Role = 'guest' | 'user' | 'admin';
+import { z } from 'zod';
+
+export const RoleSchema = z.enum(['guest', 'user', 'admin']);
+export type Role = z.infer<typeof RoleSchema>;
 
 export type User = {
-    id: number;
     name: string;
     role: Role;
 }
 
 export const GUEST = {
-    id: -1,
     name: 'Гость',
     role: 'guest',
 } as const satisfies User;

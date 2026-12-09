@@ -24,6 +24,10 @@ export const useUserStore = defineStore('user', {
     },
 
     actions: {
+        loginAsGuest() {
+            this.user = { ...GUEST }
+        },
+
         checkAccess(requiredAccess: Access): boolean {
             switch (requiredAccess) {
                 case Access.Everyone:
