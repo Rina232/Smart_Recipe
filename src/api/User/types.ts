@@ -9,10 +9,26 @@ export const LoginRequestSchema = z.object({
 })
 export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 
+const SINGLE_TYPE_ONLY = /^(?:[a-z]+|[A-Z]+|[0-9]+|[`~!@#$%^&*()_\-+={}[\];:'"<>,.?/]+)$/;
 export const RegisterRequestSchema = z.object({
-    name: z.string(),
-    login: z.string(),
-    password: z.string(),
+    name: z
+        .string()
+        .min(3, 'Имя должно содержать от 3 до 30 символов')
+        .max(30, 'Имя должно содержать от 3 до 30 символов')
+        .regex(/^[\p{L}\s\-']+$/u, 'Имя должно содержать только буквы, пробел, дефис или апостроф'),
+    login: z
+        .string()
+        .min(3, 'Логин должен содержать от 3 до 30 символов')
+        .max(30, 'Имя должен содержать от 3 до 30 символов')
+        .regex(/^[a-zA-Z0-9\-_]+$/, 'Логин должен содержать только латинские буквы, цифры, дефис или подчёркивание'),
+    password: z
+        .string()
+        .min(6, 'Пароль должен содержать от 6 до 30 символов')
+        .max(30, 'Пароль должен содержать от 6 до 30 символов')
+        .regex(/^[a-zA-Z0-9`~!@#$%^&*()_\-+={}[\];:'"<>,.?/]+$/, 'Пароль должен содержать только латинские буквы, цифры или спецсимволы')
+        .refine((val) => !SINGLE_TYPE_ONLY.test(val), {
+            message: 'Используйте хотя бы два типа символов (буквы, цифры, спецсимволы)',
+        }),
 });
 export type RegisterRequest = z.infer<typeof RegisterRequestSchema>;
 

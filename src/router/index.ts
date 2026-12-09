@@ -3,15 +3,15 @@ import { accessGuard } from './guards';
 import { createWebHistory } from 'vue-router';
 import { useUserStore } from '@/stores/user';
 
-import AdminOverview from '@/pages/AdminOverview/AdminOverview.vue';
-import Chat from '@/pages/Chat/Chat.vue';
-import Login from '@/pages/Login/Login.vue';
-import Register from '@/pages/Register/Register.vue';
+import AdminOverview from '@/pages/AdminOverview.vue';
+import Chat from '@/pages/Chat.vue';
+import Login from '@/pages/Login.vue';
+import Register from '@/pages/Register.vue';
 
 import { Access } from './types';
 
 import type { AppRoute } from './types';
-import UserDetails from '@/pages/UserDetails/UserDetails.vue';
+import UserDetails from '@/pages/UserDetails.vue';
 
 const routes: AppRoute[] = [
     {
