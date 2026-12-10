@@ -1,175 +1,205 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import type { ChatHistoryMessage } from '@/types/chat';
-import SidePanel, { type ChatSummary } from '@/components/SidePanel.vue';
-import ChatWindow from '@/components/ChatWindow.vue';
+import { ref, watch, nextTick, onMounted, computed } from 'vue';
+import { useRoute } from 'vue-router';
+import type { RecipeOption } from '@/types/chat';
+import UserMessage from '@/components/UserMessage.vue';
+import LLMMessage from '@/components/LLMMessage.vue';
+import LLMFail from '@/components/LLMFail.vue';
+import RecipeCard from '@/components/RecipeCard.vue';
+import RecipeOptions from '@/components/RecipeOptions.vue';
+import Field from '@/components/Field.vue';
+import { useUserStore } from '@/stores/user';
+import { useUserChats } from '@/composables/useUserChats';
+
+interface Props {
+    chatId?: string | number;
+    disabled?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    chatId: undefined,
+    disabled: false,
+});
 
 const route = useRoute();
-const router = useRouter();
+const userStore = useUserStore();
+const {
+    messages,
+    isSending,
+    loadChatDetails,
+    postMessage,
+    selectRecipeOption,
+} = useUserChats(false);
 
-const isSidebarCollapsed = ref(false);
+const resolvedChatId = computed(() =>
+    String(props.chatId ?? route.params.chatId ?? route.params.id ?? '')
+);
+const isGuest = computed(
+    () => Boolean(userStore.isGuest) || resolvedChatId.value === 'guest'
+);
 
-// Active chat ID comes directly from the /chat/:chatId route param
-const activeChatId = computed(() => String(route.params.chatId ?? ''));
+const chatId = computed(() => String(route.params.chatId ?? ''));
 
-// TODO: Replace with API call to fetch user's chat list
-const chats = ref<ChatSummary[]>([
-    { id: '1', title: 'Как приготовить пасту карбонара?' },
-    { id: '2', title: 'Рецепт классического борща' },
-]);
+const prompt = ref('');
+const feedRef = ref<HTMLElement | null>(null);
 
-// TODO: Replace with API call to load messages for activeChatId
-const messagesByChatId = ref<Record<string, ChatHistoryMessage[]>>({
-    '1': [
-        {
-            sender: 'user',
-            messageId: 1,
-            message: 'Как приготовить пасту карбонара?',
-        },
-        {
-            sender: 'llm',
-            responseType: 'recipe',
-            messageId: 2,
-            name: 'Классическая паста Карбонара',
-            message: [
-                'Классическая римская карбонара готовится без сливок — нежный соус получается за счёт эмульсии из яичных желтков, сыра пекорино и воды от варки пасты.',
-                'Вот проверенный пошаговый рецепт:',
-            ],
-            cookingTime: 20,
-            nutritionalValue: {
-                calorie: 540,
-                protein: 24,
-                fat: 26,
-                carbohydrate: 52,
-            },
-            imageUrl: '/assets/dish-placeholder.png',
-            ingredientList: [
-                { name: 'Спагетти', quantity: 200, unit: 'г', pluralize: false },
-                { name: 'Гуанчале или бекон', quantity: 100, unit: 'г', pluralize: false },
-                { name: 'Яичный желток', quantity: 3, unit: 'шт.', pluralize: false },
-                { name: 'Сыр Пекорино Романо', quantity: 50, unit: 'г', pluralize: false },
-            ],
-        },
-    ],
-    '2': [
-        {
-            sender: 'user',
-            messageId: 1,
-            message: 'Рецепт классического борща',
-        },
-        {
-            sender: 'llm',
-            responseType: 'recipe',
-            messageId: 2,
-            name: 'Классический борщ с говядиной',
-            message: [
-                'Наваристый борщ с насыщенным рубиновым цветом получается, если отдельно пассеровать свёклу с добавлением небольшого количества кислоты.',
-            ],
-            cookingTime: 90,
-            nutritionalValue: {
-                calorie: 110,
-                protein: 7,
-                fat: 5,
-                carbohydrate: 9,
-            },
-            imageUrl: '/assets/dish-placeholder.png',
-            ingredientList: [
-                { name: 'Говядина на кости', quantity: 500, unit: 'г', pluralize: false },
-                { name: 'Свёкла', quantity: 2, unit: 'шт.', pluralize: false },
-                { name: 'Картофель', quantity: 3, unit: 'шт.', pluralize: false },
-                { name: 'Капуста белокочанная', quantity: 300, unit: 'г', pluralize: false },
-            ],
-        },
-    ],
-});
-
-const activeMessages = computed<ChatHistoryMessage[]>(() => {
-    return messagesByChatId.value[activeChatId.value] ?? [];
-});
-
-// --- SidePanel Handlers ---
-
-function toggleSidebar() {
-    isSidebarCollapsed.value = !isSidebarCollapsed.value;
-}
-
-function handleNewChat() {
-    router.push({ name: 'chat-new' });
-}
-
-function handleSelectChat(id: string) {
-    if (id === activeChatId.value) return;
-    router.push({ name: 'chat', params: { chatId: id } });
-    // TODO: Fetch chat history from API for `id`
-}
-
-function handleDeleteChat(id: string) {
-    // TODO: Call API endpoint to delete chat
-    chats.value = chats.value.filter((chat) => chat.id !== id);
-    delete messagesByChatId.value[id];
-
-    if (activeChatId.value === id) {
-        router.push({ name: 'chat-new' });
-    }
-}
-
-// --- ChatWindow Handlers ---
-
-function handleMessageSubmit(prompt: string) {
-    if (!activeChatId.value) return;
-
-    if (!messagesByChatId.value[activeChatId.value]) {
-        messagesByChatId.value[activeChatId.value] = [];
-    }
-
-    messagesByChatId.value[activeChatId.value].push({
-        sender: 'user',
-        messageId: Date.now(),
-        message: prompt,
+function scrollToBottom() {
+    nextTick(() => {
+        if (feedRef.value) {
+            feedRef.value.scrollTop = feedRef.value.scrollHeight;
+        }
     });
+}
 
-    // TODO: Send prompt to LLM API for activeChatId.value and append LLMMessageResponse
+onMounted(() => {
+    loadChatDetails(resolvedChatId.value, isGuest.value);
+    scrollToBottom();
+});
+
+watch([resolvedChatId, isGuest], ([newId, guest]) => {
+    loadChatDetails(newId, guest);
+});
+
+
+watch(
+    () => messages.value.length,
+    () => {
+        scrollToBottom();
+    }
+);
+
+async function handleSubmit() {
+    const trimmed = prompt.value.trim();
+    if (!trimmed || props.disabled || isSending.value) return;
+
+    prompt.value = '';
+    await postMessage(chatId.value, trimmed, isGuest.value);
+}
+
+async function handleSelectOption(option: RecipeOption) {
+    if (props.disabled || isSending.value) return;
+    await selectRecipeOption(chatId.value, option.optionId, option.name, isGuest.value);
 }
 </script>
 
 <template>
-    <div class="chat-layout">
-        <SidePanel
-            :chats="chats"
-            :active-chat-id="activeChatId"
-            :collapsed="isSidebarCollapsed"
-            @toggle-sidebar="toggleSidebar"
-            @new-chat="handleNewChat"
-            @select-chat="handleSelectChat"
-            @delete-chat="handleDeleteChat"
-        />
+    <section class="chat-window" aria-label="Окно чата">
+        <!-- Scrollable message feed -->
+        <div ref="feedRef" class="chat-window__feed">
+            <div class="chat-window__messages">
+                <template v-for="item in messages" :key="`${item.sender}-${item.messageId}`">
+                    <!-- 1. User Message -->
+                    <div
+                        v-if="item.sender === 'user'"
+                        class="chat-window__row chat-window__row--user"
+                    >
+                        <UserMessage :message="item.message" />
+                    </div>
 
-        <main class="chat-layout__main">
-            <ChatWindow
-                :messages="activeMessages"
-                @submit="handleMessageSubmit"
-            />
-        </main>
-    </div>
+                    <!-- 2. LLM Fail Message -->
+                    <div
+                        v-else-if="item.sender === 'llm' && item.responseType === 'fail'"
+                        class="chat-window__row chat-window__row--llm"
+                    >
+                        <LLMFail :message="item.message" />
+                    </div>
+
+                    <!-- 3, 4, 5. LLM Text + RecipeCard or RecipeOptions -->
+                    <div
+                        v-else-if="item.sender === 'llm'"
+                        class="chat-window__row chat-window__row--llm"
+                    >
+                        <LLMMessage v-if="item.message.length" :message="item.message" />
+
+                        <RecipeCard
+                            v-if="item.responseType === 'recipe'"
+                            :recipe="item"
+                        />
+
+                        <RecipeOptions
+                            v-else-if="item.responseType === 'suggestion'"
+                            :options="item.options"
+                            :disabled="disabled || isSending"
+                            @select="handleSelectOption"
+                        />
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Bottom Prompt Input -->
+        <footer class="chat-window__footer">
+            <form class="chat-window__form" @submit.prevent="handleSubmit">
+                <Field
+                    id="chat-prompt-input"
+                    v-model="prompt"
+                    placeholder="Спросите о рецепте или уточните детали..."
+                    trailing-icon="/icons/ui/up-arrow-circle.svg"
+                    @trailing-click="handleSubmit"
+                />
+            </form>
+        </footer>
+    </section>
 </template>
 
 <style scoped lang="scss">
 @use '@/scss/variables' as *;
+@use '@/scss/mixins' as *;
 
-.chat-layout {
+.chat-window {
     display: flex;
-    width: 100vw;
-    height: 100vh;
-    background-color: $color-surface-0;
-    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    background-color: $color-surface-0; // #FAF7F0
 
-    &__main {
+    &__feed {
         display: flex;
-        min-width: 0;
+        min-height: 0;
+        padding: 32px 24px 16px;
         flex: 1;
         flex-direction: column;
-        overflow: hidden;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    &__messages {
+        display: flex;
+        width: 100%;
+        max-width: 760px;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__row {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+
+        &--user {
+            align-items: flex-end;
+        }
+
+        &--llm {
+            align-items: flex-start;
+            gap: 16px;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        width: 100%;
+        padding: 16px 24px 24px;
+        flex-shrink: 0;
+        justify-content: center;
+        background-color: $color-surface-0;
+    }
+
+    &__form {
+        width: 100%;
+        max-width: 760px;
     }
 }
 </style>

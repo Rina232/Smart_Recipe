@@ -10,5 +10,5 @@ export type User = {
 
 export const GUEST = {
     name: 'Гость',
-    role: 'admin',
+    role: 'guest',
 } as const satisfies User;

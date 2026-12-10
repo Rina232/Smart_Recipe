@@ -1,16 +1,13 @@
-import { createMemoryHistory, createRouter } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import { accessGuard } from './guards';
-import { createWebHistory } from 'vue-router';
-import { useUserStore } from '@/stores/user';
+import { Access } from './types';
+import type { AppRoute } from './types';
 
+import MainLayout from '@/layouts/MainLayout.vue';
 import AdminOverview from '@/pages/AdminOverview.vue';
+import UserDetails from '@/pages/UserDetails.vue';
 import Login from '@/pages/Login.vue';
 import Register from '@/pages/Register.vue';
-
-import { Access } from './types';
-
-import type { AppRoute } from './types';
-import UserDetails from '@/pages/UserDetails.vue';
 import ChatNew from '@/pages/ChatNew.vue';
 import Chat from '@/pages/Chat.vue';
 
@@ -32,36 +29,47 @@ const routes: AppRoute[] = [
         },
     },
     {
-        path: '/chat/new',
-        component: ChatNew,
-        name: 'chat-new',
+        path: '/',
+        component: MainLayout,
+        name: 'main-layout',
+        redirect: { name: 'chat-new' },
         meta: {
             access: Access.Everyone,
         },
-    },
-    {
-        path: '/chat/:chatId',
-        component: Chat,
-        name: 'chat',
-        meta: {
-            access: Access.Everyone,
-        },
-    },
-    {
-        path: '/admin/overview',
-        component: AdminOverview,
-        name: 'admin-overview',
-        meta: {
-            access: Access.AdminOnly,
-        },
-    },
-    {
-        path: '/admin/user/:userId',
-        component: UserDetails,
-        name: 'admin-user-view',
-        meta: {
-            access: Access.AdminOnly,
-        },
+        children: [
+            {
+                path: 'chat/new',
+                component: ChatNew,
+                name: 'chat-new',
+                meta: {
+                    access: Access.Everyone,
+                },
+            },
+            {
+                path: 'chat/:chatId',
+                component: Chat,
+                name: 'chat',
+                meta: {
+                    access: Access.Everyone,
+                },
+            },
+            {
+                path: 'admin/overview',
+                component: AdminOverview,
+                name: 'admin-overview',
+                meta: {
+                    access: Access.AdminOnly,
+                },
+            },
+            {
+                path: 'admin/user/:userId',
+                component: UserDetails,
+                name: 'admin-user-view',
+                meta: {
+                    access: Access.AdminOnly,
+                },
+            },
+        ],
     },
 ];
 

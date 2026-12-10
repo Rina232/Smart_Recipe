@@ -1,19 +1,20 @@
 import type { ApiResult } from '../types';
-import { delay, ok } from '@/utils/mockUtils';
+import { delay } from '@/utils/mockUtils';
+import { ok } from '@/utils/mockUtils';
 import type {
-    UsersGlobalResponse,
     GlobalStatsRequest,
     GlobalStatsResponse,
     UserStatsRequest,
     UserStatsResponse,
 } from './types';
+import type { StatResponse } from '@/types/stats';
 import {
     MOCK_USERS_GLOBAL,
     MOCK_GLOBAL_STATS,
     MOCK_USER_STATS,
-} from '@/mock/data'; // Adjust to your mocks file path
+} from '@/mock/data';
 
-export async function getGlobalUserStats(): Promise<ApiResult<UsersGlobalResponse>> {
+export async function getGlobalUserStats(): Promise<ApiResult<StatResponse>> {
     await delay();
     return ok(structuredClone(MOCK_USERS_GLOBAL));
 }

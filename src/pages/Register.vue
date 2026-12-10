@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import DecoIcon from '@/components/DecoIcon.vue'
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { z } from 'zod'
 import Field from '@/components/Field.vue'
 import Button from '@/components/Button.vue'
 import { useUserStore } from '@/stores/user'
-import { register as registerAPI } from '@/api/User/requests'
+import { register as registerAPI } from '@/api'
 import { RegisterRequestSchema } from '@/api/User/types'
 import StrengthIndicator from '@/components/StrengthIndicator.vue'
 
@@ -90,45 +91,59 @@ function loginAsGuest() {
 
 <template>
     <div class="register">
-        <h1 class="register__title">Smart Recipe</h1>
+        <div class="register__bg-deco" aria-hidden="true">
+            <DecoIcon name="apple" class="register__deco register__deco--apple" />
+            <DecoIcon name="chef-hat" class="register__deco register__deco--chef-hat" />
+            <DecoIcon name="bowl-noodles" class="register__deco register__deco--noodles" />
+            <DecoIcon name="bacon" class="register__deco register__deco--bacon" />
+            <DecoIcon name="burger" class="register__deco register__deco--burger" />
+        </div>
+        <div class="register__title-wrap">
+            <DecoIcon name="fish" class="register__deco register__deco--fish" />
+            <h1 class="register__title">Smart Recipe</h1>
+        </div>
 
-        <form class="register__card" novalidate @submit.prevent="onSubmit">
-            <h2 class="register__heading">Создание аккаунта</h2>
+        <div class="register__card-wrap">
+            <DecoIcon name="toast" class="register__deco register__deco--toast" />
+            <form class="register__card" novalidate @submit.prevent="onSubmit">
+                <h2 class="register__heading">Создание аккаунта</h2>
 
-            <div class="register__fields">
-                <Field id="name" v-model="form.name" label="Отображаемое имя" autocomplete="name" :errors="errors.name"
-                    :show-error-icon="shouldShowErrorIcon('name')" @focus="onFieldFocus('name')" @blur="onFieldBlur" />
-                <Field id="login" v-model="form.login" label="Логин" autocomplete="username" :errors="errors.login"
-                    :show-error-icon="shouldShowErrorIcon('login')" @focus="onFieldFocus('login')"
-                    @blur="onFieldBlur" />
-                <div class="register__password-group">
-                    <Field id="password" v-model="form.password" label="Пароль"
-                        :type="showPassword ? 'text' : 'password'" autocomplete="new-password"
-                        :trailing-icon="showPassword ? '/icons/ui/eye-off.svg' : '/icons/ui/eye-on.svg'"
-                        :errors="errors.password" :show-error-icon="shouldShowErrorIcon('password')"
-                        @trailing-click="showPassword = !showPassword" @focus="onFieldFocus('password')"
+                <div class="register__fields">
+                    <Field id="name" v-model="form.name" label="Отображаемое имя" autocomplete="name"
+                        :errors="errors.name" :show-error-icon="shouldShowErrorIcon('name')"
+                        @focus="onFieldFocus('name')" @blur="onFieldBlur" />
+                    <Field id="login" v-model="form.login" label="Логин" autocomplete="username" :errors="errors.login"
+                        :show-error-icon="shouldShowErrorIcon('login')" @focus="onFieldFocus('login')"
                         @blur="onFieldBlur" />
-                    <StrengthIndicator :password="form.password" />
+                    <div class="register__password-group">
+                        <Field id="password" v-model="form.password" label="Пароль"
+                            :type="showPassword ? 'text' : 'password'" autocomplete="new-password"
+                            :trailing-icon="showPassword ? '/icons/ui/eye-off.svg' : '/icons/ui/eye-on.svg'"
+                            :errors="errors.password" :show-error-icon="shouldShowErrorIcon('password')"
+                            @trailing-click="showPassword = !showPassword" @focus="onFieldFocus('password')"
+                            @blur="onFieldBlur" />
+                        <StrengthIndicator :password="form.password" />
+                    </div>
                 </div>
-            </div>
 
-            <div class="register__actions">
-                <Button variant="primary" type="submit" :disabled="isSubmitting">
-                    {{ isSubmitting ? 'Регистрация…' : 'Зарегистрироваться' }}
-                </Button>
+                <div class="register__actions">
+                    <Button variant="primary" type="submit" :disabled="isSubmitting">
+                        {{ isSubmitting ? 'Регистрация…' : 'Зарегистрироваться' }}
+                    </Button>
 
-                <Button variant="secondary" @click="loginAsGuest">
-                    Войти как гость
-                </Button>
-            </div>
+                    <Button variant="secondary" @click="loginAsGuest">
+                        Войти как гость
+                    </Button>
+                </div>
 
-            <span class="register__hint">
-                Уже есть аккаунт?
-                <RouterLink :to="{ name: 'login' }" class="register__link">
-                    Войти
-                </RouterLink>
-            </span>
-        </form>
+                <span class="register__hint">
+                    Уже есть аккаунт?
+                    <RouterLink :to="{ name: 'login' }" class="register__link">
+                        Войти
+                    </RouterLink>
+                </span>
+            </form>
+        </div>
     </div>
 </template>
 
@@ -137,33 +152,107 @@ function loginAsGuest() {
 @use '@/scss/mixins' as *;
 
 .register {
+    position: relative;
     display: flex;
     min-height: 100vh;
     padding: 24px 16px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: $color-surface-0; // #FAF7F0
+    background: linear-gradient(180deg, $color-surface-0 0%, $color-surface-highlight 100%);
+    overflow: hidden;
+
+    &__bg-deco {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    // --- Title + Fish ---
+    &__title-wrap {
+        position: absolute;
+        top: 6.67%;
+        left: 5.56%;
+        z-index: 1;
+    }
 
     &__title {
         @include text-heading-h1;
-        position: fixed;
-        top: 5%;
-        left: 7%;
+        position: relative;
+        z-index: 1;
+        margin: 0;
         color: $color-text-muted;
+        line-height: 58px;
+    }
+
+    // --- Card + Toast ---
+    &__card-wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 500px;
     }
 
     &__card {
+        position: relative;
+        z-index: 1;
         display: flex;
         width: 100%;
-        max-width: 500px;
         padding: 24px 32px;
         flex-direction: column;
-        align-items: stretch;
-        gap: 40px; // Frame 7 из Figma
-        background-color: $color-surface-1; // #FFFDF8
-        border: 2px solid $color-border-main; // #E4D9CC
+        gap: 40px;
+        background-color: $color-surface-1;
+        border: 2px solid $color-border-main;
         border-radius: 12px;
+    }
+
+    // --- Exact Figma Positions ---
+    &__deco {
+        &--fish {
+            // Figma: left 16.4 vs title 80 (-63.6px), top 112.4 vs title 60 (+52.4px)
+            top: 52px;
+            left: -64px;
+            z-index: 0;
+            transform: rotate(7.4deg);
+        }
+
+        &--toast {
+            // Figma: top 150 vs card 223 (-73px), right edge 948 vs card 970 (22px)
+            top: -73px;
+            right: 22px;
+            z-index: 0;
+        }
+
+        &--apple {
+            top: 74%;
+            left: 0.7%;
+            transform: rotate(14.53deg);
+        }
+
+        &--chef-hat {
+            top: 43.7%;
+            left: 17.5%;
+            transform: rotate(-19.07deg);
+        }
+
+        &--noodles {
+            top: 88.3%;
+            left: 26.5%;
+            transform: rotate(6.88deg);
+        }
+
+        &--bacon {
+            top: 25.1%;
+            left: 83.7%;
+            transform: rotate(69.24deg);
+        }
+
+        &--burger {
+            top: 74.7%;
+            left: 76%;
+            transform: rotate(-16.23deg);
+        }
     }
 
     &__heading {

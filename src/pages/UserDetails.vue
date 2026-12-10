@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import type { ChatStatus } from '@/types/chat';
-import SidePanel, { type ChatSummary } from '@/components/SidePanel.vue';
 import Caption from '@/components/Caption.vue';
 import DataTable, {
     type TableColumn,
@@ -12,17 +10,14 @@ import {
     formatFullJoinedDate,
     formatRelativeDateWithCaption,
 } from '@/utils/dateFormat';
+import { useAdminUserDetails } from '@/composables/useAdminUserDetails';
+import { useUserChats } from '@/composables/useUserChats';
 
 const route = useRoute();
 const router = useRouter();
 
 const isSidebarCollapsed = ref(false);
-
-// TODO: Replace with shared chat store or API call
-const sidebarChats = ref<ChatSummary[]>([
-    { id: '1', title: 'Как приготовить пасту карбонара?' },
-    { id: '2', title: 'Рецепт классического борща' },
-]);
+const { sidebarChats, removeChat } = useUserChats(true);
 
 function toggleSidebar() {
     isSidebarCollapsed.value = !isSidebarCollapsed.value;
@@ -36,39 +31,26 @@ function handleSelectChat(id: string) {
     router.push({ name: 'chat', params: { chatId: id } });
 }
 
-function handleDeleteChat(id: string) {
-    sidebarChats.value = sidebarChats.value.filter((chat) => chat.id !== id);
-}
-
 function handleBack() {
     router.push({ name: 'admin-overview' });
 }
 
-// --- User Profile Mock State (TODO: Fetch by route.params.userId) ---
-const userId = computed(() => String(route.params.userId ?? '5'));
+const userId = computed(() => String(route.params.userId ?? '1'));
 
-const user = ref({
-    id: userId.value,
-    username: 'かめりあ',
-    isAdmin: true,
-    joinedAt: new Date(2026, 8, 7, 10, 0),
-    lastSeenAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-    stats: {
-        totalChats: 20,
-        activeChats: 13,
-        totalMessages: 173,
-        periodMessages: 34,
-    },
-});
+const {
+    user,
+    recentActivities,
+    userChats,
+    chatPage,
+    chatPageSize,
+    totalChatsCount,
+} = useAdminUserDetails(userId, 3);
 
 const joinedDateText = computed(() => formatFullJoinedDate(user.value.joinedAt));
 const lastSeenFormatted = computed(() =>
     formatRelativeDateWithCaption(user.value.lastSeenAt)
 );
 
-// --- User Chats Table ---
-const chatPage = ref(1);
-const chatPageSize = 3;
 const chatSort = ref<TableSortState>({ key: null, order: 'off' });
 
 const USER_CHAT_COLUMNS: TableColumn[] = [
@@ -88,79 +70,17 @@ const USER_CHAT_COLUMNS: TableColumn[] = [
     },
 ];
 
-interface UserChatRow extends Record<string, unknown> {
-    id: string;
-    title: string;
-    createdAt: Date;
-    lastActivity: Date;
-    messagesCount: number;
-    status: ChatStatus;
-}
-
-// TODO: Replace with API call to fetch user's chats
-const userChats = ref<UserChatRow[]>([
-    {
-        id: '101',
-        title: 'Идея для ужина',
-        createdAt: new Date(Date.now() - 45 * 60 * 1000),
-        lastActivity: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
-        messagesCount: 19,
-        status: 'deleted',
-    },
-    {
-        id: '102',
-        title: 'Высокопротеиновая диета',
-        createdAt: new Date(Date.now() - 95 * 24 * 60 * 60 * 1000),
-        lastActivity: new Date(Date.now() - 62 * 24 * 60 * 60 * 1000),
-        messagesCount: 78,
-        status: 'active',
-    },
-    {
-        id: '103',
-        title: 'Блюда из тофу',
-        createdAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000),
-        lastActivity: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
-        messagesCount: 7,
-        status: 'active',
-    },
-]);
-
-// --- Recent Activity Feed (TODO: Fetch from API) ---
-interface RecentActivity {
-    id: string;
-    text: string;
-}
-
-const recentActivities = ref<RecentActivity[]>([
-    { id: '1', text: 'Создал чат “Японская еда”' },
-    { id: '2', text: 'Отправил сообщение в “Идеи для ужина”' },
-    { id: '3', text: 'Удалил чат “Блюда из тофу”' },
-    { id: '4', text: 'Выполнил вход' },
-]);
-
 function handleUserChatClick(row: Record<string, unknown>) {
     const chatId = String(row.id ?? '');
     if (!chatId) return;
-    // TODO: Navigate to admin chat inspection view if available
 }
 </script>
 
 <template>
     <div class="user-details-layout">
-        <SidePanel
-            :chats="sidebarChats"
-            :active-chat-id="null"
-            :collapsed="isSidebarCollapsed"
-            @toggle-sidebar="toggleSidebar"
-            @new-chat="handleNewChat"
-            @select-chat="handleSelectChat"
-            @delete-chat="handleDeleteChat"
-        />
-
         <main class="user-details-layout__main">
             <section class="user-details" aria-label="Профиль пользователя">
                 <div class="user-details__container">
-                    <!-- Top Header -->
                     <header class="user-details__header">
                         <button
                             type="button"
@@ -196,7 +116,6 @@ function handleUserChatClick(row: Record<string, unknown>) {
                         </div>
                     </header>
 
-                    <!-- Summary Stats Bar -->
                     <div class="user-details__stats-card">
                         <div class="user-details__stat-item">
                             <span class="user-details__stat-label">Всего чатов</span>
@@ -235,9 +154,7 @@ function handleUserChatClick(row: Record<string, unknown>) {
                         </div>
                     </div>
 
-                    <!-- Bottom Two-Column Content -->
                     <div class="user-details__content">
-                        <!-- Left: Chats Table -->
                         <div class="user-details__chats-section">
                             <h2 class="user-details__section-title">Чаты</h2>
 
@@ -246,16 +163,14 @@ function handleUserChatClick(row: Record<string, unknown>) {
                                 v-model:sort="chatSort"
                                 :columns="USER_CHAT_COLUMNS"
                                 :rows="userChats"
-                                :total-items="user.stats.totalChats"
+                                :total-items="totalChatsCount"
                                 :page-size="chatPageSize"
                                 @row-click="handleUserChatClick"
                             />
                         </div>
 
-                        <!-- Vertical Divider -->
                         <div class="user-details__vertical-divider" aria-hidden="true" />
 
-                        <!-- Right: Recent Activity -->
                         <div class="user-details__activity-section">
                             <h2 class="user-details__section-title">Последняя активность</h2>
                             <ul class="user-details__activity-list">
@@ -274,6 +189,7 @@ function handleUserChatClick(row: Record<string, unknown>) {
         </main>
     </div>
 </template>
+
 
 <style lang="scss" scoped>
 @use '@/scss/variables' as *;

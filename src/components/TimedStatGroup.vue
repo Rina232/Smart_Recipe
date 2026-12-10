@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { GlobalStatResponse } from '@/types/stats';
+import type { StatResponse } from '@/types/stats';
 import TimedStat from '@/components/TimedStat.vue';
 
 export type StatPeriod = '1d' | '3d' | '7d' | '1m';
 
 interface Props {
-    activeUsers: GlobalStatResponse;
-    newChats: GlobalStatResponse;
-    messages: GlobalStatResponse;
+    activeUsers: StatResponse;
+    newChats: StatResponse;
+    messages: StatResponse;
 }
 
 defineProps<Props>();

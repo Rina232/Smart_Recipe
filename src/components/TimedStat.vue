@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { GlobalStatResponse } from '@/types/stats';
+import type { StatResponse } from '@/types/stats';
 import GrowthIndicator from '@/components/GrowthIndicator.vue';
 
 interface Props {
     title: string;
-    stat: GlobalStatResponse;
+    stat: StatResponse;
 }
 
 const props = defineProps<Props>();

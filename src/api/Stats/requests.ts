@@ -1,18 +1,18 @@
-import { api } from '../api'; // Adjust to your Api instance path
+import { api } from '../api';
 import type { ApiResult } from '../types';
+import { StatResponseSchema } from '@/types/stats';
 import {
-    UsersGlobalResponseSchema,
     GlobalStatsResponseSchema,
     UserStatsResponseSchema,
-    type UsersGlobalResponse,
     type GlobalStatsRequest,
     type GlobalStatsResponse,
     type UserStatsRequest,
     type UserStatsResponse,
-} from './types'; // Adjust to your Stats schemas path
+} from './types';
+import type { StatResponse } from '@/types/stats';
 
-export function getGlobalUserStats(): Promise<ApiResult<UsersGlobalResponse>> {
-    return api.post('/get-global-user-stats', UsersGlobalResponseSchema, {});
+export function getGlobalUserStats(): Promise<ApiResult<StatResponse>> {
+    return api.post('/get-global-user-stats', StatResponseSchema, {});
 }
 
 export function getTimedGlobalStats(

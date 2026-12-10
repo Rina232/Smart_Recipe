@@ -3,8 +3,9 @@ import { z } from 'zod';
 export const FilterOrderSchema = z.enum(['asc', 'desc', 'off']);
 export type FilterOrder = z.infer<typeof FilterOrderSchema>;
 
-export const GlobalStatResponseSchema = z.object({
+/** Общая метрика: текущее значение + процент прироста за период */
+export const StatResponseSchema = z.object({
     count: z.number(),
     growth: z.number(),
 });
-export type GlobalStatResponse = z.infer<typeof GlobalStatResponseSchema>;
+export type StatResponse = z.infer<typeof StatResponseSchema>;

@@ -1,71 +1,185 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import SidePanel, { type ChatSummary } from '@/components/SidePanel.vue';
-import AdminPanel from '@/components/AdminPanel.vue';
+import GlobalStatCard from '@/components/GlobalStatCard.vue';
+import TimedStatGroup from '@/components/TimedStatGroup.vue';
+import Field from '@/components/Field.vue';
+import DropBox, { type DropBoxOption } from '@/components/DropBox.vue';
+import DataTable, { type TableColumn } from '@/components/DataTable.vue';
+import type { StatPeriod } from '@/components/TimedStatGroup.vue';
+import { useGlobalUserStats } from '@/composables/useGlobalUserStats';
+import { useTimedGlobalStats } from '@/composables/useTimedGlobalStats';
+import { useAdminUsersTable } from '@/composables/useAdminUsersTable';
 
 const router = useRouter();
 
-const isSidebarCollapsed = ref(false);
+const { totalUsersStat } = useGlobalUserStats();
 
-// TODO: Replace with shared chat store or API call to fetch user's chat list
-const chats = ref<ChatSummary[]>([
-    { id: '1', title: 'Как приготовить пасту карбонара?' },
-    { id: '2', title: 'Рецепт классического борща' },
-]);
+const {
+    statsPeriod,
+    activeUsersStat,
+    newChatsStat,
+    messagesStat,
+} = useTimedGlobalStats('7d');
 
-function toggleSidebar() {
-    isSidebarCollapsed.value = !isSidebarCollapsed.value;
-}
+const {
+    searchQuery,
+    messagesPeriod,
+    currentPage,
+    pageSize,
+    sortState,
+    users,
+    totalUsersCount,
+} = useAdminUsersTable(5);
 
-function handleNewChat() {
-    router.push({ name: 'chat-new' });
-}
+const PERIOD_DROPBOX_OPTIONS: DropBoxOption<StatPeriod>[] = [
+    { value: '1d', label: '1 день' },
+    { value: '3d', label: '3 дня' },
+    { value: '7d', label: '7 дней' },
+    { value: '1m', label: '1 месяц' },
+];
 
-function handleSelectChat(id: string) {
-    router.push({ name: 'chat', params: { chatId: id } });
-}
+const USER_COLUMNS: TableColumn[] = [
+    { key: 'name', label: 'Имя', type: 'string', width: '162px' },
+    { key: 'totalChats', label: 'Всего чатов', type: 'number', width: '140px' },
+    { key: 'activeChats', label: 'Активные чаты', type: 'number', width: '165px' },
+    { key: 'totalMessages', label: 'Всего сообщений', type: 'number', width: '185px' },
+    { key: 'periodMessages', label: 'Сообщений за период', type: 'number', width: '221px' },
+    { key: 'lastActivity', label: 'Последняя активность', type: 'date', width: '227px' },
+];
 
-function handleDeleteChat(id: string) {
-    // TODO: Call API endpoint to delete chat
-    chats.value = chats.value.filter((chat) => chat.id !== id);
+function handleUserClick(row: Record<string, unknown>) {
+    const userId = String(row.id ?? '');
+    if (!userId) return;
+    router.push({ name: 'admin-user-view', params: { userId } });
 }
 </script>
 
-<template>
-    <div class="admin-layout">
-        <SidePanel
-            :chats="chats"
-            :active-chat-id="null"
-            :collapsed="isSidebarCollapsed"
-            @toggle-sidebar="toggleSidebar"
-            @new-chat="handleNewChat"
-            @select-chat="handleSelectChat"
-            @delete-chat="handleDeleteChat"
-        />
 
-        <main class="admin-layout__main">
-            <AdminPanel />
-        </main>
-    </div>
+
+<template>
+    <section class="admin-panel" aria-label="Панель администратора">
+        <div class="admin-panel__container">
+            <div class="admin-panel__stats-row">
+                <div class="admin-panel__global-stat">
+                    <GlobalStatCard
+                        title="Всего пользователей"
+                        :stat="totalUsersStat"
+                    />
+                </div>
+
+                <div class="admin-panel__timed-stats">
+                    <TimedStatGroup
+                        v-model="statsPeriod"
+                        :active-users="activeUsersStat"
+                        :new-chats="newChatsStat"
+                        :messages="messagesStat"
+                    />
+                </div>
+            </div>
+
+            <div class="admin-panel__filters">
+                <div class="admin-panel__search">
+                    <Field
+                        id="admin-user-search"
+                        v-model="searchQuery"
+                        placeholder="Найти пользователя"
+                        leading-icon="/icons/ui/search.svg"
+                    />
+                </div>
+
+                <div class="admin-panel__period-filter">
+                    <label for="admin-messages-period" class="admin-panel__filter-label">
+                        Сообщения за:
+                    </label>
+                    <DropBox
+                        id="admin-messages-period"
+                        v-model="messagesPeriod"
+                        :options="PERIOD_DROPBOX_OPTIONS"
+                    />
+                </div>
+            </div>
+
+            <DataTable
+                v-model:page="currentPage"
+                v-model:sort="sortState"
+                :columns="USER_COLUMNS"
+                :rows="users"
+                :total-items="totalUsersCount"
+                :page-size="pageSize"
+                @row-click="handleUserClick"
+            />
+        </div>
+    </section>
 </template>
 
 <style scoped lang="scss">
 @use '@/scss/variables' as *;
+@use '@/scss/mixins' as *;
 
-.admin-layout {
+.admin-panel {
     display: flex;
-    width: 100vw;
-    height: 100vh;
-    background-color: $color-surface-0;
-    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 24px;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    background-color: $color-surface-0; // #FAF7F0
+    overflow-y: auto;
 
-    &__main {
+    &__container {
         display: flex;
-        min-width: 0;
-        flex: 1;
+        width: 100%;
+        max-width: 1100px;
         flex-direction: column;
-        overflow: hidden;
+        gap: 40px;
+    }
+
+    &__stats-row {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    &__global-stat {
+        display: flex;
+        flex: 1 1 320px;
+    }
+
+    &__timed-stats {
+        display: flex;
+        flex: 2 1 640px;
+    }
+
+    &__filters {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+    }
+
+    &__search {
+        max-width: 800px;
+        flex: 1 1 320px;
+    }
+
+    &__period-filter {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__filter-label {
+        @include text-body-regular; // Golos Text 16px, 400
+        color: $color-text-main; // #29252A
+        line-height: 19px;
+        white-space: nowrap;
     }
 }
 </style>

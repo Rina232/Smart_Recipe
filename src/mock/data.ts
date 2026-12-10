@@ -1,19 +1,18 @@
+import type { StatResponse } from '@/types/stats'
 import type {
-    ChatDetailResponse,
-    ChatListResponse,
-    GlobalStatsResponse,
     Ingredient,
     LLMFail,
     LLMRecipe,
     LLMSuggestion,
     NutritionalValue,
     RecipeOption,
-    UserChatsResponse,
-    UserDetailsResponse,
     UserMessage,
-    UserStatsResponse,
-    UsersGlobalResponse,
-} from '@/types'
+} from '@/types/chat'
+import type { GlobalStatsResponse } from '@/api/Stats/types'
+import type { ChatDetailResponse, ChatListResponse } from '@/api/Chat/types'
+import type { UserChatsResponse } from '@/api/User/types'
+import type { UserDetailsResponse } from '@/api/User/types'
+import type { UserStatsResponse } from '@/api/Stats/types'
 
 import type { User } from '@/types/user'
 
@@ -31,7 +30,7 @@ export const DISH_FALLBACK = '/assets/dish-placeholder.png'
 const NOW = new Date()
 
 /** ISO-строка «N дней и M часов назад» — удобно для моков админки. */
-function ago(days: number, hours = 0)  {
+function ago(days: number, hours = 0) {
     const d = new Date(NOW)
     d.setDate(d.getDate() - days)
     d.setHours(d.getHours() - hours)
@@ -214,9 +213,9 @@ export const MOCK_CHAT_DETAILS: Record<number, ChatDetailResponse> = {
 // Админ-панель — глобальная статистика
 // ---------------------------------------------------------------------------
 
-export const MOCK_USERS_GLOBAL: UsersGlobalResponse = {
-    userCount: 247,
-    growthPercent: 3.2,
+export const MOCK_USERS_GLOBAL: StatResponse = {
+    count: 247,
+    growth: 3.2,
 }
 
 export const MOCK_GLOBAL_STATS: GlobalStatsResponse = {
