@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import type { FilterOrder } from '@/types/stats';
 import Caption from '@/components/Caption.vue';
 import { formatRelativeDateWithCaption } from '@/utils/dateFormat';
@@ -91,21 +91,30 @@ function getColumnSortOrder(columnKey: string): FilterOrder {
 // --- Pagination ---
 
 const totalPages = computed(() =>
-    Math.max(1, Math.ceil(props.totalItems / props.pageSize))
+    Math.max(1, Math.ceil(props.totalItems / Math.max(1, props.pageSize)))
 );
 
+watch(totalPages, (maxPage) => {
+    if (currentPage.value > maxPage) {
+        currentPage.value = maxPage;
+    }
+});
+
 const rangeStart = computed(() => {
-    if (props.totalItems === 0) return 0;
+    if (props.totalItems === 0 || props.rows.length === 0) return 0;
     return (currentPage.value - 1) * props.pageSize + 1;
 });
 
 const rangeEnd = computed(() => {
-    if (props.totalItems === 0) return 0;
-    return Math.min(currentPage.value * props.pageSize, props.totalItems);
+    if (props.totalItems === 0 || props.rows.length === 0) return 0;
+    return Math.min(rangeStart.value + props.rows.length - 1, props.totalItems);
 });
 
 const isFirstPage = computed(() => currentPage.value <= 1);
-const isLastPage = computed(() => currentPage.value >= totalPages.value);
+const isLastPage = computed(
+    () => currentPage.value >= totalPages.value || rangeEnd.value >= props.totalItems
+);
+
 
 function goToFirstPage() {
     if (!isFirstPage.value) currentPage.value = 1;

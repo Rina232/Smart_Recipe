@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
 import Caption from './Caption.vue'
+import Button from './Button.vue'
 
 interface Props {
     title: string;
@@ -15,29 +16,61 @@ const props = withDefaults(defineProps<Props>(), {
     deleteTooltip: 'Удалить чат',
 })
 
-defineEmits<{
+const emit = defineEmits<{
     select: [];
     delete: [];
 }>()
 
 const itemRef = ref<HTMLDivElement | null>(null)
 const deleteBtnRef = ref<HTMLButtonElement | null>(null)
-const isDeleteTooltipVisible = ref(false)
+
+const isDeleteConfirmOpen = ref(false)
+const isDeleteConfirmFading = ref(false)
 const isTitleTooltipVisible = ref(false)
 const tooltipStyle = ref({ top: '0px', left: '0px' })
 
-function showDeleteTooltip() {
+let hideTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearHideTimer() {
+    if (hideTimer) {
+        clearTimeout(hideTimer)
+        hideTimer = null
+    }
+}
+
+function openDeleteConfirm() {
     if (!deleteBtnRef.value) return
+    clearHideTimer()
     const rect = deleteBtnRef.value.getBoundingClientRect()
     tooltipStyle.value = {
         top: `${rect.top - 6}px`,
         left: `${rect.left + rect.width / 2}px`,
     }
-    isDeleteTooltipVisible.value = true
+    isDeleteConfirmFading.value = false
+    isDeleteConfirmOpen.value = true
 }
 
-function hideDeleteTooltip() {
-    isDeleteTooltipVisible.value = false
+function scheduleCloseDeleteConfirm() {
+    if (!isDeleteConfirmOpen.value) return
+    clearHideTimer()
+    isDeleteConfirmFading.value = true
+    hideTimer = setTimeout(() => {
+        isDeleteConfirmOpen.value = false
+        isDeleteConfirmFading.value = false
+    }, 750)
+}
+
+function keepDeleteConfirmOpen() {
+    if (!isDeleteConfirmOpen.value) return
+    clearHideTimer()
+    isDeleteConfirmFading.value = false
+}
+
+function confirmDelete() {
+    clearHideTimer()
+    isDeleteConfirmOpen.value = false
+    isDeleteConfirmFading.value = false
+    emit('delete')
 }
 
 function showTitleTooltip() {
@@ -53,6 +86,8 @@ function showTitleTooltip() {
 function hideTitleTooltip() {
     isTitleTooltipVisible.value = false
 }
+
+onBeforeUnmount(clearHideTimer)
 </script>
 
 <template>
@@ -98,25 +133,31 @@ function hideTitleTooltip() {
                     type="button"
                     class="chat-item__delete"
                     :aria-label="deleteTooltip"
-                    @click.stop="$emit('delete')"
-                    @mouseenter="showDeleteTooltip"
-                    @mouseleave="hideDeleteTooltip"
-                    @focus="showDeleteTooltip"
-                    @blur="hideDeleteTooltip"
+                    @click.stop="openDeleteConfirm"
+                    @mouseenter="keepDeleteConfirmOpen"
+                    @mouseleave="scheduleCloseDeleteConfirm"
                 >
                     <div class="chat-item__icon" aria-hidden="true" />
                 </button>
 
                 <Teleport to="body">
-                    <Caption
-                        v-if="deleteTooltip && isDeleteTooltipVisible"
-                        type="danger"
-                        class="chat-item-tooltip"
+                    <div
+                        v-if="deleteTooltip && isDeleteConfirmOpen"
+                        class="chat-item-confirm-popup"
+                        :class="{ 'chat-item-confirm-popup--fading': isDeleteConfirmFading }"
                         :style="tooltipStyle"
-                        role="tooltip"
+                        @mouseenter="keepDeleteConfirmOpen"
+                        @mouseleave="scheduleCloseDeleteConfirm"
+                        @click.stop
                     >
-                        {{ deleteTooltip }}
-                    </Caption>
+                        <Button
+                            variant="primary"
+                            class="chat-item-confirm-popup__btn"
+                            @click="confirmDelete"
+                        >
+                            {{ deleteTooltip }}
+                        </Button>
+                    </div>
                 </Teleport>
             </div>
         </template>
@@ -131,8 +172,8 @@ function hideTitleTooltip() {
     position: relative;
     display: flex;
     width: 100%;
-    min-height: 36px;
-    padding: 4px 8px;
+    min-height: 35px;
+    padding: 8px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -146,7 +187,6 @@ function hideTitleTooltip() {
     }
 
     &--active {
-        padding-block: 8px;
         background-color: $color-surface-highlight; // #F2E6D5
 
         &:hover {
@@ -254,11 +294,26 @@ function hideTitleTooltip() {
 </style>
 
 <style lang="scss">
-.chat-item-tooltip {
+@use '@/scss/mixins' as *;
+
+.chat-item-confirm-popup {
     position: fixed;
     z-index: 1000;
+    opacity: 1;
     transform: translate(-50%, -100%);
-    pointer-events: none;
+    transition: opacity 750ms ease;
+    pointer-events: auto;
+
+    &--fading {
+        opacity: 0;
+    }
+
+    &__btn.button {
+        @include text-caption-regular;
+        min-height: 28px;
+        padding: 6px 10px;
+        line-height: 14px;
+    }
 }
 
 .chat-item-title-tooltip {

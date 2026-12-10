@@ -137,6 +137,7 @@ onBeforeUnmount(() => {
             class="drop-box__menu"
             role="listbox"
             :aria-labelledby="label ? id : undefined"
+            @click.stop
         >
             <li
                 v-for="option in options"
@@ -147,7 +148,7 @@ onBeforeUnmount(() => {
                     'drop-box__option--selected': option.value === model,
                 }"
                 :aria-selected="option.value === model"
-                @click="selectOption(option.value)"
+                @mousedown.stop.prevent="selectOption(option.value)"
             >
                 {{ option.label }}
             </li>

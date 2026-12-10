@@ -230,54 +230,22 @@ export const MOCK_GLOBAL_STATS: GlobalStatsResponse = {
 
 export const MOCK_USER_STATS: UserStatsResponse = {
     records: [
-        {
-            userId: 3,
-            name: 'user_1',
-            chatsTotal: 31,
-            activeChats: 4,
-            messagesTotal: 123,
-            messagesPeriod: 87,
-            lastActivity: ago(0, 2),
-        },
-        {
-            userId: 4,
-            name: 'Aertna',
-            chatsTotal: 8,
-            activeChats: 1,
-            messagesTotal: 97,
-            messagesPeriod: 26,
-            lastActivity: ago(30),
-        },
-        {
-            userId: 5,
-            name: 'Мария',
-            chatsTotal: 14,
-            activeChats: 3,
-            messagesTotal: 58,
-            messagesPeriod: 12,
-            lastActivity: ago(3),
-        },
-        {
-            userId: 6,
-            name: 'chefMaks',
-            chatsTotal: 22,
-            activeChats: 5,
-            messagesTotal: 204,
-            messagesPeriod: 41,
-            lastActivity: ago(1),
-        },
-        {
-            userId: 7,
-            name: 'olgaK',
-            chatsTotal: 3,
-            activeChats: 0,
-            messagesTotal: 11,
-            messagesPeriod: 0,
-            lastActivity: ago(14),
-        },
+        { userId: 3, name: 'user_1', chatsTotal: 31, activeChats: 4, messagesTotal: 123, messagesPeriod: 87, lastActivity: ago(0, 2) },
+        { userId: 4, name: 'Aertna', chatsTotal: 8, activeChats: 1, messagesTotal: 97, messagesPeriod: 26, lastActivity: ago(30) },
+        { userId: 5, name: 'Мария', chatsTotal: 14, activeChats: 3, messagesTotal: 58, messagesPeriod: 12, lastActivity: ago(3) },
+        { userId: 6, name: 'chefMaks', chatsTotal: 22, activeChats: 5, messagesTotal: 204, messagesPeriod: 41, lastActivity: ago(1) },
+        { userId: 7, name: 'olgaK', chatsTotal: 3, activeChats: 0, messagesTotal: 11, messagesPeriod: 0, lastActivity: ago(14) },
+        { userId: 8, name: 'Дмитрий', chatsTotal: 19, activeChats: 6, messagesTotal: 148, messagesPeriod: 34, lastActivity: ago(0, 5) },
+        { userId: 9, name: 'Svetlana_Cook', chatsTotal: 27, activeChats: 9, messagesTotal: 310, messagesPeriod: 62, lastActivity: ago(2) },
+        { userId: 10, name: 'alexey99', chatsTotal: 5, activeChats: 2, messagesTotal: 29, messagesPeriod: 9, lastActivity: ago(6) },
+        { userId: 11, name: 'Елена В.', chatsTotal: 16, activeChats: 4, messagesTotal: 112, messagesPeriod: 18, lastActivity: ago(4) },
+        { userId: 12, name: 'foodLover', chatsTotal: 42, activeChats: 11, messagesTotal: 495, messagesPeriod: 104, lastActivity: ago(0, 1) },
+        { userId: 13, name: 'Игорь', chatsTotal: 7, activeChats: 1, messagesTotal: 44, messagesPeriod: 5, lastActivity: ago(11) },
+        { userId: 14, name: 'nina_bakes', chatsTotal: 12, activeChats: 3, messagesTotal: 89, messagesPeriod: 21, lastActivity: ago(5) },
     ],
-    recordsTotal: 247,
+    recordsTotal: 12,
 }
+
 
 // ---------------------------------------------------------------------------
 // Админ-панель — карточка пользователя
@@ -321,31 +289,15 @@ export const MOCK_USER_DETAILS: Record<number, UserDetailsResponse> = {
 export const MOCK_USER_CHATS: Record<number, UserChatsResponse> = {
     1: {
         chats: [
-            {
-                chatId: 10,
-                name: 'Идея ужина',
-                createdAt: ago(30),
-                lastActivity: ago(2),
-                messages: 14,
-                status: 'deleted',
-            },
-            {
-                chatId: 11,
-                name: 'Высокопротеиновый завтрак',
-                createdAt: ago(20),
-                lastActivity: ago(1),
-                messages: 22,
-                status: 'active',
-            },
-            {
-                chatId: 12,
-                name: 'Японская кухня',
-                createdAt: ago(10),
-                lastActivity: ago(0),
-                messages: 8,
-                status: 'active',
-            },
+            { chatId: 10, name: 'Идея ужина', createdAt: ago(30), lastActivity: ago(2), messages: 14, status: 'deleted' },
+            { chatId: 11, name: 'Высокопротеиновый завтрак', createdAt: ago(20), lastActivity: ago(1), messages: 22, status: 'active' },
+            { chatId: 12, name: 'Японская кухня', createdAt: ago(10), lastActivity: ago(0), messages: 8, status: 'active' },
+            { chatId: 13, name: 'Десерты без сахара', createdAt: ago(9), lastActivity: ago(3), messages: 19, status: 'active' },
+            { chatId: 14, name: 'Паста карбонара', createdAt: ago(8), lastActivity: ago(4), messages: 6, status: 'deleted' },
+            { chatId: 15, name: 'Супы на неделю', createdAt: ago(7), lastActivity: ago(2), messages: 31, status: 'active' },
+            { chatId: 16, name: 'Веганские боулы', createdAt: ago(5), lastActivity: ago(1), messages: 12, status: 'active' },
+            { chatId: 17, name: 'Праздничный стол', createdAt: ago(2), lastActivity: ago(0, 4), messages: 27, status: 'active' },
         ],
-        recordsTotal: 20,
+        recordsTotal: 8,
     },
 }

@@ -139,19 +139,25 @@ function handleUserClick(row: Record<string, unknown>) {
     &__stats-row {
         display: flex;
         width: 100%;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: stretch;
         gap: 20px;
+
+        @media (max-width: 900px) {
+            flex-wrap: wrap;
+        }
     }
 
     &__global-stat {
         display: flex;
-        flex: 1 1 320px;
+        min-width: 0;
+        flex: 1 1 0;
     }
 
     &__timed-stats {
         display: flex;
-        flex: 2 1 640px;
+        min-width: 0;
+        flex: 3 1 0;
     }
 
     &__filters {

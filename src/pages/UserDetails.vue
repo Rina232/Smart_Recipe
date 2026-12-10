@@ -197,14 +197,17 @@ function handleUserChatClick(row: Record<string, unknown>) {
 
 .user-details-layout {
     display: flex;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
     background-color: $color-surface-0; // #FAF7F0
     overflow: hidden;
 
     &__main {
         display: flex;
         min-width: 0;
+        min-height: 0;
         flex: 1;
         flex-direction: column;
         overflow: hidden;
@@ -225,9 +228,9 @@ function handleUserChatClick(row: Record<string, unknown>) {
     &__container {
         display: flex;
         width: 100%;
-        max-width: 1100px;
+        max-width: 1080px;
         flex-direction: column;
-        gap: 32px;
+        gap: 40px;
     }
 
     // --- Header ---
@@ -241,6 +244,7 @@ function handleUserChatClick(row: Record<string, unknown>) {
     &__back-btn {
         @include text-label-strong; // Golos Text 16px, 600
         display: inline-flex;
+        margin-bottom: 8px;
         padding: 0;
         align-items: center;
         gap: 6px;
@@ -321,23 +325,28 @@ function handleUserChatClick(row: Record<string, unknown>) {
         opacity: 1;
     }
 
-    // --- Stats Strip ---
+    // --- Stats Strip (1 row, shrinkable items, dotted dividers) ---
     &__stats-card {
         display: flex;
         width: 100%;
-        padding: 16px 24px;
-        flex-wrap: wrap;
+        padding: 12px 16px;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px 24px;
+        gap: 16px;
         background-color: $color-surface-1; // #FFFDF8
         border: 1px solid $color-border-main; // #E4D9CC
         border-radius: 8px;
+
+        @media (max-width: 720px) {
+            flex-wrap: wrap;
+        }
     }
 
     &__stat-item {
         display: flex;
-        flex: 1 1 160px;
+        min-width: 0;
+        flex: 1 1 0;
         flex-direction: column;
         align-items: flex-end;
         gap: 8px;
@@ -345,7 +354,9 @@ function handleUserChatClick(row: Record<string, unknown>) {
 
     &__stat-label {
         @include text-body-regular; // Golos Text 16px, 400
+        max-width: 100%;
         color: $color-text-main;
+        text-align: right;
         line-height: 19px;
     }
 
@@ -356,9 +367,10 @@ function handleUserChatClick(row: Record<string, unknown>) {
     }
 
     &__stat-divider {
-        width: 1px;
-        height: 44px;
-        background-color: $color-border-main; // #E4D9CC
+        width: 0;
+        height: 46px;
+        flex-shrink: 0;
+        border-left: 1px dashed $color-text-muted; // rgba(41, 37, 42, 0.7)
     }
 
     // --- Lower Two-Column Section ---
@@ -382,13 +394,16 @@ function handleUserChatClick(row: Record<string, unknown>) {
     }
 
     &__vertical-divider {
-        width: 1px;
+        width: 0;
+        flex-shrink: 0;
         align-self: stretch;
-        background-color: $color-border-main; // #E4D9CC
+        border-left: 1px dashed $color-text-muted; // rgba(41, 37, 42, 0.7)
 
         @media (max-width: 960px) {
             width: 100%;
-            height: 1px;
+            height: 0;
+            border-top: 1px dashed $color-text-muted;
+            border-left: none;
         }
     }
 

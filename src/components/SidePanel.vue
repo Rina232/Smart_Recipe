@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, watch } from 'vue'
+import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import Button from './Button.vue'
 import Caption from './Caption.vue'
@@ -29,10 +29,41 @@ defineEmits<{
     'delete-chat': [id: string];
 }>()
 
+const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 
 const activeTooltip = ref<{ text: string; top: string; left: string } | null>(null)
+const lastChatRoute = ref<RouteLocationRaw>({ name: 'chat-new' })
+
+const isAdminRoute = computed(() =>
+    route.name === 'admin-overview' || route.name === 'admin-user-view'
+)
+
+watch(
+    () => route.fullPath,
+    () => {
+        if (!isAdminRoute.value) {
+            lastChatRoute.value =
+                route.name === 'chat' && route.params.chatId
+                    ? { name: 'chat', params: { chatId: route.params.chatId } }
+                    : { name: 'chat-new' }
+        }
+    },
+    { immediate: true }
+)
+
+const adminToggleLabel = computed(() =>
+    isAdminRoute.value ? 'Вернуться в чат' : 'Панель администратора'
+)
+
+function handleAdminToggle() {
+    if (isAdminRoute.value) {
+        router.push(lastChatRoute.value)
+    } else {
+        router.push({ name: 'admin-overview' })
+    }
+}
 
 function showActionTooltip(event: Event, text: string) {
     const target = event.currentTarget as HTMLElement | null
@@ -49,15 +80,12 @@ function hideActionTooltip() {
     activeTooltip.value = null
 }
 
-function handleAdminPanel() {
-    router.push({ name: 'admin-overview' })
-}
-
 function handleLogout() {
     userStore.logout()
     router.push({ name: 'login' })
 }
 </script>
+
 
 <template>
     <aside class="side-panel" :class="{ 'side-panel--collapsed': collapsed }">
@@ -93,15 +121,16 @@ function handleLogout() {
 
         <!-- Bottom Actions (Frame 139 / Frame 140) -->
         <div class="side-panel__footer">
-            <Button v-if="userStore.isAdmin" variant="primary"
-                :aria-label="collapsed ? 'Панель администратора' : undefined" @click="handleAdminPanel"
-                @mouseenter="collapsed && showActionTooltip($event, 'Панель администратора')"
-                @mouseleave="hideActionTooltip" @focus="collapsed && showActionTooltip($event, 'Панель администратора')"
+            <Button v-if="userStore.isAdmin" variant="primary" :aria-label="collapsed ? adminToggleLabel : undefined"
+                @click="handleAdminToggle" @mouseenter="collapsed && showActionTooltip($event, adminToggleLabel)"
+                @mouseleave="hideActionTooltip" @focus="collapsed && showActionTooltip($event, adminToggleLabel)"
                 @blur="hideActionTooltip">
                 <template #icon>
-                    <div class="side-panel__icon side-panel__icon--dashboard" aria-hidden="true" />
+                    <div class="side-panel__icon"
+                        :class="isAdminRoute ? 'side-panel__icon--chat' : 'side-panel__icon--dashboard'"
+                        aria-hidden="true" />
                 </template>
-                <template v-if="!collapsed">Панель администратора</template>
+                <template v-if="!collapsed">{{ adminToggleLabel }}</template>
             </Button>
 
             <Button variant="secondary" :aria-label="collapsed ? 'Выйти' : undefined" @click="handleLogout"
@@ -130,8 +159,9 @@ function handleLogout() {
 .side-panel {
     display: flex;
     width: 292px;
-    height: 100vh;
+    height: 100%;
     padding: 24px;
+    flex-shrink: 0;
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
@@ -149,7 +179,7 @@ function handleLogout() {
 
     &__header {
         display: flex;
-        height: 22px;
+        min-height: 36px;
         flex-shrink: 0;
         align-items: center;
         justify-content: space-between;
@@ -157,7 +187,8 @@ function handleLogout() {
     }
 
     &__heading {
-        @include text-heading-h3;
+        @include text-heading-h3; // Alegreya Sans
+        margin: 0;
         color: $color-text-main;
         font-weight: 700;
         font-size: $font-size-lg; // 18px
@@ -168,9 +199,9 @@ function handleLogout() {
 
     &__toggle {
         display: inline-flex;
-        width: 28px;
-        height: 28px;
-        padding: 0;
+        width: 36px;
+        height: 36px;
+        padding: 8px;
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
@@ -189,6 +220,7 @@ function handleLogout() {
             outline-offset: 2px;
         }
     }
+
 
     &__new-chat {
         @include text-body-regular;
@@ -218,7 +250,7 @@ function handleLogout() {
     &__new-chat-inner {
         display: flex;
         width: 100%;
-        padding: 8px;
+        padding: 7px 8px; // 7px + 24px icon + 7px + 8px outer + 2px borders = 48px exact
         align-items: center;
         justify-content: flex-start;
         gap: 4px;
@@ -263,6 +295,13 @@ function handleLogout() {
             height: 16px;
             mask-image: url('/icons/ui/door.svg');
             -webkit-mask-image: url('/icons/ui/door.svg');
+        }
+
+        &--chat {
+            width: 16px;
+            height: 16px;
+            mask-image: url('/icons/ui/chat.svg');
+            -webkit-mask-image: url('/icons/ui/chat.svg');
         }
     }
 

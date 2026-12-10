@@ -45,7 +45,13 @@ export async function getTimedUserStats(
 ): Promise<ApiResult<UserStatsResponse>> {
     await delay();
 
-    let records = structuredClone(MOCK_USER_STATS.records);
+    const multiplier = data.timeSpan / 7;
+
+    let records = structuredClone(MOCK_USER_STATS.records).map((r) => ({
+        ...r,
+        messagesPeriod: Math.round(r.messagesPeriod * multiplier),
+    }));
+
 
     if (data.query.trim()) {
         const q = data.query.trim().toLowerCase();
@@ -73,8 +79,15 @@ export async function getTimedUserStats(
         });
     }
 
+    const total = records.length;
+    const startIndex =
+        data.lastUserId > 0
+            ? Math.max(0, records.findIndex((r) => r.userId === data.lastUserId) + 1)
+            : 0;
+
     return ok({
-        records,
-        recordsTotal: data.query.trim() ? records.length : MOCK_USER_STATS.recordsTotal,
+        records: records.slice(startIndex, startIndex + 5),
+        recordsTotal: total,
     });
+
 }

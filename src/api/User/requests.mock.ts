@@ -51,6 +51,15 @@ export async function getUserChatList(
     data: UserChatsRequest,
 ): Promise<ApiResult<UserChatsResponse>> {
     await delay();
-    const chatsData = MOCK_USER_CHATS[data.userId] ?? MOCK_USER_CHATS[1];
-    return ok(structuredClone(chatsData));
+    const chatsData = structuredClone(MOCK_USER_CHATS[data.userId] ?? MOCK_USER_CHATS[1]);
+    const total = chatsData.chats.length;
+    const startIndex =
+        data.lastChatId > 0
+            ? Math.max(0, chatsData.chats.findIndex((c) => c.chatId === data.lastChatId) + 1)
+            : 0;
+
+    return ok({
+        chats: chatsData.chats.slice(startIndex, startIndex + 3),
+        recordsTotal: total,
+    });
 }

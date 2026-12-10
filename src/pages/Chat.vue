@@ -7,7 +7,7 @@ import LLMMessage from '@/components/LLMMessage.vue';
 import LLMFail from '@/components/LLMFail.vue';
 import RecipeCard from '@/components/RecipeCard.vue';
 import RecipeOptions from '@/components/RecipeOptions.vue';
-import Field from '@/components/Field.vue';
+import TextArea from '@/components/TextArea.vue';
 import { useUserStore } from '@/stores/user';
 import { useUserChats } from '@/composables/useUserChats';
 
@@ -38,8 +38,6 @@ const isGuest = computed(
     () => Boolean(userStore.isGuest) || resolvedChatId.value === 'guest'
 );
 
-const chatId = computed(() => String(route.params.chatId ?? ''));
-
 const prompt = ref('');
 const feedRef = ref<HTMLElement | null>(null);
 
@@ -60,7 +58,6 @@ watch([resolvedChatId, isGuest], ([newId, guest]) => {
     loadChatDetails(newId, guest);
 });
 
-
 watch(
     () => messages.value.length,
     () => {
@@ -73,12 +70,12 @@ async function handleSubmit() {
     if (!trimmed || props.disabled || isSending.value) return;
 
     prompt.value = '';
-    await postMessage(chatId.value, trimmed, isGuest.value);
+    await postMessage(resolvedChatId.value, trimmed, isGuest.value);
 }
 
 async function handleSelectOption(option: RecipeOption) {
     if (props.disabled || isSending.value) return;
-    await selectRecipeOption(chatId.value, option.optionId, option.name, isGuest.value);
+    await selectRecipeOption(resolvedChatId.value, option.optionId, option.name, isGuest.value);
 }
 </script>
 
@@ -89,39 +86,29 @@ async function handleSelectOption(option: RecipeOption) {
             <div class="chat-window__messages">
                 <template v-for="item in messages" :key="`${item.sender}-${item.messageId}`">
                     <!-- 1. User Message -->
-                    <div
-                        v-if="item.sender === 'user'"
-                        class="chat-window__row chat-window__row--user"
-                    >
+                    <div v-if="item.sender === 'user'" class="chat-window__row chat-window__row--user">
                         <UserMessage :message="item.message" />
                     </div>
 
                     <!-- 2. LLM Fail Message -->
-                    <div
-                        v-else-if="item.sender === 'llm' && item.responseType === 'fail'"
-                        class="chat-window__row chat-window__row--llm"
-                    >
+                    <div v-else-if="item.sender === 'llm' && item.responseType === 'fail'"
+                        class="chat-window__row chat-window__row--llm">
                         <LLMFail :message="item.message" />
                     </div>
 
                     <!-- 3, 4, 5. LLM Text + RecipeCard or RecipeOptions -->
-                    <div
-                        v-else-if="item.sender === 'llm'"
-                        class="chat-window__row chat-window__row--llm"
-                    >
-                        <LLMMessage v-if="item.message.length" :message="item.message" />
+                    <div v-else-if="item.sender === 'llm'" class="chat-window__row chat-window__row--llm">
+                        <template v-if="item.responseType === 'recipe'">
+                            <RecipeCard :recipe="item" />
+                            <LLMMessage v-if="item.message.length" :message="item.message" />
+                        </template>
 
-                        <RecipeCard
-                            v-if="item.responseType === 'recipe'"
-                            :recipe="item"
-                        />
+                        <template v-else>
+                            <LLMMessage v-if="item.message.length" :message="item.message" />
 
-                        <RecipeOptions
-                            v-else-if="item.responseType === 'suggestion'"
-                            :options="item.options"
-                            :disabled="disabled || isSending"
-                            @select="handleSelectOption"
-                        />
+                            <RecipeOptions v-if="item.responseType === 'suggestion'" :options="item.options"
+                                :disabled="disabled || isSending" @select="handleSelectOption" />
+                        </template>
                     </div>
                 </template>
             </div>
@@ -130,11 +117,12 @@ async function handleSelectOption(option: RecipeOption) {
         <!-- Bottom Prompt Input -->
         <footer class="chat-window__footer">
             <form class="chat-window__form" @submit.prevent="handleSubmit">
-                <Field
+                <TextArea
                     id="chat-prompt-input"
                     v-model="prompt"
                     placeholder="Спросите о рецепте или уточните детали..."
                     trailing-icon="/icons/ui/up-arrow-circle.svg"
+                    :disabled="disabled || isSending"
                     @trailing-click="handleSubmit"
                 />
             </form>
@@ -158,7 +146,7 @@ async function handleSelectOption(option: RecipeOption) {
     &__feed {
         display: flex;
         min-height: 0;
-        padding: 32px 24px 16px;
+        padding: 24px 24px 12px;
         flex: 1;
         flex-direction: column;
         align-items: center;
@@ -168,9 +156,9 @@ async function handleSelectOption(option: RecipeOption) {
     &__messages {
         display: flex;
         width: 100%;
-        max-width: 760px;
+        max-width: 1100px;
         flex-direction: column;
-        gap: 24px;
+        gap: 32px;
     }
 
     &__row {
@@ -191,7 +179,7 @@ async function handleSelectOption(option: RecipeOption) {
     &__footer {
         display: flex;
         width: 100%;
-        padding: 16px 24px 24px;
+        padding: 12px 24px 24px;
         flex-shrink: 0;
         justify-content: center;
         background-color: $color-surface-0;
@@ -199,7 +187,7 @@ async function handleSelectOption(option: RecipeOption) {
 
     &__form {
         width: 100%;
-        max-width: 760px;
+        max-width: 1100px;
     }
 }
 </style>

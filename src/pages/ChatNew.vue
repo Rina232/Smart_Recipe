@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import Field from '@/components/Field.vue';
+import TextArea from '@/components/TextArea.vue';
 import { useUserStore } from '@/stores/user';
 import { useUserChats } from '@/composables/useUserChats';
 
@@ -40,8 +40,6 @@ async function handleSubmit() {
 }
 </script>
 
-
-
 <template>
     <section class="new-chat">
         <div class="new-chat__hero">
@@ -50,11 +48,12 @@ async function handleSubmit() {
         </div>
 
         <form class="new-chat__form" @submit.prevent="handleSubmit">
-            <Field
+            <TextArea
                 id="new-chat-prompt"
                 v-model="prompt"
                 placeholder="Напишите, что хотите приготовить или какие продукты у вас есть…"
-                trailing-icon="/icons/ui/arrow-circle-up.svg"
+                trailing-icon="/icons/ui/up-arrow-circle.svg"
+                :disabled="disabled || isSending"
                 @trailing-click="handleSubmit"
             />
         </form>
@@ -91,12 +90,14 @@ async function handleSubmit() {
 
     &__title {
         @include text-heading-h1; // 48px Alegreya Sans Bold (Heading/H0 in Figma)
+        margin: 0;
         color: $color-text-muted; // rgba(41, 37, 42, 0.7)
         line-height: 58px;
     }
 
     &__subtitle {
         @include text-body-regular; // 16px Golos Text
+        margin: 0;
         color: $color-text-main; // #29252A
         line-height: 19px;
     }
@@ -104,22 +105,6 @@ async function handleSubmit() {
     &__form {
         width: 100%;
         max-width: 800px; // Field width in Figma
-
-        // Adapts standard 42px/24px Field to the 50px/32px hero prompt input in Figma
-        :deep(.form-control__field) {
-            min-height: 50px;
-        }
-
-        :deep(.form-control__trailing-icon) {
-            width: 32px;
-            height: 32px;
-            opacity: 0.7; // Matches rgba(41, 37, 42, 0.7) vector fill
-            transition: opacity 0.2s ease;
-        }
-
-        :deep(.form-control__trailing-button:hover .form-control__trailing-icon) {
-            opacity: 1;
-        }
     }
 }
 </style>

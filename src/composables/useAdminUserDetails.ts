@@ -4,6 +4,7 @@ import { getUserDetails, getUserChatList } from '@/api';
 
 export interface UserChatRow extends Record<string, unknown> {
     id: string;
+    chatId: number;
     title: string;
     createdAt: Date;
     lastActivity: Date;
@@ -16,7 +17,7 @@ export interface RecentActivity {
     text: string;
 }
 
-export function useAdminUserDetails(userId: Ref<string>, chatPageSize = 3) {
+export function useAdminUserDetails(userId: Ref<string>, initialChatPageSize = 3) {
     const isLoadingDetails = ref(false);
     const isLoadingChats = ref(false);
 
@@ -37,35 +38,37 @@ export function useAdminUserDetails(userId: Ref<string>, chatPageSize = 3) {
     const recentActivities = ref<RecentActivity[]>([]);
     const userChats = ref<UserChatRow[]>([]);
     const chatPage = ref(1);
+    const chatPageSize = ref(initialChatPageSize);
     const totalChatsCount = ref(0);
+    const chatPageCursors = ref<Record<number, number>>({ 1: 0 });
 
     async function fetchUserDetails() {
-        if (!userId.value) return;
+        const numericId = Number(userId.value);
+        if (!numericId) return;
+
         isLoadingDetails.value = true;
         try {
-            const res = await getUserDetails({ userId: Number(userId.value) });
+            const res = await getUserDetails({ userId: numericId });
             if (res.ok) {
-                const d = res.data as any;
+                const d = res.data;
                 user.value = {
                     id: String(d.userId),
-                    username: d.name ?? d.username ?? '',
-                    isAdmin: d.role === 'admin' || Boolean(d.isAdmin),
-                    joinedAt: new Date(d.joinedAt ?? d.createdAt),
-                    lastSeenAt: new Date(d.lastSeenAt ?? d.lastActivity),
+                    username: d.name,
+                    isAdmin: d.role === 'admin',
+                    joinedAt: new Date(d.joinDate),
+                    lastSeenAt: new Date(d.lastActivity),
                     stats: {
-                        totalChats: d.totalChats ?? d.stats?.totalChats ?? 0,
-                        activeChats: d.activeChats ?? d.stats?.activeChats ?? 0,
-                        totalMessages: d.totalMessages ?? d.stats?.totalMessages ?? 0,
-                        periodMessages: d.periodMessages ?? d.stats?.periodMessages ?? 0,
+                        totalChats: d.chatsTotal,
+                        activeChats: d.activeChats,
+                        totalMessages: d.messagesTotal,
+                        periodMessages: d.messagesWeekly,
                     },
                 };
 
-                recentActivities.value = (d.recentActivity ?? d.recentActivities ?? []).map(
-                    (item: string | RecentActivity, idx: number) =>
-                        typeof item === 'string'
-                            ? { id: String(idx + 1), text: item }
-                            : item
-                );
+                recentActivities.value = d.lastActivityRecords.map((text, idx) => ({
+                    id: String(idx + 1),
+                    text,
+                }));
             }
         } finally {
             isLoadingDetails.value = false;
@@ -73,27 +76,44 @@ export function useAdminUserDetails(userId: Ref<string>, chatPageSize = 3) {
     }
 
     async function fetchUserChats() {
-        if (!userId.value) return;
+        const numericId = Number(userId.value);
+        if (!numericId) return;
+
         isLoadingChats.value = true;
         try {
+            const lastChatId = chatPageCursors.value[chatPage.value] ?? 0;
+
             const res = await getUserChatList({
-                userId: Number(userId.value),
-                page: chatPage.value,
-                pageSize: chatPageSize,
-            } as any);
+                userId: numericId,
+                lastChatId,
+            });
 
             if (res.ok) {
-                const list = (res.data as any).chats ?? (res.data as any).records ?? [];
-                userChats.value = list.map((c: any) => ({
-                    id: String(c.chatId ?? c.id),
-                    title: c.name ?? c.title,
+                const mapped: UserChatRow[] = res.data.chats.map((c) => ({
+                    id: String(c.chatId),
+                    chatId: c.chatId,
+                    title: c.name,
                     createdAt: new Date(c.createdAt),
                     lastActivity: new Date(c.lastActivity),
-                    messagesCount: c.messagesCount ?? 0,
-                    status: c.status ?? 'active',
+                    messagesCount: c.messages,
+                    status: c.status,
                 }));
-                totalChatsCount.value =
-                    (res.data as any).recordsTotal ?? user.value.stats.totalChats;
+
+                userChats.value = mapped;
+                totalChatsCount.value = res.data.recordsTotal;
+
+                if (
+                    chatPage.value === 1 &&
+                    mapped.length > 0 &&
+                    res.data.recordsTotal > mapped.length
+                ) {
+                    chatPageSize.value = mapped.length;
+                }
+
+                const lastChat = mapped[mapped.length - 1];
+                if (lastChat) {
+                    chatPageCursors.value[chatPage.value + 1] = lastChat.chatId;
+                }
             }
         } finally {
             isLoadingChats.value = false;
@@ -102,6 +122,7 @@ export function useAdminUserDetails(userId: Ref<string>, chatPageSize = 3) {
 
     watch(userId, () => {
         chatPage.value = 1;
+        chatPageCursors.value = { 1: 0 };
         fetchUserDetails();
         fetchUserChats();
     });

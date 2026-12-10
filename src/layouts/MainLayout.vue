@@ -80,14 +80,16 @@ async function handleDeleteChat(id: string) {
 
 .main-layout {
     display: flex;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
     background-color: $color-surface-0;
     overflow: hidden;
 
     &__content {
         display: flex;
         min-width: 0;
+        min-height: 0;
         flex: 1;
         flex-direction: column;
         overflow: hidden;
