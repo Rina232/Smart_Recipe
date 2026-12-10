@@ -15,12 +15,15 @@ interface Props {
     chats: ChatSummary[];
     activeChatId?: string | null;
     collapsed?: boolean;
+    loading?: boolean;
 }
 
 withDefaults(defineProps<Props>(), {
     activeChatId: null,
     collapsed: false,
+    loading: false,
 })
+
 
 defineEmits<{
     'toggle-sidebar': [];
@@ -86,13 +89,12 @@ function handleLogout() {
 }
 </script>
 
-
 <template>
     <aside class="side-panel" :class="{ 'side-panel--collapsed': collapsed }">
         <div class="side-panel__top">
             <!-- Header (Frame 81) -->
             <div class="side-panel__header">
-                <h2 v-if="!collapsed" class="side-panel__heading">ЧАТЫ</h2>
+                <h2 class="side-panel__heading" :aria-hidden="collapsed">ЧАТЫ</h2>
                 <button type="button" class="side-panel__toggle"
                     :aria-label="collapsed ? 'Развернуть боковую панель' : 'Свернуть боковую панель'"
                     :aria-expanded="!collapsed" @click="$emit('toggle-sidebar')">
@@ -107,15 +109,27 @@ function handleLogout() {
                 @blur="hideActionTooltip">
                 <span class="side-panel__new-chat-inner">
                     <div class="side-panel__icon side-panel__icon--plus" aria-hidden="true" />
-                    <span v-if="!collapsed">Новый чат</span>
+                    <span class="side-panel__new-chat-label" :aria-hidden="collapsed">Новый чат</span>
                 </span>
             </button>
 
             <!-- Chat List (Frame 43 / Frame 138) -->
-            <nav class="side-panel__list" aria-label="История чатов">
-                <SidePanelChatItem v-for="chat in chats" :key="chat.id" :title="chat.title"
-                    :active="chat.id === activeChatId" :collapsed="collapsed" @select="$emit('select-chat', chat.id)"
-                    @delete="$emit('delete-chat', chat.id)" />
+            <nav class="side-panel__list" aria-label="История чатов" :aria-busy="loading">
+                <div v-if="loading" class="side-panel__skeleton-list" aria-hidden="true">
+                    <div v-for="(width, idx) in ['76%', '52%', '84%', '61%', '45%']" :key="idx"
+                        class="side-panel__skeleton-item">
+                        <div class="side-panel__skeleton-line" :style="{
+                            width: collapsed ? '22px' : width,
+                            '--delay': `${idx * 0.22}s`,
+                        }" />
+                    </div>
+                </div>
+
+                <template v-else>
+                    <SidePanelChatItem v-for="chat in chats" :key="chat.id" :title="chat.title"
+                        :active="chat.id === activeChatId" :collapsed="collapsed"
+                        @select="$emit('select-chat', chat.id)" @delete="$emit('delete-chat', chat.id)" />
+                </template>
             </nav>
         </div>
 
@@ -130,7 +144,7 @@ function handleLogout() {
                         :class="isAdminRoute ? 'side-panel__icon--chat' : 'side-panel__icon--dashboard'"
                         aria-hidden="true" />
                 </template>
-                <template v-if="!collapsed">{{ adminToggleLabel }}</template>
+                <span :aria-hidden="collapsed">{{ adminToggleLabel }}</span>
             </Button>
 
             <Button variant="secondary" :aria-label="collapsed ? 'Выйти' : undefined" @click="handleLogout"
@@ -139,7 +153,7 @@ function handleLogout() {
                 <template #icon>
                     <div class="side-panel__icon side-panel__icon--door" aria-hidden="true" />
                 </template>
-                <template v-if="!collapsed">Выйти</template>
+                <span :aria-hidden="collapsed">Выйти</span>
             </Button>
         </div>
 
@@ -167,10 +181,14 @@ function handleLogout() {
     gap: 24px;
     background-color: $color-surface-1; // #FFFDF8
     border-right: 1px solid $color-border-main; // #E4D9CC
-    transition: width 0.2s ease, padding 0.2s ease;
+    transition:
+        width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        padding 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
 
     &__top {
         display: flex;
+        width: 100%;
         min-height: 0;
         flex: 1;
         flex-direction: column;
@@ -178,16 +196,21 @@ function handleLogout() {
     }
 
     &__header {
+        position: relative;
         display: flex;
+        width: 100%;
+        height: 36px;
         min-height: 36px;
         flex-shrink: 0;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        justify-content: flex-end;
     }
 
     &__heading {
         @include text-heading-h3; // Alegreya Sans
+        position: absolute;
+        top: 50%;
+        left: 0;
         margin: 0;
         color: $color-text-main;
         font-weight: 700;
@@ -195,6 +218,9 @@ function handleLogout() {
         line-height: 22px;
         white-space: nowrap;
         letter-spacing: 0.02em;
+        opacity: 1;
+        transform: translateY(-50%);
+        transition: opacity 0.18s ease 0.07s;
     }
 
     &__toggle {
@@ -209,7 +235,9 @@ function handleLogout() {
         background: transparent;
         border: none;
         border-radius: 50%;
-        transition: background-color 0.15s ease;
+        transition:
+            background-color 0.15s ease,
+            margin 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
         &:hover {
             background-color: $color-surface-highlight;
@@ -221,11 +249,11 @@ function handleLogout() {
         }
     }
 
-
     &__new-chat {
         @include text-body-regular;
         display: flex;
         width: 100%;
+        height: 48px;
         padding: 4px 0;
         flex-shrink: 0;
         align-items: center;
@@ -236,6 +264,8 @@ function handleLogout() {
         border-right: none;
         border-bottom: 1px solid $color-charcoal-900;
         border-left: none;
+        transition: border-color 0.25s ease;
+        overflow: hidden;
 
         &:hover .side-panel__new-chat-inner {
             background-color: rgba($color-surface-highlight, 0.65);
@@ -250,13 +280,20 @@ function handleLogout() {
     &__new-chat-inner {
         display: flex;
         width: 100%;
-        padding: 7px 8px; // 7px + 24px icon + 7px + 8px outer + 2px borders = 48px exact
+        height: 38px;
+        padding: 0 8px;
         align-items: center;
         justify-content: flex-start;
         gap: 4px;
         white-space: nowrap;
         border-radius: 8px;
         transition: background-color 0.15s ease;
+    }
+
+    &__new-chat-label {
+        white-space: nowrap;
+        opacity: 1;
+        transition: opacity 0.18s ease 0.07s;
     }
 
     &__icon {
@@ -307,15 +344,18 @@ function handleLogout() {
 
     &__list {
         display: flex;
+        width: 100%;
         min-height: 0;
         flex: 1;
         flex-direction: column;
-        gap: 12px;
+        gap: 6px;
+        overflow-x: hidden;
         overflow-y: auto;
     }
 
     &__footer {
         display: flex;
+        width: 100%;
         flex-shrink: 0;
         flex-direction: column;
         align-items: stretch;
@@ -323,66 +363,120 @@ function handleLogout() {
 
         :deep(.button) {
             width: 100%;
+            height: 36px;
+            min-height: 36px;
+            padding: 0 12px;
+            justify-content: center;
+            white-space: nowrap;
+            transition:
+                width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                gap 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        :deep(.button__label) {
+            max-width: 200px;
+            white-space: nowrap;
+            opacity: 1;
+            transition:
+                opacity 0.18s ease 0.07s,
+                max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
         }
     }
 
-    // Collapsed State (65px per Figma Frame 13)
+    &__skeleton-list {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__skeleton-item {
+        display: flex;
+        width: 100%;
+        height: 26px;
+        padding: 0 8px;
+        align-items: center;
+        border-radius: 6px;
+    }
+
+    &__skeleton-line {
+        position: relative;
+        height: 10px;
+        background-color: $color-surface-highlight; // #F2E6D5
+        border-radius: 999px;
+        filter: blur(1px);
+        overflow: hidden;
+
+        &::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba($color-surface-1, 0.9) 50%,
+                    transparent 100%);
+            transform: translateX(-100%);
+            animation: skeleton-flash 1.5s ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            content: '';
+        }
+    }
+
+
+    // Collapsed State (65px)
     &--collapsed {
         width: 65px;
         padding: 24px 12px;
-        align-items: center;
 
-        .side-panel__top {
+        .side-panel__skeleton-item {
             width: 40px;
-            align-items: center;
-        }
-
-        .side-panel__header {
-            justify-content: center;
-        }
-
-        .side-panel__new-chat {
-            padding: 8px 0;
-            justify-content: center;
-            border-top-color: $color-text-muted;
-            border-bottom-color: $color-text-muted;
-        }
-
-        .side-panel__new-chat-inner {
-            width: 32px;
-            height: 32px;
             padding: 0;
             justify-content: center;
         }
 
-        .side-panel__list {
-            width: 100%;
-            align-items: center;
+
+        .side-panel__heading {
+            opacity: 0;
+            transition: opacity 0.1s ease;
+            pointer-events: none;
+        }
+
+        .side-panel__toggle {
+            margin-right: 2px;
+        }
+
+        .side-panel__new-chat {
+            border-top-color: $color-text-muted;
+            border-bottom-color: $color-text-muted;
+        }
+
+        .side-panel__new-chat-label {
+            opacity: 0;
+            transition: opacity 0.1s ease;
+            pointer-events: none;
         }
 
         .side-panel__footer {
-            width: 40px;
-
             :deep(.button) {
                 width: 40px;
-                height: 32px;
-                min-height: 32px;
-                padding: 8px 12px;
+                height: 36px;
+                min-height: 36px;
+                padding: 0 11px;
                 gap: 0;
             }
 
             :deep(.button__label) {
-                display: none;
+                max-width: 0;
+                opacity: 0;
+                transition:
+                    opacity 0.1s ease,
+                    max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             }
         }
     }
-}
-</style>
-<style lang="scss">
-.side-panel-tooltip {
-    position: fixed;
-    z-index: 1000;
-    transform: translateY(-50%);
-    pointer-events: none;
 }
 </style>

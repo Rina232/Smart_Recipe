@@ -57,40 +57,23 @@ function handleTrailingClick() {
 </script>
 
 <template>
-    <div class="form-control" :class="{ 'form-control--error': errors.length > 0 }">
+    <div class="form-control" :class="{
+        'form-control--error': errors.length > 0,
+        'form-control--disabled': disabled,
+    }">
         <label v-if="label" :for="id" class="form-control__label">{{ label }}</label>
 
         <div class="form-control__field">
-            <textarea
-                :id="id"
-                ref="textareaRef"
-                v-model="model"
-                :rows="rows"
-                :placeholder="placeholder"
-                :disabled="disabled"
-                class="form-control__textarea"
-                :aria-invalid="errors.length > 0"
-                :aria-describedby="errors.length > 0 ? `${id}-error` : undefined"
-                @keydown="handleKeydown"
-                @focus="emit('focus', $event)"
-                @blur="emit('blur', $event)"
-            />
+            <textarea :id="id" ref="textareaRef" v-model="model" :rows="rows" :placeholder="placeholder"
+                :disabled="disabled" class="form-control__textarea" :aria-invalid="errors.length > 0"
+                :aria-describedby="errors.length > 0 ? `${id}-error` : undefined" @keydown="handleKeydown"
+                @focus="emit('focus', $event)" @blur="emit('blur', $event)" />
 
-            <button
-                v-if="trailingIcon"
-                type="button"
-                class="form-control__trailing-button"
-                :class="{ 'form-control__trailing-button--active': hasContent }"
-                :disabled="!hasContent || disabled"
-                aria-label="Отправить сообщение"
-                @click="handleTrailingClick"
-            >
-                <div
-                    class="form-control__trailing-icon"
-                    :class="{ 'form-control__trailing-icon--active': hasContent }"
-                    :style="{ '--icon': `url('${trailingIcon}')` }"
-                    aria-hidden="true"
-                />
+            <button v-if="trailingIcon" type="button" class="form-control__trailing-button"
+                :class="{ 'form-control__trailing-button--active': hasContent }" :disabled="!hasContent || disabled"
+                aria-label="Отправить сообщение" @click="handleTrailingClick">
+                <div class="form-control__trailing-icon" :class="{ 'form-control__trailing-icon--active': hasContent }"
+                    :style="{ '--icon': `url('${trailingIcon}')` }" aria-hidden="true" />
             </button>
         </div>
 
@@ -225,6 +208,19 @@ function handleTrailingClick() {
 
         .form-control__trailing-icon {
             background-color: $color-status-danger;
+        }
+    }
+
+    &--disabled {
+        .form-control__field {
+            background-color: rgba($color-surface-1, 0.6);
+            border-color: $color-border-main;
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .form-control__textarea {
+            cursor: not-allowed;
         }
     }
 }

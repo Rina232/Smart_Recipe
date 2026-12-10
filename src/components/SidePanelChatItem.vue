@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onBeforeUnmount } from 'vue'
+import { ref } from 'vue'
 import Caption from './Caption.vue'
-import Button from './Button.vue'
+import ConfirmPopup from './ConfirmPopup.vue'
 
 interface Props {
     title: string;
@@ -23,54 +23,37 @@ const emit = defineEmits<{
 
 const itemRef = ref<HTMLDivElement | null>(null)
 const deleteBtnRef = ref<HTMLButtonElement | null>(null)
-
-const isDeleteConfirmOpen = ref(false)
-const isDeleteConfirmFading = ref(false)
+const isDeleteTooltipVisible = ref(false)
 const isTitleTooltipVisible = ref(false)
+const isConfirmOpen = ref(false)
 const tooltipStyle = ref({ top: '0px', left: '0px' })
 
-let hideTimer: ReturnType<typeof setTimeout> | null = null
-
-function clearHideTimer() {
-    if (hideTimer) {
-        clearTimeout(hideTimer)
-        hideTimer = null
-    }
-}
-
-function openDeleteConfirm() {
+function showDeleteTooltip() {
     if (!deleteBtnRef.value) return
-    clearHideTimer()
     const rect = deleteBtnRef.value.getBoundingClientRect()
     tooltipStyle.value = {
         top: `${rect.top - 6}px`,
         left: `${rect.left + rect.width / 2}px`,
     }
-    isDeleteConfirmFading.value = false
-    isDeleteConfirmOpen.value = true
+    isDeleteTooltipVisible.value = true
 }
 
-function scheduleCloseDeleteConfirm() {
-    if (!isDeleteConfirmOpen.value) return
-    clearHideTimer()
-    isDeleteConfirmFading.value = true
-    hideTimer = setTimeout(() => {
-        isDeleteConfirmOpen.value = false
-        isDeleteConfirmFading.value = false
-    }, 750)
+function hideDeleteTooltip() {
+    isDeleteTooltipVisible.value = false
 }
 
-function keepDeleteConfirmOpen() {
-    if (!isDeleteConfirmOpen.value) return
-    clearHideTimer()
-    isDeleteConfirmFading.value = false
+function openDeleteConfirm() {
+    hideDeleteTooltip()
+    isConfirmOpen.value = true
 }
 
-function confirmDelete() {
-    clearHideTimer()
-    isDeleteConfirmOpen.value = false
-    isDeleteConfirmFading.value = false
+function handleConfirmDelete() {
+    isConfirmOpen.value = false
     emit('delete')
+}
+
+function handleCancelDelete() {
+    isConfirmOpen.value = false
 }
 
 function showTitleTooltip() {
@@ -86,8 +69,6 @@ function showTitleTooltip() {
 function hideTitleTooltip() {
     isTitleTooltipVisible.value = false
 }
-
-onBeforeUnmount(clearHideTimer)
 </script>
 
 <template>
@@ -108,23 +89,13 @@ onBeforeUnmount(clearHideTimer)
         @focus="showTitleTooltip"
         @blur="hideTitleTooltip"
     >
-        <template v-if="collapsed">
-            <div class="chat-item__chat-icon" aria-hidden="true" />
+        <!-- Collapsed icon layer -->
+        <div class="chat-item__collapsed-layer" aria-hidden="true">
+            <div class="chat-item__chat-icon" />
+        </div>
 
-            <Teleport to="body">
-                <Caption
-                    v-if="isTitleTooltipVisible"
-                    type="default"
-                    class="chat-item-title-tooltip"
-                    :style="tooltipStyle"
-                    role="tooltip"
-                >
-                    {{ title }}
-                </Caption>
-            </Teleport>
-        </template>
-
-        <template v-else>
+        <!-- Expanded content layer (fixed width prevents text reflow during slide) -->
+        <div class="chat-item__expanded-layer" :aria-hidden="collapsed">
             <span class="chat-item__title">{{ title }}</span>
 
             <div class="chat-item__delete-wrapper">
@@ -132,35 +103,52 @@ onBeforeUnmount(clearHideTimer)
                     ref="deleteBtnRef"
                     type="button"
                     class="chat-item__delete"
+                    :tabindex="collapsed ? -1 : 0"
                     :aria-label="deleteTooltip"
                     @click.stop="openDeleteConfirm"
-                    @mouseenter="keepDeleteConfirmOpen"
-                    @mouseleave="scheduleCloseDeleteConfirm"
+                    @mouseenter="showDeleteTooltip"
+                    @mouseleave="hideDeleteTooltip"
+                    @focus="showDeleteTooltip"
+                    @blur="hideDeleteTooltip"
                 >
                     <div class="chat-item__icon" aria-hidden="true" />
                 </button>
-
-                <Teleport to="body">
-                    <div
-                        v-if="deleteTooltip && isDeleteConfirmOpen"
-                        class="chat-item-confirm-popup"
-                        :class="{ 'chat-item-confirm-popup--fading': isDeleteConfirmFading }"
-                        :style="tooltipStyle"
-                        @mouseenter="keepDeleteConfirmOpen"
-                        @mouseleave="scheduleCloseDeleteConfirm"
-                        @click.stop
-                    >
-                        <Button
-                            variant="primary"
-                            class="chat-item-confirm-popup__btn"
-                            @click="confirmDelete"
-                        >
-                            {{ deleteTooltip }}
-                        </Button>
-                    </div>
-                </Teleport>
             </div>
-        </template>
+        </div>
+
+        <Teleport to="body">
+            <Caption
+                v-if="collapsed && isTitleTooltipVisible"
+                type="default"
+                class="chat-item-title-tooltip"
+                :style="tooltipStyle"
+                role="tooltip"
+            >
+                {{ title }}
+            </Caption>
+        </Teleport>
+
+        <Teleport to="body">
+            <Caption
+                v-if="!collapsed && deleteTooltip && isDeleteTooltipVisible"
+                type="danger"
+                class="chat-item-tooltip"
+                :style="tooltipStyle"
+                role="tooltip"
+            >
+                {{ deleteTooltip }}
+            </Caption>
+        </Teleport>
+
+        <ConfirmPopup
+            :open="isConfirmOpen"
+            title="Удалить чат?"
+            :description="`Чат «${title}» будет удалён без возможности восстановления.`"
+            confirm-label="Удалить"
+            cancel-label="Отмена"
+            @confirm="handleConfirmDelete"
+            @cancel="handleCancelDelete"
+        />
     </div>
 </template>
 
@@ -172,15 +160,18 @@ onBeforeUnmount(clearHideTimer)
     position: relative;
     display: flex;
     width: 100%;
-    min-height: 35px;
-    padding: 8px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 8px;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
     color: $color-text-main;
     border-radius: 8px;
-    transition: background-color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        padding 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
+    overflow: hidden;
 
     &:hover {
         background-color: rgba($color-surface-highlight, 0.65);
@@ -195,13 +186,11 @@ onBeforeUnmount(clearHideTimer)
     }
 
     &--collapsed {
-        width: 36px;
-        height: 36px;
-        min-height: 36px;
+        width: 40px;
+        height: 38px;
+        min-height: 38px;
         padding: 0;
         flex-shrink: 0;
-        justify-content: center;
-        gap: 0;
     }
 
     &:focus-visible {
@@ -214,6 +203,39 @@ onBeforeUnmount(clearHideTimer)
     &:focus-within .chat-item__delete {
         opacity: 1;
         pointer-events: auto;
+    }
+
+    &__collapsed-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+    }
+
+    &--collapsed &__collapsed-layer {
+        opacity: 1;
+        transition-delay: 0.08s;
+    }
+
+    &__expanded-layer {
+        display: flex;
+        width: 228px; // 292px panel - 48px padding - 16px item padding
+        min-width: 228px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        opacity: 1;
+        transition: opacity 0.18s ease 0.06s;
+    }
+
+    &--collapsed &__expanded-layer {
+        opacity: 0;
+        transition: opacity 0.12s ease;
+        pointer-events: none;
     }
 
     &__chat-icon {
@@ -290,36 +312,5 @@ onBeforeUnmount(clearHideTimer)
         -webkit-mask-position: center;
         -webkit-mask-size: contain;
     }
-}
-</style>
-
-<style lang="scss">
-@use '@/scss/mixins' as *;
-
-.chat-item-confirm-popup {
-    position: fixed;
-    z-index: 1000;
-    opacity: 1;
-    transform: translate(-50%, -100%);
-    transition: opacity 750ms ease;
-    pointer-events: auto;
-
-    &--fading {
-        opacity: 0;
-    }
-
-    &__btn.button {
-        @include text-caption-regular;
-        min-height: 28px;
-        padding: 6px 10px;
-        line-height: 14px;
-    }
-}
-
-.chat-item-title-tooltip {
-    position: fixed;
-    z-index: 1000;
-    transform: translateY(-50%);
-    pointer-events: none;
 }
 </style>

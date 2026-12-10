@@ -13,15 +13,17 @@ import {
     sendGuestFollowUp,
 } from '@/api';
 
-// Shared across NewChatView -> Chat.vue navigation for guest sessions
 const sharedGuestMessages = ref<ChatHistoryMessage[]>([]);
+const sharedActiveMessages = ref<ChatHistoryMessage[]>([]);
+const sharedIsSending = ref(false);
+const activeStreamChatId = ref<string | null>(null);
 
 export function useUserChats(autoFetchList = true) {
     const sidebarChats = ref<ChatSummary[]>([]);
-    const messages = ref<ChatHistoryMessage[]>([]);
+    const messages = sharedActiveMessages;
     const isLoadingList = ref(false);
     const isLoadingChat = ref(false);
-    const isSending = ref(false);
+    const isSending = sharedIsSending;
 
     async function fetchChatList() {
         isLoadingList.value = true;
@@ -44,16 +46,21 @@ export function useUserChats(autoFetchList = true) {
             return;
         }
 
+        // If this chat is currently awaiting its initial LLM reply from ChatNew, keep optimistic state
+        if (activeStreamChatId.value === chatId && isSending.value) {
+            return;
+        }
+
         const numericId = Number(chatId);
         if (!numericId || Number.isNaN(numericId)) return;
 
         isLoadingChat.value = true;
+        messages.value = [];
         try {
             const res = await getChatDetails({ chatId: numericId });
             if (res.ok) {
                 messages.value = res.data.messages;
             } else {
-                console.warn('Failed to load chat details:', res.message);
                 messages.value = [];
             }
         } finally {
@@ -61,18 +68,30 @@ export function useUserChats(autoFetchList = true) {
         }
     }
 
-    async function startNewChat(prompt: string, isGuest = false): Promise<string | null> {
+    async function startNewChat(
+        prompt: string,
+        isGuest = false,
+        onCreated?: (chatId: string) => void
+    ): Promise<string | null> {
         isSending.value = true;
+        const userMsg: ChatHistoryMessage = {
+            sender: 'user',
+            messageId: Date.now(),
+            message: prompt,
+        };
+
         try {
             if (isGuest) {
-                sharedGuestMessages.value = [
-                    { sender: 'user', messageId: Date.now(), message: prompt },
-                ];
+                sharedGuestMessages.value = [userMsg];
+                messages.value = [userMsg];
+                activeStreamChatId.value = 'guest';
+                onCreated?.('guest');
+
                 const replyRes = await sendGuestMessage({ content: prompt });
                 if (replyRes.ok) {
                     sharedGuestMessages.value.push(replyRes.data.message);
+                    messages.value = [...sharedGuestMessages.value];
                 }
-                messages.value = [...sharedGuestMessages.value];
                 return 'guest';
             }
 
@@ -85,14 +104,22 @@ export function useUserChats(autoFetchList = true) {
                 title: createRes.data.name,
             });
 
-            await sendMessage({
+            messages.value = [userMsg];
+            activeStreamChatId.value = newId;
+            onCreated?.(newId);
+
+            const replyRes = await sendMessage({
                 chatId: createRes.data.chatId,
                 content: prompt,
             });
+            if (replyRes.ok) {
+                messages.value.push(replyRes.data.message);
+            }
 
             return newId;
         } finally {
             isSending.value = false;
+            activeStreamChatId.value = null;
         }
     }
 

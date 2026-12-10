@@ -1,125 +1,145 @@
-import { ref, watch, onMounted, type Ref } from 'vue';
-import type { ChatStatus } from '@/types/chat';
-import { getUserDetails, getUserChatList } from '@/api';
+import { ref, watch, onMounted } from 'vue';
+import type { StatPeriod } from '@/components/TimedStatGroup.vue';
+import type { TableSortState } from '@/components/DataTable.vue';
+import type { FilterOrder } from '@/types/stats';
+import type { UserStatsRequest } from '@/api/Stats/types';
+import { getTimedUserStats } from '@/api';
 
-export interface UserChatRow extends Record<string, unknown> {
+const PERIOD_TO_DAYS: Record<StatPeriod, number> = {
+    '1d': 1,
+    '3d': 3,
+    '7d': 7,
+    '1m': 30,
+};
+
+export interface AdminUserRow extends Record<string, unknown> {
     id: string;
-    title: string;
-    createdAt: Date;
+    userId: number;
+    name: string;
+    totalChats: number;
+    activeChats: number;
+    totalMessages: number;
+    periodMessages: number;
     lastActivity: Date;
-    messagesCount: number;
-    status: ChatStatus;
 }
 
-export interface RecentActivity {
-    id: string;
-    text: string;
-}
+const COLUMN_TO_FILTER_KEY: Record<string, keyof UserStatsRequest['filters']> = {
+    name: 'name',
+    totalChats: 'chatsTotal',
+    activeChats: 'activeChats',
+    totalMessages: 'messagesTotal',
+    periodMessages: 'messagesPeriod',
+    lastActivity: 'lastActivity',
+};
 
-export function useAdminUserDetails(userId: Ref<string>, chatPageSize = 3) {
-    const isLoadingDetails = ref(false);
-    const isLoadingChats = ref(false);
+export function useAdminUsersTable(initialPageSize = 5) {
+    const searchQuery = ref('');
+    const messagesPeriod = ref<StatPeriod>('7d');
+    const currentPage = ref(1);
+    const pageSize = ref(initialPageSize);
+    const sortState = ref<TableSortState>({ key: null, order: 'off' });
 
-    const user = ref({
-        id: userId.value,
-        username: '',
-        isAdmin: false,
-        joinedAt: new Date(),
-        lastSeenAt: new Date(),
-        stats: {
-            totalChats: 0,
-            activeChats: 0,
-            totalMessages: 0,
-            periodMessages: 0,
-        },
-    });
+    const users = ref<AdminUserRow[]>([]);
+    const totalUsersCount = ref(0);
+    const isLoading = ref(false);
 
-    const recentActivities = ref<RecentActivity[]>([]);
-    const userChats = ref<UserChatRow[]>([]);
-    const chatPage = ref(1);
-    const totalChatsCount = ref(0);
+    const pageCursors = ref<Record<number, number>>({ 1: 0 });
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    let skipPageWatch = false;
 
-    async function fetchUserDetails() {
-        const numericId = Number(userId.value);
-        if (!numericId) return;
-
-        isLoadingDetails.value = true;
+    async function fetchUsers() {
+        isLoading.value = true;
         try {
-            const res = await getUserDetails({ userId: numericId });
-            if (res.ok) {
-                const d = res.data;
-                user.value = {
-                    id: String(d.userId),
-                    username: d.name,
-                    isAdmin: d.role === 'admin',
-                    joinedAt: new Date(d.joinDate),
-                    lastSeenAt: new Date(d.lastActivity),
-                    stats: {
-                        totalChats: d.chatsTotal,
-                        activeChats: d.activeChats,
-                        totalMessages: d.messagesTotal,
-                        periodMessages: d.messagesWeekly,
-                    },
-                };
+            const filters: UserStatsRequest['filters'] = {
+                name: 'off',
+                chatsTotal: 'off',
+                activeChats: 'off',
+                messagesTotal: 'off',
+                messagesPeriod: 'off',
+                lastActivity: 'off',
+            };
 
-                recentActivities.value = d.lastActivityRecords.map((text, idx) => ({
-                    id: String(idx + 1),
-                    text,
-                }));
+            if (sortState.value.key && sortState.value.order !== 'off') {
+                const filterKey = COLUMN_TO_FILTER_KEY[sortState.value.key];
+                if (filterKey) {
+                    filters[filterKey] = sortState.value.order as FilterOrder;
+                }
             }
-        } finally {
-            isLoadingDetails.value = false;
-        }
-    }
 
-    async function fetchUserChats() {
-        const numericId = Number(userId.value);
-        if (!numericId) return;
+            const lastUserId = pageCursors.value[currentPage.value] ?? 0;
 
-        isLoadingChats.value = true;
-        try {
-            const res = await getUserChatList({
-                userId: numericId,
-                lastChatId: 0,
+            const res = await getTimedUserStats({
+                timeSpan: PERIOD_TO_DAYS[messagesPeriod.value],
+                filters,
+                lastUserId,
+                query: searchQuery.value,
             });
 
             if (res.ok) {
-                userChats.value = res.data.chats.map((c) => ({
-                    id: String(c.chatId),
-                    title: c.name,
-                    createdAt: new Date(c.createdAt),
-                    lastActivity: new Date(c.lastActivity),
-                    messagesCount: c.messages,
-                    status: c.status,
+                const mapped: AdminUserRow[] = res.data.records.map((rec) => ({
+                    id: String(rec.userId),
+                    userId: rec.userId,
+                    name: rec.name,
+                    totalChats: rec.chatsTotal,
+                    activeChats: rec.activeChats,
+                    totalMessages: rec.messagesTotal,
+                    periodMessages: rec.messagesPeriod,
+                    lastActivity: new Date(rec.lastActivity),
                 }));
-                totalChatsCount.value = res.data.chats.length;
+
+                users.value = mapped;
+                totalUsersCount.value = res.data.recordsTotal;
+
+                // Sync pageSize to the actual batch size returned on page 1
+                if (currentPage.value === 1 && mapped.length > 0 && res.data.recordsTotal > mapped.length) {
+                    pageSize.value = mapped.length;
+                }
+
+                const lastRecord = mapped[mapped.length - 1];
+                if (lastRecord) {
+                    pageCursors.value[currentPage.value + 1] = lastRecord.userId;
+                }
             }
         } finally {
-            isLoadingChats.value = false;
+            isLoading.value = false;
         }
     }
 
-    watch(userId, () => {
-        chatPage.value = 1;
-        fetchUserDetails();
-        fetchUserChats();
+    function resetAndFetch() {
+        pageCursors.value = { 1: 0 };
+        if (currentPage.value !== 1) {
+            skipPageWatch = true;
+            currentPage.value = 1;
+        }
+        fetchUsers();
+    }
+
+    watch(searchQuery, () => {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(resetAndFetch, 300);
     });
 
-    watch(chatPage, fetchUserChats);
+    watch([messagesPeriod, sortState], resetAndFetch, { deep: true });
 
-    onMounted(() => {
-        fetchUserDetails();
-        fetchUserChats();
+    watch(currentPage, () => {
+        if (skipPageWatch) {
+            skipPageWatch = false;
+            return;
+        }
+        fetchUsers();
     });
+
+    onMounted(fetchUsers);
 
     return {
-        user,
-        recentActivities,
-        userChats,
-        chatPage,
-        chatPageSize,
-        totalChatsCount,
-        isLoadingDetails,
-        isLoadingChats,
+        searchQuery,
+        messagesPeriod,
+        currentPage,
+        pageSize,
+        sortState,
+        users,
+        totalUsersCount,
+        isLoading,
+        refreshUsers: fetchUsers,
     };
 }

@@ -28,16 +28,16 @@ async function handleSubmit() {
     if (!trimmed || props.disabled || isSending.value) return;
 
     const isGuest = Boolean(userStore.isGuest);
-    const chatId = await startNewChat(trimmed, isGuest);
     prompt.value = '';
 
-    if (chatId) {
+    await startNewChat(trimmed, isGuest, (chatId) => {
         if (!isGuest) {
             emit('chat-created');
         }
         router.push({ name: 'chat', params: { chatId } });
-    }
+    });
 }
+
 </script>
 
 <template>

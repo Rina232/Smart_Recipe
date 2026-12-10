@@ -1,6 +1,6 @@
 import type { ApiResult } from "@/api/types";
 
-export const MOCK_DELAY_MS = 1000;
+export const MOCK_DELAY_MS = 10000;
 
 export function delay(ms = MOCK_DELAY_MS): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));

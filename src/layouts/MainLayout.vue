@@ -21,19 +21,27 @@ const activeChatId = computed<string | null>(() => {
 
 const userStore = useUserStore();
 
+const isLoadingChats = ref(false);
+
 async function loadChats() {
     if (userStore.isGuest) {
         chats.value = [];
         return;
     }
-    const result = await getChatList();
-    if (result.ok) {
-        chats.value = result.data.chats.map((chat) => ({
-            id: String(chat.chatId),
-            title: chat.name,
-        }));
+    isLoadingChats.value = true;
+    try {
+        const result = await getChatList();
+        if (result.ok) {
+            chats.value = result.data.chats.map((chat) => ({
+                id: String(chat.chatId),
+                title: chat.name,
+            }));
+        }
+    } finally {
+        isLoadingChats.value = false;
     }
 }
+
 
 
 onMounted(loadChats);
@@ -66,8 +74,8 @@ async function handleDeleteChat(id: string) {
 <template>
     <div class="main-layout">
         <SidePanel :chats="chats" :active-chat-id="activeChatId" :collapsed="isSidebarCollapsed"
-            @toggle-sidebar="toggleSidebar" @new-chat="handleNewChat" @select-chat="handleSelectChat"
-            @delete-chat="handleDeleteChat" />
+            :loading="isLoadingChats" @toggle-sidebar="toggleSidebar" @new-chat="handleNewChat"
+            @select-chat="handleSelectChat" @delete-chat="handleDeleteChat" />
 
         <main class="main-layout__content">
             <RouterView @chat-created="loadChats" />
