@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Props {
-    label: string;
+    label?: string;
     id: string;
     type?: 'text' | 'password';
     placeholder?: string;
@@ -38,7 +38,7 @@ function onBlur(event: FocusEvent) {
 
 <template>
     <div class="form-control" :class="{ 'form-control--error': errors.length > 0 }">
-        <label :for="id" class="form-control__label">{{ label }}</label>
+        <label v-if="label" :for="id" class="form-control__label">{{ label }}</label>
 
         <div class="form-control__field">
             <img v-if="leadingIcon" :src="leadingIcon" alt="" class="form-control__leading-icon" />

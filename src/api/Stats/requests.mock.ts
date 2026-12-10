@@ -1,0 +1,79 @@
+import type { ApiResult } from '../types';
+import { delay, ok } from '@/utils/mockUtils';
+import type {
+    UsersGlobalResponse,
+    GlobalStatsRequest,
+    GlobalStatsResponse,
+    UserStatsRequest,
+    UserStatsResponse,
+} from './types';
+import {
+    MOCK_USERS_GLOBAL,
+    MOCK_GLOBAL_STATS,
+    MOCK_USER_STATS,
+} from '@/mock/data'; // Adjust to your mocks file path
+
+export async function getGlobalUserStats(): Promise<ApiResult<UsersGlobalResponse>> {
+    await delay();
+    return ok(structuredClone(MOCK_USERS_GLOBAL));
+}
+
+export async function getTimedGlobalStats(
+    data: GlobalStatsRequest,
+): Promise<ApiResult<GlobalStatsResponse>> {
+    await delay();
+    const multiplier = data.timeSpan / 7;
+    return ok({
+        activeUserStats: {
+            count: Math.max(1, Math.round(MOCK_GLOBAL_STATS.activeUserStats.count * multiplier)),
+            growth: MOCK_GLOBAL_STATS.activeUserStats.growth,
+        },
+        newChatStats: {
+            count: Math.max(1, Math.round(MOCK_GLOBAL_STATS.newChatStats.count * multiplier)),
+            growth: MOCK_GLOBAL_STATS.newChatStats.growth,
+        },
+        newMessageStats: {
+            count: Math.max(1, Math.round(MOCK_GLOBAL_STATS.newMessageStats.count * multiplier)),
+            growth: MOCK_GLOBAL_STATS.newMessageStats.growth,
+        },
+    });
+}
+
+export async function getTimedUserStats(
+    data: UserStatsRequest,
+): Promise<ApiResult<UserStatsResponse>> {
+    await delay();
+
+    let records = structuredClone(MOCK_USER_STATS.records);
+
+    if (data.query.trim()) {
+        const q = data.query.trim().toLowerCase();
+        records = records.filter((r) => r.name.toLowerCase().includes(q));
+    }
+
+    const activeSortEntry = Object.entries(data.filters).find(
+        ([, order]) => order !== 'off',
+    ) as [keyof UserStatsRequest['filters'], 'asc' | 'desc'] | undefined;
+
+    if (activeSortEntry) {
+        const [field, order] = activeSortEntry;
+        const dir = order === 'asc' ? 1 : -1;
+
+        records.sort((a, b) => {
+            const valA = a[field];
+            const valB = b[field];
+            if (valA instanceof Date && valB instanceof Date) {
+                return (valA.getTime() - valB.getTime()) * dir;
+            }
+            if (typeof valA === 'string' && typeof valB === 'string') {
+                return valA.localeCompare(valB, 'ru') * dir;
+            }
+            return (Number(valA) - Number(valB)) * dir;
+        });
+    }
+
+    return ok({
+        records,
+        recordsTotal: data.query.trim() ? records.length : MOCK_USER_STATS.recordsTotal,
+    });
+}

@@ -4,7 +4,6 @@ import { createWebHistory } from 'vue-router';
 import { useUserStore } from '@/stores/user';
 
 import AdminOverview from '@/pages/AdminOverview.vue';
-import Chat from '@/pages/Chat.vue';
 import Login from '@/pages/Login.vue';
 import Register from '@/pages/Register.vue';
 
@@ -12,6 +11,8 @@ import { Access } from './types';
 
 import type { AppRoute } from './types';
 import UserDetails from '@/pages/UserDetails.vue';
+import ChatNew from '@/pages/ChatNew.vue';
+import Chat from '@/pages/Chat.vue';
 
 const routes: AppRoute[] = [
     {
@@ -32,7 +33,7 @@ const routes: AppRoute[] = [
     },
     {
         path: '/chat/new',
-        component: Chat,
+        component: ChatNew,
         name: 'chat-new',
         meta: {
             access: Access.Everyone,
