@@ -1,0 +1,28 @@
+@use 'mixins' as *;
+@use 'variables' as *;
+
+// ==========================================================================
+// БАЗОВЫЕ СТИЛИ ТЕГОВ И УТИЛИТАРНЫЕ КЛАССЫ
+// ==========================================================================
+
+body {
+    @include text-body-regular;
+    color: $color-text-main;
+    background-color: $color-surface-0;
+}
+
+h1 {
+    @include text-heading-h1;
+}
+
+h2 {
+    @include text-heading-h2;
+}
+
+h3 {
+    @include text-heading-h3;
+}
+
+h4 {
+    @include text-heading-h4;
+}

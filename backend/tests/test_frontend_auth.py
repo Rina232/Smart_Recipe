@@ -10,10 +10,10 @@ from app.routers.frontend_auth import COOKIE_NAME, current_cookie_user
 
 def test_api_registration_login_logout(client):
     response = client.post("/api/register", json={
-        "login": "FrontendUser", "nickname": "Тестовый пользователь", "password": "TestPassword123!"
+        "login": "FrontendUser", "name": "Тестовый пользователь", "password": "TestPassword123!"
     })
     assert response.status_code == 201, response.text
-    assert response.json() == {"nickname": "Тестовый пользователь", "role": "user"}
+    assert response.json() == {"name": "Тестовый пользователь", "role": "user"}
     cookie = client.cookies.get(COOKIE_NAME)
     assert cookie and "httponly" in response.headers["set-cookie"].lower()
 
@@ -34,7 +34,7 @@ def test_api_registration_login_logout(client):
     assert wrong.status_code == 401
     success = client.post("/api/login", json={"login": "FRONTENDUSER", "password": "TestPassword123!"})
     assert success.status_code == 200
-    assert success.json() == {"nickname": "Тестовый пользователь", "role": "user"}
+    assert success.json() == {"name": "Тестовый пользователь", "role": "user"}
     assert client.cookies.get(COOKIE_NAME)
 
 
@@ -54,3 +54,21 @@ def test_api_cookie_is_not_bearer(client):
     assert response.status_code == 201
     # Existing bearer endpoints remain bearer-only; they do not consume browser cookies.
     assert client.get("/auth/me").status_code == 401
+
+
+def test_preview_origin_login_and_registration_name(client):
+    response = client.post(
+        "/api/register",
+        headers={"Origin": "http://localhost:4173"},
+        json={"login": "previewuser", "name": "Тестовый пользователь", "password": "TestPassword123!"},
+    )
+    assert response.status_code == 201, response.text
+    assert response.json() == {"name": "Тестовый пользователь", "role": "user"}
+    assert client.post("/api/logout", headers={"Origin": "http://localhost:4173"}).status_code == 204
+    response = client.post(
+        "/api/login",
+        headers={"Origin": "http://localhost:4173"},
+        json={"login": "previewuser", "password": "TestPassword123!"},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json() == {"name": "Тестовый пользователь", "role": "user"}

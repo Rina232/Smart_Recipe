@@ -1,144 +1,216 @@
-<script setup>
-import { computed, ref, watch } from 'vue'
-import BaseIcon from './BaseIcon.vue'
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import type { LLMRecipe, Ingredient } from '@/types/chat'
+import { pluralizeUnit } from '@/utils/pluralize'
 
-const props = defineProps({ recipe: { type: Object, required: true } })
-const failed = ref(false)
-watch(() => props.recipe.image, () => { failed.value = false })
-const src = computed(() => {
-  const path = props.recipe.image
-  if (!path) return ''
-  if (/^https?:\/\//i.test(path)) return path
-  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
-})
-const nutrition = computed(() => {
-  const r = props.recipe
-  const items = [
-    r.calories == null ? null : `${r.calories} ккал`,
-    r.protein == null ? null : `${r.protein} г белка`,
-    r.fat == null ? null : `${r.fat} г жиров`,
-    r.carbs == null ? null : `${r.carbs} г углеводов`,
-  ].filter(Boolean)
-  return items.length ? items : ['КБЖУ: нет данных']
-})
+type RecipeCardData = Pick<
+    LLMRecipe,
+    'name' | 'cookingTime' | 'nutritionalValue' | 'imageUrl' | 'ingredientList'
+>
+
+interface Props {
+    recipe: RecipeCardData;
+}
+
+const props = defineProps<Props>()
+
+const PLACEHOLDER_IMAGE = '/assets/dish-placeholder.png'
+const imgSrc = ref(props.recipe.imageUrl || PLACEHOLDER_IMAGE)
+
+watch(
+    () => props.recipe.imageUrl,
+    (newUrl) => {
+        imgSrc.value = newUrl || PLACEHOLDER_IMAGE
+    }
+)
+
+function handleImageError() {
+    if (imgSrc.value !== PLACEHOLDER_IMAGE) {
+        imgSrc.value = PLACEHOLDER_IMAGE
+    }
+}
+
+function formatIngredient(item: Ingredient): string {
+    if (item.pluralize) {
+        const unitLabel = item.quantity === null ? item.unit : pluralizeUnit(item.quantity, item.unit)
+        return `${item.name} — ${item.quantity} ${unitLabel}`
+    }
+
+    const compactUnits = new Set(['г', 'кг', 'мл', 'л'])
+    const separator = compactUnits.has(item.unit.trim().toLowerCase()) ? '' : ' '
+    return `${item.name} — ${item.quantity}${separator}${item.unit}`
+}
 </script>
 
 <template>
-  <article class="recipe">
-    <img v-if="src && !failed" class="recipe__image" :src="src" :alt="recipe.title" @error="failed = true" />
-    <div v-else class="recipe__image recipe__image--empty" role="img" :aria-label="`Фото блюда «${recipe.title}» пока нет`">
-      <BaseIcon name="deco/bowl-noodles" size="2.5rem" />
-    </div>
+    <article class="recipe-card">
+        <div class="recipe-card__media">
+            <img
+                :src="imgSrc"
+                :alt="recipe.name"
+                class="recipe-card__image"
+                loading="lazy"
+                @error="handleImageError"
+            />
+        </div>
 
-    <div class="recipe__body">
-      <h2 class="recipe__title">{{ recipe.title }}</h2>
+        <div class="recipe-card__body">
+            <h2 class="recipe-card__title">{{ recipe.name }}</h2>
 
-      <ul class="recipe__nutrition">
-        <li v-for="item in nutrition" :key="item">{{ item }}</li>
-      </ul>
+            <!-- КБЖУ -->
+            <div class="recipe-card__macros" aria-label="Пищевая ценность">
+                <span class="recipe-card__macro-item">
+                    {{ (recipe.nutritionalValue?.calorie ?? '—') }} ккал
+                </span>
+                <span class="recipe-card__dot" aria-hidden="true" />
+                <span class="recipe-card__macro-item">
+                    {{ (recipe.nutritionalValue?.protein ?? '—') }}г белка
+                </span>
+                <span class="recipe-card__dot" aria-hidden="true" />
+                <span class="recipe-card__macro-item">
+                    {{ (recipe.nutritionalValue?.fat ?? '—') }}г жиров
+                </span>
+                <span class="recipe-card__dot" aria-hidden="true" />
+                <span class="recipe-card__macro-item">
+                    {{ (recipe.nutritionalValue?.carbohydrate ?? '—') }}г углеводов
+                </span>
+            </div>
 
-      <p class="recipe__time">
-        <span class="recipe__time-label">Время приготовления:</span>
-        <span>{{ recipe.time }}</span>
-      </p>
+            <!-- Время приготовления -->
+            <p class="recipe-card__time">
+                <strong class="recipe-card__label">Время приготовления:</strong>
+                <span>{{ recipe.cookingTime }} мин.</span>
+            </p>
 
-      <div class="recipe__ingredients">
-        <h3 class="recipe__ingredients-title">Ингредиенты:</h3>
-        <ul class="recipe__list">
-          <li v-for="item in recipe.ingredients" :key="item.name">{{ item.name }} — {{ item.amount }}</li>
-        </ul>
-      </div>
-    </div>
-  </article>
+            <!-- Ингредиенты -->
+            <div v-if="recipe.ingredientList.length" class="recipe-card__ingredients">
+                <h3 class="recipe-card__label">Ингредиенты:</h3>
+                <ul class="recipe-card__list">
+                    <li
+                        v-for="(ingredient, index) in recipe.ingredientList"
+                        :key="`${ingredient.name}-${index}`"
+                        class="recipe-card__list-item"
+                    >
+                        <span class="recipe-card__dot" aria-hidden="true" />
+                        <span>{{ formatIngredient(ingredient) }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </article>
 </template>
 
-<style scoped>
-.recipe {
-  width: min(100%, 28rem);
-  background: var(--surface-1);
-  border: 1px solid var(--border-main);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.recipe__image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3.4 / 1;
-  object-fit: cover;
-  border-bottom: 1px solid var(--border-main);
-}
-.recipe__image--empty {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, var(--surface-highlight), var(--surface-0));
-  color: var(--text-muted);
-}
-.recipe__body {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-}
-.recipe__title {
-  font: var(--text-h2);
-  color: var(--text-main);
-}
-.recipe__nutrition {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
-  font: var(--text-body-regular);
-}
-.recipe__nutrition li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.recipe__nutrition li + li::before {
-  content: '';
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-.recipe__time {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  font: var(--text-body-regular);
-}
-.recipe__time-label {
-  font: var(--text-body-strong);
-}
-.recipe__ingredients {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.recipe__ingredients-title {
-  font: var(--text-body-strong);
-}
-.recipe__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-left: 1rem;
-  font: var(--text-body-regular);
-}
-.recipe__list li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.recipe__list li::before {
-  content: '';
-  flex: none;
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 50%;
-  background: currentColor;
+<style scoped lang="scss">
+@use '@/scss/variables' as *;
+@use '@/scss/mixins' as *;
+
+.recipe-card {
+    display: flex;
+    width: 100%;
+    max-width: 449px;
+    flex-direction: column;
+    background-color: $color-surface-1; // #FFFDF8
+    border: 1px solid $color-border-main; // #E4D9CC
+    border-radius: 12px;
+    overflow: hidden;
+
+    &__media {
+        width: 100%;
+        height: 132px;
+        flex-shrink: 0;
+        background-color: $color-surface-highlight;
+        border-bottom: 1px solid $color-border-main; // #E4D9CC
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__body {
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    &__title {
+        @include text-heading-h3; // Alegreya Sans 24px
+        margin: 0;
+        color: $color-text-main; // #29252A
+        font-weight: 700;
+        line-height: 29px;
+    }
+
+    &__macros {
+        @include text-body-regular;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        color: $color-text-main;
+        line-height: 19px;
+    }
+
+    &__macro-item {
+        white-space: nowrap;
+    }
+
+    &__dot {
+        width: 4px;
+        height: 4px;
+        flex-shrink: 0;
+        background-color: $color-text-main; // #29252A
+        border-radius: 50%;
+    }
+
+    &__time {
+        @include text-body-regular;
+        display: flex;
+        margin: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        color: $color-text-main;
+        line-height: 19px;
+    }
+
+    &__label {
+        @include text-body-strong;
+        margin: 0;
+        color: $color-text-main;
+        line-height: 19px;
+    }
+
+    &__ingredients {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &__list {
+        display: flex;
+        width: 100%;
+        margin: 0;
+        padding: 0 0 0 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        list-style: none;
+    }
+
+    &__list-item {
+        @include text-body-regular;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $color-text-main;
+        line-height: 19px;
+    }
 }
 </style>

@@ -6,7 +6,7 @@ import os
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -24,7 +24,7 @@ COOKIE_NAME = "user_cookie"
 class ApiRegisterRequest(RegisterRequest):
     """Use frontend names while keeping existing registration validation."""
     username: str = Field(alias="login", min_length=3, max_length=30, pattern=r"^[A-Za-z0-9_-]+$")
-    display_name: str = Field(alias="nickname", min_length=3, max_length=30)
+    display_name: str = Field(validation_alias=AliasChoices("name", "nickname"), min_length=3, max_length=30)
 
 
 class ApiLoginRequest(LoginRequest):
@@ -32,7 +32,7 @@ class ApiLoginRequest(LoginRequest):
 
 
 class ApiAuthResponse(BaseModel):
-    nickname: str
+    name: str
     role: Literal["guest", "user", "admin"]
 
 
@@ -47,7 +47,7 @@ def _allowed_origin(request: Request) -> None:
     if not origin:
         return
     configured = os.getenv(
-        "SMART_RECIPE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        "SMART_RECIPE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
     )
     allowed = {value.strip() for value in configured.split(",") if value.strip()}
     # Swagger on the same origin as the backend is permitted as well.
@@ -101,7 +101,7 @@ def api_register(
         db=db,
     )
     _issue_cookie(response, result.access_token, result.expires_at)
-    return ApiAuthResponse(nickname=result.user.display_name, role=result.user.role)
+    return ApiAuthResponse(name=result.user.display_name, role=result.user.role)
 
 
 @router.post("/login", response_model=ApiAuthResponse)
@@ -114,7 +114,7 @@ def api_login(
     _allowed_origin(request)
     result = legacy_auth.login(LoginRequest(username=body.username, password=body.password), db=db)
     _issue_cookie(response, result.access_token, result.expires_at)
-    return ApiAuthResponse(nickname=result.user.display_name, role=result.user.role)
+    return ApiAuthResponse(name=result.user.display_name, role=result.user.role)
 
 
 @router.post("/logout", status_code=204)
@@ -139,4 +139,4 @@ def api_logout(
 @router.get("/me", response_model=ApiAuthResponse)
 def api_me(user: User = Depends(current_cookie_user)):
     """Restore the Vue session using only its HttpOnly cookie."""
-    return ApiAuthResponse(nickname=user.display_name, role=user.role)
+    return ApiAuthResponse(name=user.display_name, role=user.role)

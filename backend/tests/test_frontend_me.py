@@ -9,6 +9,6 @@ def test_cookie_session_me_and_logout(client):
     assert created.status_code == 201, created.text
     result = client.get('/api/me')
     assert result.status_code == 200, result.text
-    assert result.json() == {'nickname': 'Пользователь', 'role': 'user'}
+    assert result.json() == {'name': 'Пользователь', 'role': 'user'}
     assert client.post('/api/logout').status_code == 204
     assert client.get('/api/me').status_code == 401

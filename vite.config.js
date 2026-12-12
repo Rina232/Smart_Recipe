@@ -1,17 +1,19 @@
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import * as path from 'path';
 
 export default defineConfig({
-  plugins: [vue()],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  // Vue общается с FastAPI по тому же origin (/api). Cookie передаётся
-  // корректно даже при запуске frontend на порту 5173.
-  server: {
-    proxy: {
-      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+    plugins: [vue()],
+    resolve: {
+        alias: { '@': path.resolve(import.meta.dirname, 'src') },
     },
-  },
-})
+    preview: {
+        proxy: {
+            '/api': {
+                target: 'http://127.0.0.1:8000',
+                changeOrigin: true,
+            },
+        },
+    },
+});

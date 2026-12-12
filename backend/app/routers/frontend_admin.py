@@ -134,7 +134,15 @@ def get_global_user_stats(
     now, since, _ = span(7)
     total = count_users(db)
     created = count_users(db, since, now)
-    return {"user_count": total, "growth_percent": pct(total, total - created)}
+    growth = pct(total, total - created)
+    # The current Vue API client expects {count, growth}.
+    # Keep the older {user_count, growth_percent} names for API compatibility.
+    return {
+        "user_count": total,
+        "growth_percent": growth,
+        "count": total,
+        "growth": growth,
+    }
 
 
 @router.post("/get-timed-global-stats")
