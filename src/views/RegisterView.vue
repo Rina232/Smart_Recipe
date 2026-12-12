@@ -9,30 +9,31 @@ import BaseButton from '@/components/BaseButton.vue'
 import PasswordStrength from '@/components/PasswordStrength.vue'
 
 const router = useRouter()
-
 const form = reactive({ name: '', login: '', password: '' })
 const touched = reactive({ name: false, login: false, password: false })
 const submitted = ref(false)
 const serverLoginError = ref('')
+const busy = ref(false)
 
 const errors = computed(() => ({
   name: validateDisplayName(form.name),
   login: validateLogin(form.login) || serverLoginError.value,
   password: validatePassword(form.password),
 }))
-
 const visible = (key) => (touched[key] || submitted.value ? errors.value[key] : '')
 
-function submit() {
+async function submit() {
   submitted.value = true
-  if (errors.value.name || errors.value.login || errors.value.password) return
-
-  const res = auth.register({ name: form.name.trim(), login: form.login.trim(), password: form.password })
-  if (!res.ok) {
-    serverLoginError.value = res.error
-    return
+  if (errors.value.name || errors.value.login || errors.value.password || busy.value) return
+  busy.value = true
+  try {
+    await auth.register({ name: form.name.trim(), login: form.login.trim(), password: form.password })
+    await router.replace({ name: 'new-chat' })
+  } catch (error) {
+    serverLoginError.value = error.message
+  } finally {
+    busy.value = false
   }
-  router.replace({ name: 'new-chat' })
 }
 
 function enterAsGuest() {
@@ -40,6 +41,7 @@ function enterAsGuest() {
   router.replace({ name: 'new-chat' })
 }
 </script>
+
 
 <template>
   <AuthShell>
@@ -79,7 +81,7 @@ function enterAsGuest() {
       </div>
 
       <div class="form__actions">
-        <BaseButton type="submit" block>Зарегистрироваться</BaseButton>
+        <BaseButton type="submit" block :disabled="busy">Зарегистрироваться</BaseButton>
         <BaseButton variant="secondary" block @click="enterAsGuest">Войти как гость</BaseButton>
       </div>
     </form>

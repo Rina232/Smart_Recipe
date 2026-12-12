@@ -1,12 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import {
-  adminUsers,
-  kpiByPeriod,
-  messagePeriodOptions,
-  periodOptions,
-  usersKpi,
-} from '@/data/admin'
+import { api } from '@/api/client'
 import { formatDelta, formatInt, formatLastActive, formatShortDate, formatRelative } from '@/utils/format'
 import KpiCard from '@/components/KpiCard.vue'
 import KpiPeriodCard from '@/components/KpiPeriodCard.vue'
@@ -14,24 +8,38 @@ import TextField from '@/components/TextField.vue'
 import TableFooter from '@/components/TableFooter.vue'
 import BaseIcon from '@/components/BaseIcon.vue'
 
-const PAGE_SIZE = 5
-
+const PAGE_SIZE = 10
+const periodOptions = [
+  { value: '1d', label: '1д' }, { value: '3d', label: '3д' },
+  { value: '7d', label: '7д' }, { value: '1m', label: '1м' },
+]
+const messagePeriodOptions = [
+  { value: '1d', label: '1 день' }, { value: '3d', label: '3 дня' },
+  { value: '7d', label: '7 дней' }, { value: '1m', label: '1 месяц' },
+]
+const days = { '1d': 1, '3d': 3, '7d': 7, '1m': 30 }
 const kpiPeriod = ref('7d')
 const msgPeriod = ref('7d')
 const query = ref('')
 const sortKey = ref(null)
 const sortDir = ref('asc')
 const page = ref(1)
-
-const metrics = computed(() => {
-  const k = kpiByPeriod[kpiPeriod.value]
-  return [
-    { title: 'Активные пользователи', value: formatInt(k.active[0]), delta: formatDelta(k.active[1]) },
-    { title: 'Новых чатов', value: formatInt(k.chats[0]), delta: formatDelta(k.chats[1]) },
-    { title: 'Сообщений', value: formatInt(k.messages[0]), delta: formatDelta(k.messages[1]) },
-  ]
+const loading = ref(false)
+const error = ref('')
+const users = ref([])
+const usersTotal = ref(0)
+const usersKpi = ref({ total: 0, delta: 0, caption: 'Рост за 7 дней' })
+const timed = ref({
+  active_user_stats: { count: 0, growth: 0 },
+  new_chat_stats: { count: 0, growth: 0 },
+  new_message_stats: { count: 0, growth: 0 },
 })
 
+const metrics = computed(() => [
+  { title: 'Активные пользователи', value: formatInt(timed.value.active_user_stats.count), delta: formatDelta(timed.value.active_user_stats.growth) },
+  { title: 'Новых чатов', value: formatInt(timed.value.new_chat_stats.count), delta: formatDelta(timed.value.new_chat_stats.growth) },
+  { title: 'Сообщений', value: formatInt(timed.value.new_message_stats.count), delta: formatDelta(timed.value.new_message_stats.growth) },
+])
 const columns = [
   { key: 'name', label: 'Имя', align: 'center' },
   { key: 'totalChats', label: 'Всего чатов', align: 'right' },
@@ -40,50 +48,78 @@ const columns = [
   { key: 'periodMessages', label: 'Сообщений за период', align: 'right' },
   { key: 'lastActive', label: 'Последняя активность', align: 'right' },
 ]
+const keyMap = {
+  name: 'name', totalChats: 'chats_total', activeChats: 'active_chats',
+  totalMessages: 'messages_total', periodMessages: 'messages_period', lastActive: 'last_activity',
+}
+const pageRows = computed(() => users.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+const sortIcon = (key) => sortKey.value !== key ? 'up-down-triagnle' : sortDir.value === 'asc' ? 'up-triangle' : 'down-triangle'
+const ariaSort = (key) => sortKey.value !== key ? 'none' : sortDir.value === 'asc' ? 'ascending' : 'descending'
+const activityTitle = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefined)
 
-const valueOf = (u, key) => (key === 'periodMessages' ? u.messagesByPeriod[msgPeriod.value] : u[key])
+let metricsCall = 0
+watch(kpiPeriod, async (period) => {
+  const call = ++metricsCall
+  try {
+    const [global, periodStats] = await Promise.all([
+      api('get-global-user-stats'),
+      api('get-timed-global-stats', { time_span: days[period] }),
+    ])
+    if (call !== metricsCall) return
+    usersKpi.value = { total: global.user_count, delta: global.growth_percent, caption: 'Рост за 7 дней' }
+    timed.value = periodStats
+    error.value = ''
+  } catch (e) { if (call === metricsCall) error.value = e.message }
+}, { immediate: true })
 
-const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  return q ? adminUsers.filter((u) => u.name.toLowerCase().includes(q)) : adminUsers
-})
-
-const sorted = computed(() => {
-  if (!sortKey.value) return filtered.value
-  const dir = sortDir.value === 'asc' ? 1 : -1
-  const key = sortKey.value
-  return [...filtered.value].sort((a, b) => {
-    const av = valueOf(a, key)
-    const bv = valueOf(b, key)
-    const cmp = typeof av === 'string' ? av.localeCompare(bv, 'ru') : av - bv
-    return cmp * dir
-  })
-})
-
-const pageRows = computed(() => sorted.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
-
-watch(query, () => (page.value = 1))
+let usersCall = 0
+watch([msgPeriod, query, sortKey, sortDir], async () => {
+  const call = ++usersCall
+  loading.value = true
+  page.value = 1
+  const filters = Object.fromEntries(Object.values(keyMap).map((value) => [value, 'off']))
+  if (sortKey.value) filters[keyMap[sortKey.value]] = sortDir.value
+  try {
+    const rows = []
+    let lastId = 0
+    let total = 0
+    // API возвращает по 10 пользователей. Последовательно получаем страницы,
+    // чтобы фильтры и переход к последней странице не показывали фальшивых строк.
+    do {
+      const result = await api('get-timed-user-stats', {
+        time_span: days[msgPeriod.value], filters, last_user_id: lastId, query: query.value.trim(),
+      })
+      if (call !== usersCall) return
+      total = result.records_total
+      if (!result.records.length) break
+      for (const r of result.records) rows.push({
+        id: r.user_id, name: r.name, totalChats: r.chats_total,
+        activeChats: r.active_chats, totalMessages: r.messages_total,
+        periodMessages: r.messages_period, lastActive: Date.parse(r.last_activity),
+      })
+      const nextId = result.records.at(-1).user_id
+      if (nextId === lastId) break
+      lastId = nextId
+    } while (rows.length < total)
+    if (call === usersCall) {
+      users.value = rows
+      usersTotal.value = rows.length
+      error.value = ''
+    }
+  } catch (e) { if (call === usersCall) error.value = e.message }
+  finally { if (call === usersCall) loading.value = false }
+}, { immediate: true })
 
 function sortBy(key) {
-  if (sortKey.value === key) {
-    sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
-  } else {
-    sortKey.value = key
-    sortDir.value = 'asc'
-  }
-  page.value = 1
+  if (sortKey.value === key) sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
+  else { sortKey.value = key; sortDir.value = 'asc' }
 }
-
-const sortIcon = (key) =>
-  sortKey.value !== key ? 'up-down-triagnle' : sortDir.value === 'asc' ? 'up-triangle' : 'down-triangle'
-
-const ariaSort = (key) => (sortKey.value !== key ? 'none' : sortDir.value === 'asc' ? 'ascending' : 'descending')
-
-const activityTitle = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefined)
 </script>
 
 <template>
   <div class="dash">
+    <p v-if="error" role="alert" style="color:#b42318">{{ error }}</p>
+    <p v-if="loading">Загружаем пользователей…</p>
     <div class="dash__kpis">
       <KpiCard
         title="Всего пользователей"
@@ -129,7 +165,7 @@ const activityTitle = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefi
             <td class="is-right">{{ u.totalChats }}</td>
             <td class="is-right">{{ u.activeChats }}</td>
             <td class="is-right">{{ u.totalMessages }}</td>
-            <td class="is-right">{{ u.messagesByPeriod[msgPeriod] }}</td>
+            <td class="is-right">{{ u.periodMessages }}</td>
             <td class="is-right">
               <time :datetime="new Date(u.lastActive).toISOString()" :title="activityTitle(u.lastActive)">
                 {{ formatLastActive(u.lastActive) }}
@@ -143,7 +179,7 @@ const activityTitle = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefi
       </table>
     </div>
 
-    <TableFooter v-model:page="page" :page-size="PAGE_SIZE" :total="sorted.length" />
+    <TableFooter v-model:page="page" :page-size="PAGE_SIZE" :total="usersTotal" />
   </div>
 </template>
 

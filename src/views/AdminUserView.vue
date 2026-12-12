@@ -1,45 +1,76 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getAdminUser, getUserActivity, getUserChats } from '@/data/admin'
+import { api } from '@/api/client'
 import { formatDay, formatLastActive, formatLongDate, formatRelative, formatShortDate } from '@/utils/format'
 import BaseIcon from '@/components/BaseIcon.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import TableFooter from '@/components/TableFooter.vue'
 
 const PAGE_SIZE = 3
-
 const route = useRoute()
 const router = useRouter()
-
-const user = computed(() => getAdminUser(route.params.id))
+const user = ref(null)
+const chats = ref([])
+const activity = ref([])
 const page = ref(1)
-
-watch(
-  user,
-  (u) => {
-    if (!u) router.replace({ name: 'admin' })
-  },
-  { immediate: true },
-)
-watch(() => route.params.id, () => (page.value = 1))
-
-const chats = computed(() => (user.value ? getUserChats(user.value) : []))
-const activity = computed(() => (user.value ? getUserActivity(user.value) : []))
+const error = ref('')
+const loading = ref(false)
 const pageRows = computed(() => chats.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
-
-const stats = computed(() => [
+const stats = computed(() => user.value ? [
   { label: 'Всего чатов', value: user.value.totalChats },
   { label: 'Активные чаты', value: user.value.activeChats },
   { label: 'Всего сообщений', value: user.value.totalMessages },
-  { label: 'Сообщения — 7 дней', value: user.value.messagesByPeriod['7d'] },
-])
-
+  { label: 'Сообщения — 7 дней', value: user.value.messagesWeekly },
+] : [])
 const titleFor = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefined)
+
+let requestNumber = 0
+watch(() => route.params.id, async (id) => {
+  const number = ++requestNumber
+  page.value = 1
+  user.value = null
+  chats.value = []
+  activity.value = []
+  loading.value = true
+  error.value = ''
+  try {
+    const detail = await api('get-user-details', { user_id: Number(id) })
+    const records = []
+    let lastId = 0
+    let total = 0
+    do {
+      const result = await api('get-user-chat-list', { user_id: Number(id), last_chat_id: lastId })
+      if (number !== requestNumber) return
+      total = result.records_total
+      if (!result.chats.length) break
+      records.push(...result.chats.map((c) => ({
+        id: c.chat_id, title: c.name, createdAt: Date.parse(c.created_at),
+        lastActive: Date.parse(c.last_activity), messages: c.messages, active: c.status === 'active',
+      })))
+      const nextId = result.chats.at(-1).chat_id
+      if (nextId === lastId) break
+      lastId = nextId
+    } while (records.length < total)
+    if (number !== requestNumber) return
+    user.value = {
+      name: detail.name, role: detail.role,
+      joinedAt: Date.parse(detail.join_date), lastActive: Date.parse(detail.last_activity),
+      totalChats: detail.chats_total, activeChats: detail.active_chats,
+      totalMessages: detail.messages_total, messagesWeekly: detail.messages_weekly,
+    }
+    chats.value = records
+    activity.value = detail.last_activity_records || []
+  } catch (e) { if (number === requestNumber) error.value = e.message }
+  finally { if (number === requestNumber) loading.value = false }
+}, { immediate: true })
 </script>
 
 <template>
-  <div v-if="user" class="profile">
+  <div class="profile">
+    <p v-if="loading">Загружаем данные пользователя…</p>
+    <p v-if="error" role="alert" style="color:#b42318">{{ error }}</p>
+    <template v-if="user">
     <button type="button" class="back" @click="router.push({ name: 'admin' })">
       <BaseIcon name="right-arrow" size="1.25rem" class="back__icon" />
       Назад
@@ -104,6 +135,7 @@ const titleFor = (ts) => (formatRelative(ts) ? formatShortDate(ts) : undefined)
         </ul>
       </aside>
     </div>
+    </template>
   </div>
 </template>
 

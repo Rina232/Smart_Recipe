@@ -7,23 +7,25 @@ import TextField from '@/components/TextField.vue'
 import BaseButton from '@/components/BaseButton.vue'
 
 const router = useRouter()
-
 const login = ref('')
 const password = ref('')
 const loginError = ref('')
 const passwordError = ref('')
+const busy = ref(false)
 
-function submit() {
+async function submit() {
   loginError.value = login.value.trim() ? '' : 'Введите логин'
   passwordError.value = password.value ? '' : 'Введите пароль'
-  if (loginError.value || passwordError.value) return
-
-  const res = auth.login(login.value.trim(), password.value)
-  if (!res.ok) {
-    passwordError.value = res.error
-    return
+  if (loginError.value || passwordError.value || busy.value) return
+  busy.value = true
+  try {
+    await auth.login(login.value.trim(), password.value)
+    await router.replace({ name: 'new-chat' })
+  } catch (error) {
+    passwordError.value = error.message
+  } finally {
+    busy.value = false
   }
-  router.replace({ name: 'new-chat' })
 }
 
 function enterAsGuest() {
@@ -31,6 +33,7 @@ function enterAsGuest() {
   router.replace({ name: 'new-chat' })
 }
 </script>
+
 
 <template>
   <AuthShell>
@@ -58,7 +61,7 @@ function enterAsGuest() {
       </div>
 
       <div class="form__actions">
-        <BaseButton type="submit" block>Войти</BaseButton>
+        <BaseButton type="submit" block :disabled="busy">Войти</BaseButton>
         <BaseButton variant="secondary" block @click="enterAsGuest">Войти как гость</BaseButton>
       </div>
     </form>

@@ -1,95 +1,74 @@
 import { reactive } from 'vue'
+import { api } from '@/api/client'
 import { chatsStore } from './chats'
 
-/*
- * Встроенные аккаунты:
- *   admin / admin123   — администратор
- *   user  / user12345  — обычный пользователь
- */
-const USERS_KEY = 'sr_users'
-const SESSION_KEY = 'sr_session'
+// Никакие пароли или токены здесь не хранятся. Cookie HttpOnly проверяется
+// сервером через /api/me после каждого обновления страницы.
+const GUEST_KEY = 'sr_guest_mode_v2'
+const state = reactive({ session: null, ready: false })
+let restorePromise = null
 
-const BUILTIN_USERS = [
-  { login: 'admin', password: 'admin123', name: 'Администратор', role: 'admin' },
-  { login: 'user', password: 'user12345', name: 'Пользователь', role: 'user' },
-]
-
-function readJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key)
-    return raw ? JSON.parse(raw) : fallback
-  } catch {
-    return fallback
-  }
-}
-
-function writeJSON(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
-  } catch {
-  }
-}
-
-const state = reactive({
-  session: readJSON(SESSION_KEY, null),
-})
-
-const ownerOf = (session) => (session.role === 'guest' ? 'guest' : `user:${session.login.toLowerCase()}`)
-const registeredUsers = () => readJSON(USERS_KEY, [])
-const allUsers = () => [...BUILTIN_USERS, ...registeredUsers()]
-
-function startSession(session) {
+function setSession(session) {
   state.session = session
-  writeJSON(SESSION_KEY, session)
-  chatsStore.setOwner(ownerOf(session))
+  state.ready = true
+  chatsStore.setOwner(session?.role === 'guest' ? 'guest' : session ? 'server' : null)
+}
+
+async function restore() {
+  if (state.ready) return
+  if (!restorePromise) {
+    restorePromise = (async () => {
+      try {
+        // В отличие от прежнего frontend нельзя доверять старой sr_session.
+        const result = await api('me', undefined, 'GET')
+        setSession({ name: result.nickname, role: result.role })
+        await chatsStore.loadList()
+      } catch (error) {
+        // Гость хранит историю в своём браузере, у него нет серверной cookie.
+        if (error.status === 401 && localStorage.getItem(GUEST_KEY) === '1') {
+          setSession({ name: 'Гость', role: 'guest' })
+        } else {
+          setSession(null)
+        }
+      }
+    })()
+  }
+  await restorePromise
 }
 
 export const auth = {
   state,
-  get isAuthenticated() {
-    return !!state.session
-  },
-  get isGuest() {
-    return state.session?.role === 'guest'
-  },
-  get isAdmin() {
-    return state.session?.role === 'admin'
+  get isAuthenticated() { return !!state.session },
+  get isGuest() { return state.session?.role === 'guest' },
+  get isAdmin() { return state.session?.role === 'admin' },
+  restore,
+
+  async login(login, password) {
+    const result = await api('login', { login, password })
+    localStorage.removeItem(GUEST_KEY)
+    setSession({ name: result.nickname, role: result.role })
+    await chatsStore.loadList()
   },
 
-  login(login, password) {
-    const user = allUsers().find((u) => u.login.toLowerCase() === login.toLowerCase())
-    if (!user || user.password !== password) {
-      return { ok: false, error: 'Неверный логин или пароль' }
-    }
-    startSession({ login: user.login, name: user.name, role: user.role })
-    return { ok: true }
+  async register({ name, login, password }) {
+    const result = await api('register', { nickname: name, login, password })
+    localStorage.removeItem(GUEST_KEY)
+    setSession({ name: result.nickname, role: result.role })
+    await chatsStore.loadList()
   },
 
   loginAsGuest() {
-    startSession({ role: 'guest', name: 'Гость' })
+    localStorage.setItem(GUEST_KEY, '1')
+    setSession({ name: 'Гость', role: 'guest' })
   },
 
-  isLoginTaken(login) {
-    return allUsers().some((u) => u.login.toLowerCase() === login.toLowerCase())
-  },
-
-  register({ name, login, password }) {
-    if (auth.isLoginTaken(login)) return { ok: false, error: 'Этот логин уже занят' }
-    const user = { login, password, name, role: 'user' }
-    writeJSON(USERS_KEY, [...registeredUsers(), user])
-    startSession({ login, name, role: 'user' })
-    return { ok: true }
-  },
-
-  logout() {
-    if (state.session?.role === 'guest') chatsStore.removeOwnerData('guest')
-    state.session = null
-    try {
-      localStorage.removeItem(SESSION_KEY)
-    } catch {
+  async logout() {
+    if (state.session?.role !== 'guest') {
+      await api('logout')
+    } else {
+      chatsStore.removeOwnerData('guest')
     }
-    chatsStore.setOwner(null)
+    localStorage.removeItem(GUEST_KEY)
+    setSession(null)
   },
 }
-
-if (state.session) chatsStore.setOwner(ownerOf(state.session))

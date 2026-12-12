@@ -45,6 +45,7 @@ defineExpose({ focus: () => area.value?.focus() })
       v-model="text"
       class="composer__input"
       rows="1"
+      :disabled="disabled"
       :placeholder="placeholder"
       :aria-label="placeholder"
       @input="resize"

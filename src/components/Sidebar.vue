@@ -24,9 +24,13 @@ const toggleLabel = computed(() => {
   return props.collapsed ? 'Развернуть панель чатов' : 'Свернуть панель чатов'
 })
 
-function logout() {
-  auth.logout()
-  router.replace({ name: 'login' })
+async function logout() {
+  try {
+    await auth.logout()
+    await router.replace({ name: 'login' })
+  } catch (error) {
+    window.alert(`Не удалось выйти: ${error.message}`)
+  }
 }
 </script>
 

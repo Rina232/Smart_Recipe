@@ -24,13 +24,11 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
+  await auth.restore()
   if (!auth.isAuthenticated) return to.meta.public ? true : { name: 'login' }
-
   if (to.meta.public) return { name: 'new-chat' }
-
   if (to.meta.admin && !auth.isAdmin) return { name: 'new-chat' }
-
   if (auth.isGuest && to.name === 'new-chat') {
     const existing = chatsStore.state.chats[0]
     if (existing) return { name: 'chat', params: { id: existing.id } }

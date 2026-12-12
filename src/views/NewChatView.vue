@@ -1,15 +1,28 @@
 <script setup>
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { chatsStore } from '@/stores/chats'
 import ChatComposer from '@/components/ChatComposer.vue'
 
 const router = useRouter()
+const busy = ref(false)
+const error = ref('')
 
-function start(text) {
-  const id = chatsStore.send(null, text)
-  if (id) router.push({ name: 'chat', params: { id } })
+async function start(text) {
+  if (busy.value) return
+  error.value = ''
+  busy.value = true
+  try {
+    const id = await chatsStore.startChat(text)
+    if (id) await router.push({ name: 'chat', params: { id } })
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    busy.value = false
+  }
 }
 </script>
+
 
 <template>
   <section class="hero">
@@ -19,10 +32,12 @@ function start(text) {
       <div class="hero__composer">
         <ChatComposer
           dim-when-empty
+          :disabled="busy"
           placeholder="Напишите, что хотите приготовить или какие продукты у вас есть..."
           @submit="start"
         />
       </div>
+      <p v-if="error" class="hero__error" role="alert">{{ error }}</p>
     </div>
   </section>
 </template>
@@ -57,4 +72,5 @@ function start(text) {
   margin-top: 2.5rem;
   text-align: left;
 }
+.hero__error { margin-top: 1rem; color: #b42318; }
 </style>

@@ -1,18 +1,26 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 
 const props = defineProps({ recipe: { type: Object, required: true } })
-
 const failed = ref(false)
-const src = computed(() => (props.recipe.image ? `${import.meta.env.BASE_URL}${props.recipe.image}` : ''))
-
-const nutrition = computed(() => [
-  `${props.recipe.calories} ккал`,
-  `${props.recipe.protein}г белка`,
-  `${props.recipe.fat}г жиров`,
-  `${props.recipe.carbs}г углеводов`,
-])
+watch(() => props.recipe.image, () => { failed.value = false })
+const src = computed(() => {
+  const path = props.recipe.image
+  if (!path) return ''
+  if (/^https?:\/\//i.test(path)) return path
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+})
+const nutrition = computed(() => {
+  const r = props.recipe
+  const items = [
+    r.calories == null ? null : `${r.calories} ккал`,
+    r.protein == null ? null : `${r.protein} г белка`,
+    r.fat == null ? null : `${r.fat} г жиров`,
+    r.carbs == null ? null : `${r.carbs} г углеводов`,
+  ].filter(Boolean)
+  return items.length ? items : ['КБЖУ: нет данных']
+})
 </script>
 
 <template>

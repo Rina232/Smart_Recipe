@@ -7,4 +7,11 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  // Vue общается с FastAPI по тому же origin (/api). Cookie передаётся
+  // корректно даже при запуске frontend на порту 5173.
+  server: {
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+    },
+  },
 })

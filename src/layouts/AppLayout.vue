@@ -44,13 +44,16 @@ function toggleSidebar() {
 
 const pendingDelete = ref(null)
 
-function confirmDelete() {
+async function confirmDelete() {
   const chat = pendingDelete.value
-  pendingDelete.value = null
   if (!chat) return
-  const wasCurrent = route.params.id === chat.id
-  chatsStore.remove(chat.id)
-  if (wasCurrent) router.replace({ name: 'new-chat' })
+  try {
+    await chatsStore.remove(chat.id)
+    pendingDelete.value = null
+    if (route.params.id === chat.id) await router.replace({ name: 'new-chat' })
+  } catch (error) {
+    window.alert(`Не удалось удалить чат: ${error.message}`)
+  }
 }
 </script>
 
