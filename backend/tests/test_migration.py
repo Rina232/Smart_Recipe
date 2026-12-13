@@ -26,4 +26,5 @@ def test_legacy_messages_table_migrates_without_losing_rows(tmp_path):
     with sqlite3.connect(database) as con:
         columns = {row[1] for row in con.execute("PRAGMA table_info(messages)")}
         assert "recipe_json" in columns
+        assert "frontend_json" in columns
         assert con.execute("SELECT content FROM messages WHERE id=1").fetchone() == ("Тест",)

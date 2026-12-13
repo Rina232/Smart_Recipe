@@ -1,0 +1,60 @@
+// ==========================================================================
+// ЦВЕТА: Базовая палитра (Primitives)
+// ==========================================================================
+$color-cream-50: #FFFDF8;
+$color-cream-100: #FAF7F0;
+$color-cream-200: #F2E6D5;
+$color-terracotta-500: #C94B3C;
+$color-mustard-400: #E7B94E;
+$color-herb-500: #6F9B62;
+$color-charcoal-900: #29252A;
+$color-taupe-300: #E4D9CC;
+
+// ==========================================================================
+// ЦВЕТА: Интерфейс (Semantic UI)
+// ==========================================================================
+$color-primary: $color-terracotta-500;
+$color-secondary: $color-mustard-400;
+$color-tertiary: $color-herb-500;
+
+$color-surface-0: $color-cream-100;
+$color-surface-1: $color-cream-50;
+$color-surface-highlight: $color-cream-200;
+$color-surface-primary: $color-primary;
+
+$color-text-main: $color-charcoal-900;
+$color-text-muted: rgba($color-charcoal-900, 0.7);
+$color-text-inverse: $color-cream-50;
+
+$color-border-main: $color-taupe-300;
+
+// ==========================================================================
+// ЦВЕТА: Состояния (Status)
+// ==========================================================================
+$color-status-success: #3F7D4A;
+$color-status-warning: #A86600;
+$color-status-danger: #B93632;
+$color-status-critical: #7651A8;
+$color-status-info: #39739D;
+
+// ==========================================================================
+// ТИПОГРАФИКА: Токены
+// ==========================================================================
+
+// Семейства шрифтов
+$font-family-heading: 'Alegreya Sans', sans-serif;
+$font-family-paragraph: 'Golos Text', sans-serif;
+
+// Начертания (Font Weights)
+$font-weight-extralight: 200;
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+
+// Размеры (Font Sizes)
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-xxl: 32px;
+$font-size-xxxl: 48px;

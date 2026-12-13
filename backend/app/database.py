@@ -46,3 +46,5 @@ def init_db():
             columns = {row[1] for row in connection.exec_driver_sql("PRAGMA table_info(messages)")}
             if "recipe_json" not in columns:
                 connection.exec_driver_sql("ALTER TABLE messages ADD COLUMN recipe_json TEXT")
+            if "frontend_json" not in columns:
+                connection.exec_driver_sql("ALTER TABLE messages ADD COLUMN frontend_json TEXT")
