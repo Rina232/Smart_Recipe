@@ -9,11 +9,13 @@ from starlette.concurrency import run_in_threadpool
 
 from app.routers.frontend_auth import _allowed_origin
 from app.routers.frontend_messages import (
+    HISTORY_LIMIT,
     ChatMessageResponse,
     LLMFail,
     LLMRecipe,
     LLMSuggestion,
     _call_rag,
+    _compose,
     _lines,
     _nutrition,
     _option_from_rag,
@@ -41,29 +43,22 @@ class GuestFollowUpRequest(BaseModel):
     option_id: int = Field(gt=0)
 
 
-def _with_history(question: str, history: list[dict]) -> str:
-    """Use at most two short recent user prompts for a follow-on query.
-
-    Katya's current RAG takes a single string, not an array of chat messages.
-    We do not fabricate memory beyond this bounded text context.
-    """
+def _guest_history(history: list[dict]) -> list[str]:
     previous = []
-    for item in history[-10:]:
+    for item in history[-HISTORY_LIMIT:]:
         if item.get("sender") != "user":
             continue
         text = item.get("message")
         if isinstance(text, str) and text.strip():
             previous.append(text.strip()[:400])
-    previous = previous[-2:]
-    if not previous:
-        return question
-    return "\n".join(["Предыдущие запросы:", *previous, "Текущий вопрос:", question])
+    return previous
 
 
 @router.post("/send-guest-message", response_model=ChatMessageResponse)
 async def guest_message(body: GuestMessageRequest, request: Request):
     _allowed_origin(request)
-    raw = await _call_rag(suggest_recipes, _with_history(body.content, body.history))
+    question = await _compose(body.content, _guest_history(body.history))
+    raw = await _call_rag(suggest_recipes, question)
     answer, options = raw.get("answer"), raw.get("options")
     if not isinstance(answer, str) or not isinstance(options, list):
         raise HTTPException(status_code=502, detail="Неверный формат предложений RAG")

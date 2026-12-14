@@ -14,6 +14,7 @@ from app.database import get_db
 from app.helpers import record_activity
 from app.models import Chat, User, utc_now
 from app.routers.frontend_auth import _allowed_origin, current_cookie_user
+from rag.pipeline import generate_chat_title
 
 router = APIRouter(prefix="/api", tags=["Frontend Chats"])
 
@@ -79,7 +80,7 @@ def api_create_chat(
     _allowed_origin(request)
     # The first message is only used to name the chat here. The frontend calls
     # /api/send-message separately to save it and request the RAG answer.
-    title = body.message[:60] + ("…" if len(body.message) > 60 else "")
+    title = generate_chat_title(body.message)
     chat = Chat(user_id=user.id, title=title)
     db.add(chat)
     db.flush()

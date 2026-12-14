@@ -20,7 +20,7 @@ from app.helpers import record_activity
 from app.models import Chat, Message, User, utc_now
 from app.routers.frontend_auth import _allowed_origin, current_cookie_user
 from app.routers.frontend_chats import require_chat
-from rag.pipeline import answer_with_recipe, get_engine, suggest_recipes
+from rag.pipeline import answer_with_recipe, compose_question, get_engine, suggest_recipes
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["Frontend Messages & RAG"])
@@ -243,6 +243,26 @@ def _save_reply(db: Session, user: User, chat: Chat, payload: LLMMessage, source
     return payload
 
 
+HISTORY_LIMIT = 10
+
+
+async def _compose(question: str, history: list[str]) -> str:
+    if not history:
+        return question
+    try:
+        return await run_in_threadpool(compose_question, question, history[-HISTORY_LIMIT:])
+    except Exception:
+        logger.exception("Could not compose question from chat history")
+        return question
+
+
+def _user_history(db: Session, chat_id: int, before_id: int | None = None) -> list[str]:
+    query = select(Message.content).where(Message.chat_id == chat_id, Message.role == "user")
+    if before_id is not None:
+        query = query.where(Message.id < before_id)
+    return [text for text in db.scalars(query.order_by(Message.id.asc())).all() if text and text.strip()]
+
+
 async def _call_rag(func, *args):
     try:
         result = await run_in_threadpool(func, *args)
@@ -279,7 +299,8 @@ async def api_send_message(
 ):
     _allowed_origin(request)
     chat = require_chat(db, user, body.chat_id)
-    raw = await _call_rag(suggest_recipes, body.content)
+    question = await _compose(body.content, _user_history(db, chat.id))
+    raw = await _call_rag(suggest_recipes, question)
     answer = raw.get("answer")
     options = raw.get("options")
     if not isinstance(answer, str) or not isinstance(options, list):
@@ -307,6 +328,7 @@ async def api_send_follow_up(
     chat = require_chat(db, user, body.chat_id)
     last_suggestion = None
     source_question = ""
+    source_id = None
     # Find the most recent suggestions and its user question.
     messages = db.scalars(
         select(Message).where(Message.chat_id == chat.id).order_by(Message.id.desc())
@@ -320,9 +342,9 @@ async def api_send_follow_up(
             continue
         if raw.get("response_type") == "suggestion":
             last_suggestion = raw
-            source_question = next(
-                (older.content for older in messages[index + 1:] if older.role == "user"), ""
-            )
+            source = next((older for older in messages[index + 1:] if older.role == "user"), None)
+            if source is not None:
+                source_question, source_id = source.content, source.id
             break
     if last_suggestion is None:
         raise HTTPException(status_code=409, detail="В чате нет предложенных рецептов")
@@ -335,6 +357,8 @@ async def api_send_follow_up(
     except Exception:
         logger.exception("Unknown selected recipe")
         raise HTTPException(status_code=404, detail="Рецепт отсутствует в корпусе") from None
+    if source_id is not None:
+        source_question = await _compose(source_question, _user_history(db, chat.id, before_id=source_id))
     raw = await _call_rag(answer_with_recipe, source_question, doc_id)
     answer = raw.get("answer")
     if not isinstance(answer, str) or not answer.strip():

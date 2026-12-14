@@ -46,7 +46,7 @@ class RecipeDoc:
             known = {k: v for k, v in self.nutrition.items() if v is not None}
             if known:
                 labels = {"calories_kcal": "ккал", "protein_g": "белки, г", "fat_g": "жиры, г", "carbs_g": "углеводы, г"}
-                lines.append("Пищевая ценность на порцию: " + ", ".join(f"{labels[k]}: {v}" for k, v in known.items()))
+                lines.append("Пищевая ценность на 100 г: " + ", ".join(f"{labels[k]}: {v}" for k, v in known.items()))
         if self.ingredients:
             lines.append("Ингредиенты:")
             lines.extend(f"- {line}" for line in self.ingredient_lines())
@@ -56,6 +56,11 @@ class RecipeDoc:
         if self.text:
             lines.append(self.text)
         return "\n".join(lines)
+
+    def steps_text(self) -> str:
+        if not self.steps:
+            return self.text or self.title
+        return "\n".join(f"{i}. {step}" for i, step in enumerate(self.steps, 1))
 
     def to_card(self) -> dict | None:
         if not self.ingredients:

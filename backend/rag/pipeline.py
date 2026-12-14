@@ -7,6 +7,7 @@ from typing import Callable
 from . import config
 from .bm25 import BM25Index, SearchHit
 from .corpus import RecipeDoc, load_corpus
+from .dialog import DialogComposer, DialogQuery
 from .generation import (
     build_messages,
     build_recipe_messages,
@@ -19,7 +20,8 @@ from .generation import (
     shorten,
 )
 from .llm import LLMError, chat
-from .text import Normalizer
+from .stemmer import stem
+from .text import EXCLUSION_IGNORE, Normalizer, extract_exclusions, simple_tokens
 
 LLMCall = Callable[[list[dict]], str]
 
@@ -72,15 +74,13 @@ class SuggestResult:
     raw_llm_output: str | None = None
     invalid_sources: list[str] = field(default_factory=list)
     llm_called: bool = False
+    excluded: list[str] = field(default_factory=list)
 
     @property
     def answer(self) -> str:
         if self.refusal:
             return config.REFUSAL_TEXT
-        lines = [config.SUGGEST_INTRO_TEXT]
-        for i, option in enumerate(self.options, 1):
-            lines.append(f"{i}. {option.title}" + (f" — {option.description}" if option.description else ""))
-        return "\n".join(lines)
+        return config.SUGGEST_INTRO_TEXT
 
     def to_contract(self) -> dict:
         return {"answer": self.answer, "options": [option.to_contract() for option in self.options]}
@@ -102,15 +102,58 @@ class RagEngine:
         self.documents = documents if documents is not None else load_corpus(corpus_path or config.DEFAULT_CORPUS_PATH)
         self.docs_by_id = {doc.id: doc for doc in self.documents}
         self.normalizer = Normalizer(normalizer_mode or config.get_normalizer_mode())
-        self.index = BM25Index(((doc.id, self.normalizer.tokens(doc.index_text())) for doc in self.documents), k1=k1, b=b)
+        self.index = BM25Index(
+            ((doc.id, self.normalizer.expand(self.normalizer.search_tokens(doc.index_text()))) for doc in self.documents),
+            k1=k1, b=b,
+        )
+        self.ingredient_terms = {doc.id: self._ingredient_terms(doc) for doc in self.documents}
+        self.ingredient_stems = {doc.id: self._ingredient_stems(doc) for doc in self.documents}
+        self._ignored_exclusions = frozenset(self.normalizer.search_tokens(" ".join(EXCLUSION_IGNORE)))
+
+    def _ingredient_terms(self, doc: RecipeDoc) -> frozenset[str]:
+        text = " ".join(name for name, _ in doc.ingredients) or doc.index_text()
+        return frozenset(self.normalizer.expand(self.normalizer.search_tokens(text)))
+
+    def _ingredient_stems(self, doc: RecipeDoc) -> frozenset[str]:
+        text = " ".join(name for name, _ in doc.ingredients) or doc.index_text()
+        return frozenset(stem(word) for word in simple_tokens(text) if len(word) > 2)
+
+    def _exclusion_stems(self, question: str, exclude: list[str] | None) -> frozenset[str]:
+        _, phrases = extract_exclusions(question or "")
+        phrases = phrases + [item for item in (exclude or []) if isinstance(item, str)]
+        words = [word for word in simple_tokens(" ".join(phrases)) if len(word) > 2]
+        return frozenset(
+            stem(word) for word in words
+            if self.normalizer.normalize_word(word) not in self.normalizer.stopwords
+            and self.normalizer.synonyms.get(self.normalizer.normalize_word(word), self.normalizer.normalize_word(word))
+            not in self._ignored_exclusions
+        )
+
+    def parse_query(self, question: str, exclude: list[str] | None = None) -> tuple[list[str], list[str]]:
+        kept_text, phrases = extract_exclusions(question or "")
+        phrases = phrases + [item for item in (exclude or []) if isinstance(item, str)]
+        excluded = [
+            term for term in dict.fromkeys(self.normalizer.search_tokens(" ".join(phrases)))
+            if term not in self._ignored_exclusions
+        ]
+        query_terms = [term for term in self.normalizer.search_tokens(kept_text) if term not in excluded]
+        return query_terms, excluded
+
+    def compose_query(self, question: str, history: list[str] | None = None) -> DialogQuery:
+        return DialogComposer(self.normalizer).compose(question, history)
+
+    def is_excluded(self, doc_id: str, excluded: list[str], excluded_stems: frozenset[str] = frozenset()) -> bool:
+        if excluded and not self.ingredient_terms[doc_id].isdisjoint(excluded):
+            return True
+        return bool(excluded_stems) and not self.ingredient_stems[doc_id].isdisjoint(excluded_stems)
 
     def retrieve(self, question: str, k: int | None = None) -> list[SearchHit]:
-        return self.index.search(self.normalizer.tokens(question), top_k=k, min_score=config.MIN_SCORE)
+        return self.index.search(self.normalizer.search_tokens(question), top_k=k, min_score=config.MIN_SCORE)
 
     def answer(self, question: str, context_k: int | None = None, llm_call: LLMCall | None = None) -> RagResult:
         question = (question or "").strip()
         context_k = context_k or config.get_context_top_k()
-        query_terms = self.normalizer.tokens(question)
+        query_terms = self.normalizer.search_tokens(question)
         hits = self.index.search(query_terms, min_score=config.MIN_SCORE)
         context_ids = [hit.doc_id for hit in hits[:context_k]]
 
@@ -147,13 +190,18 @@ class RagEngine:
         k: int | None = None,
         min_relative_score: float | None = None,
         min_coverage: float | None = None,
+        exclude: list[str] | None = None,
     ) -> list[SearchHit]:
         settings = config.get_suggest_settings()
         k = k or settings.top_k
         min_relative_score = settings.min_relative_score if min_relative_score is None else min_relative_score
         min_coverage = settings.min_coverage if min_coverage is None else min_coverage
-        query_terms = self.normalizer.tokens(question or "")
-        hits = self.index.search(query_terms, min_score=config.MIN_SCORE)
+        query_terms, excluded = self.parse_query(question, exclude)
+        excluded_stems = self._exclusion_stems(question, exclude)
+        hits = [
+            hit for hit in self.index.search(query_terms, min_score=config.MIN_SCORE)
+            if not self.is_excluded(hit.doc_id, excluded, excluded_stems)
+        ]
         if not hits:
             return []
         best = hits[0].score
@@ -163,27 +211,36 @@ class RagEngine:
         ][:k]
         return [SearchHit(doc_id=hit.doc_id, score=hit.score, rank=i + 1) for i, hit in enumerate(selected)]
 
-    def suggest(self, question: str, k: int | None = None, llm_call: LLMCall | None = None) -> SuggestResult:
+    def suggest(
+        self,
+        question: str,
+        k: int | None = None,
+        llm_call: LLMCall | None = None,
+        exclude: list[str] | None = None,
+    ) -> SuggestResult:
         question = (question or "").strip()
-        query_terms = self.normalizer.tokens(question)
-        hits = self.candidates(question, k)
+        query_terms, excluded = self.parse_query(question, exclude)
+        hits = self.candidates(question, k, exclude=exclude)
         candidate_ids = [hit.doc_id for hit in hits]
 
         if not candidate_ids:
             return SuggestResult(
                 question=question, query_terms=query_terms, retrieved=hits, candidate_ids=[],
-                options=[], refusal=True, refusal_reason="no_retrieval_hits",
+                options=[], refusal=True, refusal_reason="no_retrieval_hits", excluded=excluded,
             )
 
         docs = [self.docs_by_id[doc_id] for doc_id in candidate_ids]
-        raw = (llm_call or chat)(build_suggest_messages(question, docs))
+        llm_question = question
+        if exclude:
+            llm_question += "\nНе использовать ингредиенты: " + ", ".join(item.strip() for item in exclude if item.strip())
+        raw = (llm_call or chat)(build_suggest_messages(llm_question, docs))
         parsed = parse_suggestions(raw, candidate_ids, {doc.id: doc.title for doc in docs})
 
         if parsed.refusal:
             return SuggestResult(
                 question=question, query_terms=query_terms, retrieved=hits, candidate_ids=candidate_ids,
                 options=[], refusal=True, refusal_reason=parsed.refusal_reason, raw_llm_output=raw,
-                invalid_sources=parsed.invalid_ids, llm_called=True,
+                invalid_sources=parsed.invalid_ids, llm_called=True, excluded=excluded,
             )
 
         scores = {hit.doc_id: hit.score for hit in hits}
@@ -200,6 +257,7 @@ class RagEngine:
         return SuggestResult(
             question=question, query_terms=query_terms, retrieved=hits, candidate_ids=candidate_ids,
             options=options, refusal=False, raw_llm_output=raw, invalid_sources=parsed.invalid_ids, llm_called=True,
+            excluded=excluded,
         )
 
     def get_recipe(self, recipe_id: str) -> RecipeDoc:
@@ -216,10 +274,10 @@ class RagEngine:
         answer = parse_recipe_answer(raw)
         refusal_reason = None
         if not answer:
-            answer = doc.context_text()
+            answer = doc.steps_text()
             refusal_reason = "empty_answer"
         return RagResult(
-            question=question, query_terms=self.normalizer.tokens(question), retrieved=[], context_ids=[doc.id],
+            question=question, query_terms=self.normalizer.search_tokens(question), retrieved=[], context_ids=[doc.id],
             answer=answer, sources=[doc.id], recipe=doc.to_card(), refusal=False,
             refusal_reason=refusal_reason, raw_llm_output=raw, llm_called=True,
         )
@@ -246,8 +304,14 @@ def answer_question(question: str) -> dict:
     return get_engine().answer(question).to_contract()
 
 
-def suggest_recipes(question: str) -> dict:
-    return get_engine().suggest(question).to_contract()
+def suggest_recipes(question: str, exclude: list[str] | None = None) -> dict:
+    return get_engine().suggest(question, exclude=exclude).to_contract()
+
+
+def compose_question(question: str, history: list[str] | None = None) -> str:
+    if not history:
+        return (question or "").strip()
+    return get_engine().compose_query(question, history).to_question()
 
 
 def answer_with_recipe(question: str, recipe_id: str) -> dict:

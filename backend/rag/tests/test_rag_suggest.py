@@ -39,11 +39,11 @@ def list_reply(messages):
     return "\n".join(f"{i}. [{doc_id}] Подходит по продуктам." for i, doc_id in enumerate(context_ids_from(messages), 1))
 
 
-def test_candidates_are_at_most_three(engine):
+def test_candidates_are_at_most_four(engine):
     hits = engine.candidates(QUESTION)
-    assert 1 <= len(hits) <= 3
+    assert 1 <= len(hits) <= config.DEFAULT_SUGGEST_TOP_K == 4
     assert [h.rank for h in hits] == list(range(1, len(hits) + 1))
-    assert {h.doc_id for h in hits} == {"D01", "D02", "D03"}
+    assert {"D01", "D02", "D03"} <= {h.doc_id for h in hits}
 
 
 def test_candidates_drop_weak_matches(engine):
@@ -54,14 +54,14 @@ def test_candidates_drop_weak_matches(engine):
 
 
 def test_candidates_require_query_coverage(engine):
-    terms = engine.normalizer.tokens(QUESTION)
+    terms = engine.normalizer.search_tokens(QUESTION)
     hits = engine.candidates(QUESTION, k=10, min_relative_score=0.0, min_coverage=1.0)
     assert hits
     assert all(engine.index.coverage(terms, h.doc_id) == pytest.approx(1.0) for h in hits)
 
 
 def test_coverage_bounds(engine):
-    terms = engine.normalizer.tokens(QUESTION)
+    terms = engine.normalizer.search_tokens(QUESTION)
     assert engine.index.coverage(terms, "D01") == pytest.approx(1.0)
     assert engine.index.coverage(terms, "D28") == 0.0
     assert engine.index.coverage([], "D01") == 0.0
@@ -72,16 +72,16 @@ def test_suggest_sends_candidates_and_builds_options(engine):
     result = engine.suggest(QUESTION, llm_call=llm)
     assert len(llm.calls) == 1
     sent = context_ids_from(llm.calls[0])
-    assert sent == result.candidate_ids and len(sent) <= 3
+    assert sent == result.candidate_ids and len(sent) <= 4
     contract = result.to_contract()
     assert set(contract) == {"answer", "options"}
     assert [o["id"] for o in contract["options"]] == sent
+    assert contract["answer"] == config.SUGGEST_INTRO_TEXT
     for option in contract["options"]:
         doc = engine.docs_by_id[option["id"]]
         assert option["title"] == doc.title
         assert option["description"] == "Подходит по продуктам."
         assert option["recipe"]["title"] == doc.title
-        assert doc.title in contract["answer"]
 
 
 def test_suggest_keeps_llm_order_and_drops_unknown_ids(engine):
@@ -157,7 +157,7 @@ def test_answer_with_recipe_uses_only_chosen_recipe(engine):
 
 def test_answer_with_recipe_falls_back_to_document_text(engine):
     result = engine.answer_with_recipe(QUESTION, "D03", llm_call=fake_llm("<think>...</think>"))
-    assert result.answer == engine.docs_by_id["D03"].context_text()
+    assert result.answer == engine.docs_by_id["D03"].steps_text()
     assert result.refusal_reason == "empty_answer"
 
 
@@ -177,5 +177,5 @@ def test_public_signatures():
 
     from rag import pipeline
 
-    assert list(inspect.signature(pipeline.suggest_recipes).parameters) == ["question"]
+    assert list(inspect.signature(pipeline.suggest_recipes).parameters) == ["question", "exclude"]
     assert list(inspect.signature(pipeline.answer_with_recipe).parameters) == ["question", "recipe_id"]

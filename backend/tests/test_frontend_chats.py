@@ -1,4 +1,5 @@
 """Vue `types.ts` chat management routes, keeping old API intact."""
+from unittest.mock import patch
 
 
 def sign_up(client, login="frontend", nickname="Тестовый Пользователь"):
@@ -7,6 +8,14 @@ def sign_up(client, login="frontend", nickname="Тестовый Пользов�
     })
     assert response.status_code == 201, response.text
     assert client.cookies.get("user_cookie")
+
+
+def test_chat_title_is_generated_by_rag(client):
+    sign_up(client)
+    with patch("app.routers.frontend_chats.generate_chat_title", lambda message: "Курица с грибами"):
+        r = client.post("/api/create-chat", json={"message": "Что приготовить из курицы и грибов?"})
+    assert r.status_code == 201, r.text
+    assert r.json()["name"] == "Курица с грибами"
 
 
 def test_create_list_rename_delete(client):

@@ -67,6 +67,18 @@ def test_send_message_and_history(client, monkeypatch):
     assert messages[1] == assistant
 
 
+def test_send_message_passes_chat_history_to_rag(client, monkeypatch):
+    import app.routers.frontend_messages as routes
+    register(client)
+    cid = new_chat(client)
+    seen = []
+    monkeypatch.setattr(routes, "compose_question", lambda question, history: f"{' | '.join(history)} || {question}")
+    monkeypatch.setattr(routes, "suggest_recipes", lambda question: seen.append(question) or fake_suggestions(question))
+    assert client.post("/api/send-message", json={"chat_id": cid, "content": "курица"}).status_code == 200
+    assert client.post("/api/send-message", json={"chat_id": cid, "content": "убери лук"}).status_code == 200
+    assert seen == ["курица", "курица || убери лук"]
+
+
 def test_follow_up_persists_without_invented_nutrition(client, monkeypatch):
     import app.routers.frontend_messages as routes
     register(client)
