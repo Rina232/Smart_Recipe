@@ -21,14 +21,14 @@ export const RecipeOptionSchema = z.object({
     optionId: z.number(),
     name: z.string(),
     cookingTime: z.number(),
-    nutritionalValue: NutritionalValueSchema,
-    imageUrl: z.string(),
+    nutritionalValue: NutritionalValueSchema.nullable(),
+    imageUrl: z.string().nullable(),
 });
 export type RecipeOption = z.infer<typeof RecipeOptionSchema>;
 
 export const IngredientSchema = z.object({
     name: z.string(),
-    quantity: z.number(),
+    quantity: z.number().nullable(),
     unit: z.string(),
     pluralize: z.boolean(),
 });
@@ -58,8 +58,8 @@ export const LLMRecipeSchema = z.object({
     name: z.string(),
     message: z.array(z.string()),
     cookingTime: z.number(),
-    nutritionalValue: NutritionalValueSchema,
-    imageUrl: z.string(),
+    nutritionalValue: NutritionalValueSchema.nullable(),
+    imageUrl: z.string().nullable(),
     ingredientList: z.array(IngredientSchema),
 });
 export type LLMRecipe = z.infer<typeof LLMRecipeSchema>;

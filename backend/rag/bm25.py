@@ -50,6 +50,14 @@ class BM25Index:
     def contributions(self, query_tokens: list[str], doc_id: str) -> dict[str, float]:
         return {term: self._term_score(term, doc_id) for term in dict.fromkeys(query_tokens)}
 
+    def coverage(self, query_tokens: list[str], doc_id: str) -> float:
+        terms = list(dict.fromkeys(query_tokens))
+        total = sum(self.idf(term) for term in terms)
+        if total == 0:
+            return 0.0
+        matched = sum(self.idf(term) for term in terms if self.index.get(term, {}).get(doc_id, 0) > 0)
+        return matched / total
+
     def score(self, query_tokens: list[str], doc_id: str) -> float:
         return sum(self.contributions(query_tokens, doc_id).values())
 

@@ -4,6 +4,7 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.auth_security import current_user
 from app.database import get_db
@@ -11,6 +12,7 @@ from app.helpers import record_activity, serialize_message
 from app.models import Chat, Message, User, utc_now
 from app.rag_adapter import invoke_rag
 from app.schemas import ChatDetail, ChatPublic, MessagePair, MessageRequest, QuestionRequest, RagAnswer
+from rag.pipeline import generate_chat_title
 
 router = APIRouter(tags=["Chats & RAG"])
 
@@ -91,7 +93,7 @@ async def send_message(
     )
     db.add_all([user_message, assistant_message])
     if chat.title == "Новый чат":
-        chat.title = body.content[:60] + ("…" if len(body.content) > 60 else "")
+        chat.title = await run_in_threadpool(generate_chat_title, body.content)
     chat.updated_at = now
     record_activity(db, user, "send_message", f"Сообщение в чате №{chat.id}")
     db.commit()

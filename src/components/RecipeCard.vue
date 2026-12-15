@@ -32,7 +32,7 @@ function handleImageError() {
 
 function formatIngredient(item: Ingredient): string {
     if (item.pluralize) {
-        const unitLabel = pluralizeUnit(item.quantity, item.unit)
+        const unitLabel = item.quantity === null ? item.unit : pluralizeUnit(item.quantity, item.unit)
         return `${item.name} — ${item.quantity} ${unitLabel}`
     }
 
@@ -60,19 +60,19 @@ function formatIngredient(item: Ingredient): string {
             <!-- КБЖУ -->
             <div class="recipe-card__macros" aria-label="Пищевая ценность">
                 <span class="recipe-card__macro-item">
-                    {{ recipe.nutritionalValue.calorie }} ккал
+                    {{ (recipe.nutritionalValue?.calorie ?? '—') }} ккал
                 </span>
                 <span class="recipe-card__dot" aria-hidden="true" />
                 <span class="recipe-card__macro-item">
-                    {{ recipe.nutritionalValue.protein }}г белка
+                    {{ (recipe.nutritionalValue?.protein ?? '—') }}г белка
                 </span>
                 <span class="recipe-card__dot" aria-hidden="true" />
                 <span class="recipe-card__macro-item">
-                    {{ recipe.nutritionalValue.fat }}г жиров
+                    {{ (recipe.nutritionalValue?.fat ?? '—') }}г жиров
                 </span>
                 <span class="recipe-card__dot" aria-hidden="true" />
                 <span class="recipe-card__macro-item">
-                    {{ recipe.nutritionalValue.carbohydrate }}г углеводов
+                    {{ (recipe.nutritionalValue?.carbohydrate ?? '—') }}г углеводов
                 </span>
             </div>
 

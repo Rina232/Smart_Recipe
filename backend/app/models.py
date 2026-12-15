@@ -51,6 +51,8 @@ class Message(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     sources_json: Mapped[str] = mapped_column(Text, default="[]", nullable=False)
     recipe_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Full Vue types.ts response; legacy fields remain for old API and analytics.
+    frontend_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[int] = mapped_column(Integer, default=utc_now, nullable=False)
 
 

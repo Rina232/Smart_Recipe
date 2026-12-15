@@ -9,6 +9,7 @@ from unittest.mock import patch
 from app.database import Base, get_db
 from app.main import app
 from app import models  # noqa: F401
+from rag.pipeline import fallback_chat_title
 
 
 @pytest.fixture(autouse=True)
@@ -16,7 +17,9 @@ def fake_rag_for_tests():
     """API tests must NEVER contact a real LLM or depend on Katya's corpus."""
     with patch("app.rag_adapter.answer_question", lambda question: {
         "answer": "[ЗАГЛУШКА RAG] Тестовый ответ", "sources": []
-    }):
+    }), patch("app.routers.frontend_chats.generate_chat_title", fallback_chat_title), \
+            patch("app.routers.chats.generate_chat_title", fallback_chat_title), \
+            patch("app.routers.frontend_messages.compose_question", lambda question, history=None: question):
         yield
 
 

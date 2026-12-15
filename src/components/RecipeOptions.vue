@@ -63,19 +63,19 @@ function handleSelect(option: RecipeOption) {
                 <!-- КБЖУ -->
                 <div class="recipe-options__macros" aria-label="Пищевая ценность">
                     <span class="recipe-options__macro-item">
-                        {{ option.nutritionalValue.calorie }} ккал
+                        {{ (option.nutritionalValue?.calorie ?? '—') }} ккал
                     </span>
                     <span class="recipe-options__dot" aria-hidden="true" />
                     <span class="recipe-options__macro-item">
-                        {{ option.nutritionalValue.protein }}г белка
+                        {{ (option.nutritionalValue?.protein ?? '—') }}г белка
                     </span>
                     <span class="recipe-options__dot" aria-hidden="true" />
                     <span class="recipe-options__macro-item">
-                        {{ option.nutritionalValue.fat }}г жиров
+                        {{ (option.nutritionalValue?.fat ?? '—') }}г жиров
                     </span>
                     <span class="recipe-options__dot" aria-hidden="true" />
                     <span class="recipe-options__macro-item">
-                        {{ option.nutritionalValue.carbohydrate }}г углеводов
+                        {{ (option.nutritionalValue?.carbohydrate ?? '—') }}г углеводов
                     </span>
                 </div>
 

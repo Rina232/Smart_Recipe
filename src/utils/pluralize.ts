@@ -24,10 +24,10 @@ const UNIT_PLURALS: Record<string, PluralForms> = {
 
 export function pluralize(count: number, forms: PluralForms): string {
     const rule = ruPluralRules.select(Math.abs(count));
-    if (rule === 'other') {
-        return forms.other ?? forms.few;
+    if (rule === 'one' || rule === 'few' || rule === 'many') {
+        return forms[rule];
     }
-    return forms[rule];
+    return forms.other ?? forms.few;
 }
 
 export function pluralizeUnit(count: number, unit: string): string {

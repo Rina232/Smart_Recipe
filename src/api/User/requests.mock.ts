@@ -1,5 +1,9 @@
 import type { ApiResult } from '../types';
+<<<<<<< HEAD
 import { delay, ok } from '@/utils/mockUtils';
+=======
+import { delay, ok, fail } from '@/utils/mockUtils';
+>>>>>>> origin/rag
 import type {
     LoginRequest,
     LoginResponse,
@@ -41,6 +45,10 @@ export async function getUserDetails(
 ): Promise<ApiResult<UserDetailsResponse>> {
     await delay();
     const details = MOCK_USER_DETAILS[data.userId] ?? MOCK_USER_DETAILS[1];
+<<<<<<< HEAD
+=======
+    if (!details) return fail('Пользователь не найден');
+>>>>>>> origin/rag
     return ok({
         ...structuredClone(details),
         userId: data.userId,
@@ -51,7 +59,13 @@ export async function getUserChatList(
     data: UserChatsRequest,
 ): Promise<ApiResult<UserChatsResponse>> {
     await delay();
+<<<<<<< HEAD
     const chatsData = structuredClone(MOCK_USER_CHATS[data.userId] ?? MOCK_USER_CHATS[1]);
+=======
+    const source = MOCK_USER_CHATS[data.userId] ?? MOCK_USER_CHATS[1];
+    if (!source) return fail('Чаты пользователя не найдены');
+    const chatsData = structuredClone(source);
+>>>>>>> origin/rag
     const total = chatsData.chats.length;
     const startIndex =
         data.lastChatId > 0

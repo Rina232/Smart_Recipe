@@ -285,7 +285,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--context-k", type=int, default=None, help="сколько документов BM25 передавать в LLM")
     parser.add_argument("--no-llm", action="store_true", help="только поисковые метрики, без генерации")
     parser.add_argument("--manual", action="store_true", help="ручная оценка каждого ответа")
-    parser.add_argument("--corpus", type=Path, default=config.DEFAULT_CORPUS_PATH)
+    parser.add_argument("--corpus", type=Path, default=config.DEFAULT_BENCHMARK_CORPUS_PATH)
     parser.add_argument("--questions", type=Path, default=config.DEFAULT_QUESTIONS_PATH)
     parser.add_argument("--output", type=Path, default=config.DEFAULT_RESULTS_PATH)
     parser.add_argument("--normalizer", choices=["auto", "pymorphy3", "stem", "none"], default=None)

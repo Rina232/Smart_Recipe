@@ -64,8 +64,14 @@ export async function renameChat(
     if (!item) return fail('Чат не найден');
 
     item.name = data.name;
+<<<<<<< HEAD
     if (chatDetails[data.chatId]) {
         chatDetails[data.chatId].name = data.name;
+=======
+    const detail = chatDetails[data.chatId];
+    if (detail) {
+        detail.name = data.name;
+>>>>>>> origin/rag
     }
 
     return ok({ chatId: item.chatId, name: item.name });
@@ -79,6 +85,10 @@ export async function deleteChat(
     if (index === -1) return fail('Чат не найден');
 
     const [removed] = chatList.splice(index, 1);
+<<<<<<< HEAD
+=======
+    if (!removed) return fail('Чат не найден');
+>>>>>>> origin/rag
     delete chatDetails[data.chatId];
 
     return ok({ chatId: removed.chatId, name: removed.name });
