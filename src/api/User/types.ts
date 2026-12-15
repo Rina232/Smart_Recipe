@@ -160,3 +160,15 @@ export const UserChatsResponseSchema = z.object({
 });
 /** Тип ответа со списком чатов пользователя и их метриками */
 export type UserChatsResponse = z.infer<typeof UserChatsResponseSchema>;
+
+/** Ответ при проверке текущей сессии по cookie
+ * POST /me
+ */
+export const MeResponseSchema = z.object({
+    /** Отображаемое имя пользователя */
+    name: z.string(),
+    /** Роль пользователя для разграничения прав доступа */
+    role: RoleSchema,
+});
+/** Тип ответа при проверке текущей сессии */
+export type MeResponse = z.infer<typeof MeResponseSchema>;

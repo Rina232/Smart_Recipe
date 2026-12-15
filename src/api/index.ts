@@ -24,6 +24,7 @@ export const {
 } = chatApi;
 
 export const {
+    getMe,
     login,
     register,
     logout,

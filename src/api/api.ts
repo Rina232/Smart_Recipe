@@ -129,6 +129,7 @@ class Api {
         try {
             const response = await fetch(url, {
                 ...restOptions,
+                credentials: 'include',
                 headers: requestHeaders,
                 body: preparedBody,
             });
@@ -213,6 +214,14 @@ class Api {
         options?: Omit<RequestOptions, 'method' | 'body'>,
     ): Promise<ApiResult<z.infer<TSchema>>> {
         return this.request(endpoint, schema, { ...options, method: 'POST', body });
+    }
+
+    public get<TSchema extends z.ZodType>(
+        endpoint: string,
+        schema: TSchema,
+        options?: Omit<RequestOptions, 'method' | 'body'>,
+    ): Promise<ApiResult<z.infer<TSchema>>> {
+        return this.request(endpoint, schema, { ...options, method: 'GET' });
     }
 }
 

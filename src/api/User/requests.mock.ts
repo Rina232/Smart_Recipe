@@ -1,6 +1,7 @@
 import type { ApiResult } from '../types';
 import { delay, ok, fail } from '@/utils/mockUtils';
 import type {
+    MeResponse,
     LoginRequest,
     LoginResponse,
     RegisterRequest,
@@ -105,5 +106,18 @@ export async function getUserChatList(
     return ok({
         chats: chatsData.chats.slice(startIndex, startIndex + 3),
         recordsTotal: total,
+    });
+}
+
+export async function getMe(): Promise<ApiResult<MeResponse>> {
+    await delay();
+
+    if (!currentAccount) {
+        return fail('Не авторизован');
+    }
+
+    return ok({
+        name: currentAccount.name,
+        role: currentAccount.role,
     });
 }
