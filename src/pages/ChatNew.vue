@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import TextArea from '@/components/TextArea.vue';
+import Button from '@/components/Button.vue';
 import { useUserStore } from '@/stores/user';
 import { useUserChats } from '@/composables/useUserChats';
 
@@ -22,6 +23,20 @@ const userStore = useUserStore();
 const { startNewChat, isSending } = useUserChats(false);
 
 const prompt = ref('');
+const textAreaRef = ref<InstanceType<typeof TextArea> | null>(null);
+
+const PROMPT_EXAMPLES = [
+    'Что приготовить из курицы и грибов, но без лука?',
+    'Салат с помидорами, но не люблю огурцы',
+    'Что быстро приготовить на завтрак из яиц?',
+    'Вегетарианское блюдо из картофеля',
+] as const;
+
+async function handleExampleClick(example: string) {
+    prompt.value = example;
+    await nextTick();
+    textAreaRef.value?.focusAtEnd();
+}
 
 async function handleSubmit() {
     const trimmed = prompt.value.trim();
@@ -37,7 +52,6 @@ async function handleSubmit() {
         router.push({ name: 'chat', params: { chatId } });
     });
 }
-
 </script>
 
 <template>
@@ -47,18 +61,36 @@ async function handleSubmit() {
             <p class="new-chat__subtitle">Чтобы вы хотели сегодня приготовить?</p>
         </div>
 
-        <form class="new-chat__form" @submit.prevent="handleSubmit">
-            <TextArea
-                id="new-chat-prompt"
-                v-model="prompt"
-                placeholder="Напишите, что хотите приготовить или какие продукты у вас есть…"
-                trailing-icon="/icons/ui/up-arrow-circle.svg"
-                :disabled="disabled || isSending"
-                @trailing-click="handleSubmit"
-            />
-        </form>
+        <div class="new-chat__input-area">
+            <div class="new-chat__examples" role="group" aria-label="Примеры запросов">
+                <Button
+                    v-for="example in PROMPT_EXAMPLES"
+                    :key="example"
+                    variant="secondary"
+                    type="button"
+                    class="new-chat__example-btn"
+                    :disabled="disabled || isSending"
+                    @click="handleExampleClick(example)"
+                >
+                    {{ example }}
+                </Button>
+            </div>
+
+            <form class="new-chat__form" @submit.prevent="handleSubmit">
+                <TextArea
+                    id="new-chat-prompt"
+                    ref="textAreaRef"
+                    v-model="prompt"
+                    placeholder="Напишите, что хотите приготовить или какие продукты у вас есть…"
+                    trailing-icon="/icons/ui/up-arrow-circle.svg"
+                    :disabled="disabled || isSending"
+                    @trailing-click="handleSubmit"
+                />
+            </form>
+        </div>
     </section>
 </template>
+
 
 <style scoped lang="scss">
 @use '@/scss/variables' as *;
@@ -102,9 +134,37 @@ async function handleSubmit() {
         line-height: 19px;
     }
 
-    &__form {
+    &__input-area {
+        display: flex;
         width: 100%;
         max-width: 800px; // Field width in Figma
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__examples {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    &__example-btn {
+        @include text-body-regular;
+        color: $color-text-main;
+        font-size: $font-size-sm;
+        text-align: left;
+        border-color: $color-border-main;
+        border-radius: 20px;
+
+        &:hover:not(.button--disabled) {
+            color: $color-primary;
+            border-color: $color-primary;
+        }
+    }
+
+    &__form {
+        width: 100%;
     }
 }
 </style>

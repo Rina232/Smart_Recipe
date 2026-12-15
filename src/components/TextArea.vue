@@ -54,6 +54,18 @@ function handleTrailingClick() {
     if (!hasContent.value || props.disabled) return;
     emit('trailing-click');
 }
+
+function focusAtEnd() {
+    const el = textareaRef.value;
+    if (!el) return;
+    el.focus();
+    const length = el.value.length;
+    el.setSelectionRange(length, length);
+}
+
+defineExpose({
+    focusAtEnd,
+});
 </script>
 
 <template>
