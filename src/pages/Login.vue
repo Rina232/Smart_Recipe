@@ -6,12 +6,13 @@ import { z } from 'zod'
 import Field from '@/components/Field.vue'
 import Button from '@/components/Button.vue'
 import { useUserStore } from '@/stores/user'
+import { useToast } from '@/composables/useToast'
 import { login as loginAPI } from '@/api'
-
 import { LoginRequestSchema } from '@/api/User/types'
 
 const router = useRouter()
 const userStore = useUserStore()
+const { addToast } = useToast()
 
 const form = reactive({
     login: '',
@@ -66,8 +67,9 @@ async function onSubmit() {
         const result = await loginAPI(parsed.data)
 
         if (!result.ok) {
-            // TODO: показать toast
-            console.error('Login failed:', result.message)
+            const description =
+                result.message.join('. ') || 'Не удалось выполнить вход. Проверьте данные.'
+            addToast('Ошибка авторизации', description, 'error')
             return
         }
 
@@ -83,6 +85,7 @@ function loginAsGuest() {
     router.push({ name: 'chat-new' })
 }
 </script>
+
 
 <template>
     <div class="login">
@@ -123,7 +126,7 @@ function loginAsGuest() {
                     </Button>
 
                     <Button variant="secondary" @click="loginAsGuest">
-                        Войти как гость
+                        Продолжить как Гость
                     </Button>
                 </div>
 

@@ -6,12 +6,14 @@ import { z } from 'zod'
 import Field from '@/components/Field.vue'
 import Button from '@/components/Button.vue'
 import { useUserStore } from '@/stores/user'
+import { useToast } from '@/composables/useToast'
 import { register as registerAPI } from '@/api'
 import { RegisterRequestSchema } from '@/api/User/types'
 import StrengthIndicator from '@/components/StrengthIndicator.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
+const { addToast } = useToast()
 
 const form = reactive({
     name: '',
@@ -71,8 +73,9 @@ async function onSubmit() {
         const result = await registerAPI(parsed.data)
 
         if (!result.ok) {
-            // TODO: показать toast
-            console.error('Registration failed:', result.message)
+            const description =
+                result.message.join('. ') || 'Не удалось создать аккаунт. Попробуйте ещё раз.'
+            addToast('Ошибка регистрации', description, 'error')
             return
         }
 
@@ -132,7 +135,7 @@ function loginAsGuest() {
                     </Button>
 
                     <Button variant="secondary" @click="loginAsGuest">
-                        Войти как гость
+                        Продолжить как Гость
                     </Button>
                 </div>
 

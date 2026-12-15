@@ -11,12 +11,15 @@
     },
     "dependencies": {
         "@vue/devtools-api": "^8.2.1",
+        "dompurify": "^3.5.1",
+        "marked": "^18.4.2",
         "pinia": "^4.1.0",
         "vue": "^3.5.13",
         "vue-router": "^4.5.0",
         "zod": "^4.6.7"
     },
     "devDependencies": {
+        "@types/dompurify": "^3.0.5",
         "@vitejs/plugin-vue": "^5.2.1",
         "sass-embedded": "^1.108.2",
         "typescript": "^6.0.3",

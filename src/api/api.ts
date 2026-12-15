@@ -41,6 +41,50 @@ class Api {
         return data;
     }
 
+    private extractErrorMessages(rawText: string, status: number): string[] {
+        if (!rawText) {
+            return [`Ошибка сервера (код ${status})`];
+        }
+
+        try {
+            const payload = JSON.parse(rawText) as Record<string, unknown>;
+            const detail = payload.detail;
+
+            if (typeof detail === 'string' && detail.trim()) {
+                return [detail.trim()];
+            }
+
+            // Формат ошибок валидации FastAPI / Pydantic: detail: [{ msg: string, loc: [...] }]
+            if (Array.isArray(detail)) {
+                const messages = detail
+                    .map((item) => {
+                        if (typeof item === 'string') return item;
+                        if (item && typeof item === 'object' && 'msg' in item) {
+                            return String((item as { msg: unknown }).msg);
+                        }
+                        return null;
+                    })
+                    .filter((msg): msg is string => Boolean(msg));
+
+                if (messages.length > 0) {
+                    return messages;
+                }
+            }
+
+            if (typeof payload.message === 'string' && payload.message.trim()) {
+                return [payload.message.trim()];
+            }
+        } catch {
+            // Если ответ не JSON, возвращаем текстовое тело (если оно короткое)
+            const trimmed = rawText.trim();
+            if (trimmed && trimmed.length < 200) {
+                return [trimmed];
+            }
+        }
+
+        return [`Ошибка запроса (код ${status})`];
+    }
+
     public async request<TSchema extends z.ZodType>(
         endpoint: string,
         schema: TSchema,
@@ -91,8 +135,15 @@ class Api {
 
             const text = await response.text();
 
+            if (!response.ok) {
+                return {
+                    data: null,
+                    ok: false,
+                    message: this.extractErrorMessages(text, response.status),
+                };
+            }
+
             // Пустой ответ: 204 No Content или 200 с пустым телом.
-            // Пробуем и undefined (для z.void()), и {} (для z.object({})).
             if (!text) {
                 let parsed = schema.safeParse(undefined);
                 if (!parsed.success) {
@@ -108,15 +159,7 @@ class Api {
                 return {
                     data: parsed.data,
                     ok: true,
-                    message: null
-                };
-            }
-
-            if (!response.ok) {
-                return {
-                    data: null,
-                    ok: false,
-                    message: []
+                    message: null,
                 };
             }
 
@@ -148,13 +191,17 @@ class Api {
             return {
                 data: parsed.data,
                 ok: true,
-                message: null
+                message: null,
             };
-        } catch {
+        } catch (error) {
+            const errorText =
+                error instanceof Error && error.message
+                    ? 'Не удалось подключиться к серверу'
+                    : 'Ошибка сети';
             return {
                 data: null,
                 ok: false,
-                message: []
+                message: [errorText],
             };
         }
     }
