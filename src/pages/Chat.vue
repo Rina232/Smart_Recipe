@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, computed } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { RecipeOption } from '@/types/chat';
 import UserMessage from '@/components/UserMessage.vue';
 import LLMMessage from '@/components/LLMMessage.vue';
@@ -10,7 +10,6 @@ import RecipeOptions from '@/components/RecipeOptions.vue';
 import TextArea from '@/components/TextArea.vue';
 import { useUserStore } from '@/stores/user';
 import { useUserChats } from '@/composables/useUserChats';
-import { useRouter } from 'vue-router';
 import { guestChatStorage, GUEST_CHAT_ROUTE_ID } from '@/storage/guestChat';
 
 interface Props {
@@ -46,17 +45,33 @@ const isGuest = computed(
 const prompt = ref('');
 const feedRef = ref<HTMLElement | null>(null);
 
-function scrollToBottom() {
+function scrollToLastUserMessage(smooth = true) {
     nextTick(() => {
-        if (feedRef.value) {
-            feedRef.value.scrollTop = feedRef.value.scrollHeight;
-        }
+        const feed = feedRef.value;
+        if (!feed) return;
+
+        const userRows = feed.querySelectorAll<HTMLElement>('.chat-window__row--user');
+        const lastUserRow = userRows[userRows.length - 1];
+        if (!lastUserRow) return;
+
+        const topOffset = 120; // Небольшое пространство над сообщением пользователя (в px)
+        const feedRect = feed.getBoundingClientRect();
+        const rowRect = lastUserRow.getBoundingClientRect();
+        const targetScrollTop = feed.scrollTop + (rowRect.top - feedRect.top) - topOffset;
+
+        feed.scrollTo({
+            top: Math.max(0, targetScrollTop),
+        });
     });
 }
 
 onMounted(() => {
+    if ((isGuest.value || resolvedChatId.value === GUEST_CHAT_ROUTE_ID) && !guestChatStorage.exists() && !isSending.value) {
+        router.replace({ name: 'chat-new' });
+        return;
+    }
     loadChatDetails(resolvedChatId.value, isGuest.value);
-    scrollToBottom();
+    scrollToLastUserMessage(false);
 });
 
 watch([resolvedChatId, isGuest], ([newId, guest]) => {
@@ -68,12 +83,17 @@ watch([resolvedChatId, isGuest], ([newId, guest]) => {
 });
 
 watch(
-    [() => messages.value.length, isSending],
-    () => {
-        scrollToBottom();
+    () => messages.value.length,
+    (newLen, oldLen) => {
+        if (newLen === 0) return;
+
+        const lastMessage = messages.value[newLen - 1];
+        // Скроллим при отправке нового сообщения пользователем или при первоначальной загрузке истории
+        if (lastMessage?.sender === 'user' || oldLen === 0) {
+            scrollToLastUserMessage(oldLen > 0);
+        }
     }
 );
-
 
 async function handleSubmit() {
     const trimmed = prompt.value.trim();
@@ -112,7 +132,9 @@ async function handleSelectOption(option: RecipeOption) {
         <!-- Scrollable message feed -->
         <div ref="feedRef"
              class="chat-window__feed">
-            <div class="chat-window__messages">
+            <div class="chat-window__messages"
+                 :class="{ 'chat-window__messages--pending': isSending }">
+
                 <template v-for="item in messages"
                           :key="`${item.sender}-${item.messageId}`">
                     <!-- 1. User Message -->
@@ -391,6 +413,10 @@ async function handleSelectOption(option: RecipeOption) {
         max-width: 1100px;
         flex-direction: column;
         gap: 32px;
+
+        &--pending {
+            padding-bottom: calc(100vh - 340px);
+        }
     }
 
     &__row {

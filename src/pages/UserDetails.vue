@@ -11,25 +11,10 @@ import {
     formatRelativeDateWithCaption,
 } from '@/utils/dateFormat';
 import { useAdminUserDetails } from '@/composables/useAdminUserDetails';
-import { useUserChats } from '@/composables/useUserChats';
 
 const route = useRoute();
 const router = useRouter();
 
-const isSidebarCollapsed = ref(false);
-const { sidebarChats, removeChat } = useUserChats(true);
-
-function toggleSidebar() {
-    isSidebarCollapsed.value = !isSidebarCollapsed.value;
-}
-
-function handleNewChat() {
-    router.push({ name: 'chat-new' });
-}
-
-function handleSelectChat(id: string) {
-    router.push({ name: 'chat', params: { chatId: id } });
-}
 
 function handleBack() {
     router.push({ name: 'admin-overview' });
