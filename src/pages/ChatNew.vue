@@ -5,6 +5,8 @@ import TextArea from '@/components/TextArea.vue';
 import Button from '@/components/Button.vue';
 import { useUserStore } from '@/stores/user';
 import { useUserChats } from '@/composables/useUserChats';
+import { onMounted } from 'vue';
+import { guestChatStorage, GUEST_CHAT_ROUTE_ID } from '@/storage/guestChat';
 
 interface Props {
     disabled?: boolean;
@@ -14,9 +16,11 @@ const props = withDefaults(defineProps<Props>(), {
     disabled: false,
 });
 
-const emit = defineEmits<{
-    'chat-created': [];
-}>();
+onMounted(() => {
+    if (userStore.isGuest && guestChatStorage.exists()) {
+        router.replace({ name: 'chat', params: { chatId: GUEST_CHAT_ROUTE_ID } });
+    }
+});
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -46,11 +50,9 @@ async function handleSubmit() {
     prompt.value = '';
 
     await startNewChat(trimmed, isGuest, (chatId) => {
-        if (!isGuest) {
-            emit('chat-created');
-        }
         router.push({ name: 'chat', params: { chatId } });
     });
+
 }
 </script>
 
@@ -62,30 +64,29 @@ async function handleSubmit() {
         </div>
 
         <div class="new-chat__input-area">
-            <div class="new-chat__examples" role="group" aria-label="Примеры запросов">
-                <Button
-                    v-for="example in PROMPT_EXAMPLES"
-                    :key="example"
-                    variant="secondary"
-                    type="button"
-                    class="new-chat__example-btn"
-                    :disabled="disabled || isSending"
-                    @click="handleExampleClick(example)"
-                >
+            <div class="new-chat__examples"
+                 role="group"
+                 aria-label="Примеры запросов">
+                <Button v-for="example in PROMPT_EXAMPLES"
+                        :key="example"
+                        variant="secondary"
+                        type="button"
+                        class="new-chat__example-btn"
+                        :disabled="disabled || isSending"
+                        @click="handleExampleClick(example)">
                     {{ example }}
                 </Button>
             </div>
 
-            <form class="new-chat__form" @submit.prevent="handleSubmit">
-                <TextArea
-                    id="new-chat-prompt"
-                    ref="textAreaRef"
-                    v-model="prompt"
-                    placeholder="Напишите, что хотите приготовить или какие продукты у вас есть…"
-                    trailing-icon="/icons/ui/up-arrow-circle.svg"
-                    :disabled="disabled || isSending"
-                    @trailing-click="handleSubmit"
-                />
+            <form class="new-chat__form"
+                  @submit.prevent="handleSubmit">
+                <TextArea id="new-chat-prompt"
+                          ref="textAreaRef"
+                          v-model="prompt"
+                          placeholder="Напишите, что хотите приготовить или какие продукты у вас есть…"
+                          trailing-icon="/icons/ui/up-arrow-circle.svg"
+                          :disabled="disabled || isSending"
+                          @trailing-click="handleSubmit" />
             </form>
         </div>
     </section>
@@ -105,11 +106,10 @@ async function handleSubmit() {
     align-items: center;
     justify-content: center;
     gap: 60px; // Frame 123 gap
-    background: radial-gradient(
-        50% 50% at 50% 50%,
-        $color-surface-highlight 0%, // #F2E6D5
-        $color-surface-0 100% // #FAF7F0
-    );
+    background: radial-gradient(50% 50% at 50% 50%,
+            $color-surface-highlight 0%, // #F2E6D5
+            $color-surface-0 100% // #FAF7F0
+        );
 
     &__hero {
         display: flex;

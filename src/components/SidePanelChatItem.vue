@@ -160,9 +160,8 @@ function hideTitleTooltip() {
     position: relative;
     display: flex;
     width: 100%;
-    height: 38px;
     min-height: 38px;
-    padding: 0 8px;
+    padding: 6px 8px;
     align-items: center;
     color: $color-text-main;
     border-radius: 8px;

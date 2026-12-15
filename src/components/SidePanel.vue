@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { logout as logoutAPI } from '@/api'
 import Button from './Button.vue'
 import Caption from './Caption.vue'
 import SidePanelChatItem from './SidePanelChatItem.vue'
@@ -18,19 +19,33 @@ interface Props {
     loading?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
     activeChatId: null,
     collapsed: false,
     loading: false,
 })
 
-
-defineEmits<{
+const emit = defineEmits<{
     'toggle-sidebar': [];
     'new-chat': [];
     'select-chat': [id: string];
     'delete-chat': [id: string];
 }>()
+
+const isNewChatDisabled = computed(
+    () => userStore.isGuest && props.chats.length >= 1
+)
+
+const newChatTooltip = computed(() =>
+    isNewChatDisabled.value
+        ? 'Гостю доступен только 1 чат'
+        : 'Новый чат'
+)
+
+function handleNewChatClick() {
+    if (isNewChatDisabled.value) return
+    emit('new-chat')
+}
 
 const route = useRoute()
 const router = useRouter()
@@ -60,6 +75,10 @@ const adminToggleLabel = computed(() =>
     isAdminRoute.value ? 'Вернуться в чат' : 'Панель администратора'
 )
 
+const authActionLabel = computed(() =>
+    userStore.isGuest ? 'Авторизоваться' : 'Выйти'
+)
+
 function handleAdminToggle() {
     if (isAdminRoute.value) {
         router.push(lastChatRoute.value)
@@ -83,83 +102,131 @@ function hideActionTooltip() {
     activeTooltip.value = null
 }
 
-function handleLogout() {
-    userStore.logout()
+async function handleAuthAction() {
+    if (!userStore.isGuest) {
+        await logoutAPI()
+        userStore.logout()
+    }
     router.push({ name: 'login' })
 }
 </script>
 
 <template>
-    <aside class="side-panel" :class="{ 'side-panel--collapsed': collapsed }">
+    <aside class="side-panel"
+           :class="{ 'side-panel--collapsed': collapsed }">
         <div class="side-panel__top">
             <!-- Header (Frame 81) -->
             <div class="side-panel__header">
-                <h2 class="side-panel__heading" :aria-hidden="collapsed">ЧАТЫ</h2>
-                <button type="button" class="side-panel__toggle"
-                    :aria-label="collapsed ? 'Развернуть боковую панель' : 'Свернуть боковую панель'"
-                    :aria-expanded="!collapsed" @click="$emit('toggle-sidebar')">
-                    <div class="side-panel__icon side-panel__icon--toggle" aria-hidden="true" />
+                <h2 class="side-panel__heading"
+                    :aria-hidden="collapsed">ЧАТЫ</h2>
+                <button type="button"
+                        class="side-panel__toggle"
+                        :aria-label="collapsed ? 'Развернуть боковую панель' : 'Свернуть боковую панель'"
+                        :aria-expanded="!collapsed"
+                        @click="$emit('toggle-sidebar')">
+                    <div class="side-panel__icon side-panel__icon--toggle"
+                         aria-hidden="true" />
                 </button>
             </div>
 
             <!-- New Chat Action with top & bottom borders (Frame 10) -->
-            <button type="button" class="side-panel__new-chat" :aria-label="collapsed ? 'Новый чат' : undefined"
-                @click="$emit('new-chat')" @mouseenter="collapsed && showActionTooltip($event, 'Новый чат')"
-                @mouseleave="hideActionTooltip" @focus="collapsed && showActionTooltip($event, 'Новый чат')"
-                @blur="hideActionTooltip">
+            <button type="button"
+                    class="side-panel__new-chat"
+                    :class="{ 'side-panel__new-chat--disabled': isNewChatDisabled }"
+                    :disabled="isNewChatDisabled"
+                    :aria-label="collapsed ? newChatTooltip : undefined"
+                    @click="handleNewChatClick"
+                    @mouseenter="collapsed && showActionTooltip($event, newChatTooltip)"
+                    @mouseleave="hideActionTooltip"
+                    @focus="collapsed && showActionTooltip($event, newChatTooltip)"
+                    @blur="hideActionTooltip">
                 <span class="side-panel__new-chat-inner">
-                    <div class="side-panel__icon side-panel__icon--plus" aria-hidden="true" />
-                    <span class="side-panel__new-chat-label" :aria-hidden="collapsed">Новый чат</span>
+                    <div class="side-panel__icon side-panel__icon--plus"
+                         aria-hidden="true" />
+                    <span class="side-panel__new-chat-label"
+                          :aria-hidden="collapsed">Новый чат</span>
                 </span>
             </button>
 
+            <p v-if="userStore.isGuest"
+               class="side-panel__guest-limit-hint"
+               :aria-hidden="collapsed">
+                Гостю доступен только 1 чат
+            </p>
             <!-- Chat List (Frame 43 / Frame 138) -->
-            <nav class="side-panel__list" aria-label="История чатов" :aria-busy="loading">
-                <div v-if="loading" class="side-panel__skeleton-list" aria-hidden="true">
-                    <div v-for="(width, idx) in ['76%', '52%', '84%', '61%', '45%']" :key="idx"
-                        class="side-panel__skeleton-item">
-                        <div class="side-panel__skeleton-line" :style="{
-                            width: collapsed ? '22px' : width,
-                            '--delay': `${idx * 0.22}s`,
-                        }" />
+            <nav class="side-panel__list"
+                 aria-label="История чатов"
+                 :aria-busy="loading">
+                <div v-if="loading"
+                     class="side-panel__skeleton-list"
+                     aria-hidden="true">
+                    <div v-for="(width, idx) in ['76%', '52%', '84%', '61%', '45%']"
+                         :key="idx"
+                         class="side-panel__skeleton-item">
+                        <div class="side-panel__skeleton-line"
+                             :style="{
+                                width: collapsed ? '22px' : width,
+                                '--delay': `${idx * 0.22}s`,
+                            }" />
                     </div>
                 </div>
 
                 <template v-else>
-                    <SidePanelChatItem v-for="chat in chats" :key="chat.id" :title="chat.title"
-                        :active="chat.id === activeChatId" :collapsed="collapsed"
-                        @select="$emit('select-chat', chat.id)" @delete="$emit('delete-chat', chat.id)" />
+                    <SidePanelChatItem v-for="chat in chats"
+                                       :key="chat.id"
+                                       :title="chat.title"
+                                       :active="chat.id === activeChatId"
+                                       :collapsed="collapsed"
+                                       @select="$emit('select-chat', chat.id)"
+                                       @delete="$emit('delete-chat', chat.id)" />
                 </template>
             </nav>
         </div>
 
         <!-- Bottom Actions (Frame 139 / Frame 140) -->
         <div class="side-panel__footer">
-            <Button v-if="userStore.isAdmin" variant="primary" :aria-label="collapsed ? adminToggleLabel : undefined"
-                @click="handleAdminToggle" @mouseenter="collapsed && showActionTooltip($event, adminToggleLabel)"
-                @mouseleave="hideActionTooltip" @focus="collapsed && showActionTooltip($event, adminToggleLabel)"
-                @blur="hideActionTooltip">
+            <p v-if="userStore.isGuest && !collapsed"
+               class="side-panel__guest-hint">
+                Авторизуйтесь, чтобы получить возможность сохранять чаты
+            </p>
+
+            <Button v-if="userStore.isAdmin"
+                    variant="primary"
+                    :aria-label="collapsed ? adminToggleLabel : undefined"
+                    @click="handleAdminToggle"
+                    @mouseenter="collapsed && showActionTooltip($event, adminToggleLabel)"
+                    @mouseleave="hideActionTooltip"
+                    @focus="collapsed && showActionTooltip($event, adminToggleLabel)"
+                    @blur="hideActionTooltip">
                 <template #icon>
                     <div class="side-panel__icon"
-                        :class="isAdminRoute ? 'side-panel__icon--chat' : 'side-panel__icon--dashboard'"
-                        aria-hidden="true" />
+                         :class="isAdminRoute ? 'side-panel__icon--chat' : 'side-panel__icon--dashboard'"
+                         aria-hidden="true" />
                 </template>
                 <span :aria-hidden="collapsed">{{ adminToggleLabel }}</span>
             </Button>
 
-            <Button variant="secondary" :aria-label="collapsed ? 'Выйти' : undefined" @click="handleLogout"
-                @mouseenter="collapsed && showActionTooltip($event, 'Выйти')" @mouseleave="hideActionTooltip"
-                @focus="collapsed && showActionTooltip($event, 'Выйти')" @blur="hideActionTooltip">
+            <Button :variant="userStore.isGuest ? 'primary' : 'secondary'"
+                    :aria-label="collapsed ? authActionLabel : undefined"
+                    @click="handleAuthAction"
+                    @mouseenter="collapsed && showActionTooltip($event, authActionLabel)"
+                    @mouseleave="hideActionTooltip"
+                    @focus="collapsed && showActionTooltip($event, authActionLabel)"
+                    @blur="hideActionTooltip">
                 <template #icon>
-                    <div class="side-panel__icon side-panel__icon--door" aria-hidden="true" />
+                    <div class="side-panel__icon side-panel__icon--door"
+                         aria-hidden="true" />
                 </template>
-                <span :aria-hidden="collapsed">Выйти</span>
+                <span :aria-hidden="collapsed">{{ authActionLabel }}</span>
             </Button>
         </div>
 
         <Teleport to="body">
-            <Caption v-if="collapsed && activeTooltip" type="default" class="side-panel-tooltip"
-                :style="{ top: activeTooltip.top, left: activeTooltip.left }" role="tooltip">
+            <Caption v-if="collapsed && activeTooltip"
+                     type="default"
+                     class="side-panel-tooltip"
+                     :style="{ top: activeTooltip.top, left: activeTooltip.left }"
+                     role="tooltip">
                 {{ activeTooltip.text }}
             </Caption>
         </Teleport>
@@ -264,11 +331,18 @@ function handleLogout() {
         border-right: none;
         border-bottom: 1px solid $color-charcoal-900;
         border-left: none;
-        transition: border-color 0.25s ease;
+        transition: border-color 0.25s ease, opacity 0.2s ease;
+        cursor: pointer;
         overflow: hidden;
 
-        &:hover .side-panel__new-chat-inner {
+        &:hover:not(:disabled) .side-panel__new-chat-inner {
             background-color: rgba($color-surface-highlight, 0.65);
+        }
+
+        &--disabled,
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         &:focus-visible {
@@ -276,6 +350,7 @@ function handleLogout() {
             outline-offset: 2px;
         }
     }
+
 
     &__new-chat-inner {
         display: flex;
@@ -388,6 +463,30 @@ function handleLogout() {
         }
     }
 
+    &__guest-hint {
+        @include text-caption-regular;
+        width: 244px; // 292px panel - 48px horizontal padding
+        min-width: 244px;
+        margin: 0;
+        color: $color-text-muted;
+        text-align: center;
+        line-height: 16px;
+        opacity: 1;
+        transition: opacity 0.18s ease 0.06s;
+    }
+
+    &__guest-limit-hint {
+        @include text-caption-regular;
+        width: 244px;
+        min-width: 244px;
+        margin: 0;
+        padding: 0 8px;
+        color: $color-text-muted;
+        line-height: 15px;
+        opacity: 1;
+        transition: opacity 0.18s ease 0.06s;
+    }
+
     &__skeleton-list {
         display: flex;
         width: 100%;
@@ -426,18 +525,28 @@ function handleLogout() {
         }
     }
 
-
     // Collapsed State (65px)
     &--collapsed {
         width: 65px;
         padding: 24px 12px;
+
+        .side-panel__guest-limit-hint {
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            pointer-events: none;
+        }
+
+        .side-panel__guest-hint {
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            pointer-events: none;
+        }
 
         .side-panel__skeleton-item {
             width: 40px;
             padding: 0;
             justify-content: center;
         }
-
 
         .side-panel__heading {
             opacity: 0;

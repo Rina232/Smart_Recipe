@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { guestChatStorage } from '@/storage/guestChat';
 import type { LoginData } from './types';
 import type { User } from '@/types/user';
 import { GUEST } from '@/types/user';
@@ -65,11 +66,13 @@ export const useUserStore = defineStore('user', {
         },
 
         login(data: LoginData) {
+            guestChatStorage.clear();
             this.user = { ...data };
             restorePromise = Promise.resolve();
         },
 
         logout() {
+            guestChatStorage.clear();
             this.user = { ...GUEST };
             restorePromise = Promise.resolve();
         },

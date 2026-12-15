@@ -12,20 +12,32 @@ import {
     sendGuestMessage,
     sendGuestFollowUp,
 } from '@/api';
+import { useUserStore } from '@/stores/user';
+import { guestChatStorage, GUEST_CHAT_ROUTE_ID } from '@/storage/guestChat';
 
-const sharedGuestMessages = ref<ChatHistoryMessage[]>([]);
+const sharedSidebarChats = ref<ChatSummary[]>([]);
+const sharedGuestMessages = ref<ChatHistoryMessage[]>(guestChatStorage.get()?.messages ?? []);
 const sharedActiveMessages = ref<ChatHistoryMessage[]>([]);
 const sharedIsSending = ref(false);
 const activeStreamChatId = ref<string | null>(null);
 
 export function useUserChats(autoFetchList = true) {
-    const sidebarChats = ref<ChatSummary[]>([]);
+    const userStore = useUserStore();
+    const sidebarChats = sharedSidebarChats;
     const messages = sharedActiveMessages;
     const isLoadingList = ref(false);
     const isLoadingChat = ref(false);
     const isSending = sharedIsSending;
 
     async function fetchChatList() {
+        if (userStore.isGuest) {
+            const saved = guestChatStorage.get();
+            sidebarChats.value = saved
+                ? [{ id: GUEST_CHAT_ROUTE_ID, title: saved.name }]
+                : [];
+            return;
+        }
+
         isLoadingList.value = true;
         try {
             const res = await getChatList();
@@ -41,7 +53,13 @@ export function useUserChats(autoFetchList = true) {
     }
 
     async function loadChatDetails(chatId: string, isGuest = false) {
-        if (isGuest) {
+        if (isGuest || chatId === GUEST_CHAT_ROUTE_ID) {
+            if (activeStreamChatId.value === GUEST_CHAT_ROUTE_ID && isSending.value) {
+                messages.value = [...sharedGuestMessages.value];
+                return;
+            }
+            const saved = guestChatStorage.get();
+            sharedGuestMessages.value = saved ? [...saved.messages] : [];
             messages.value = [...sharedGuestMessages.value];
             return;
         }
@@ -73,6 +91,11 @@ export function useUserChats(autoFetchList = true) {
         isGuest = false,
         onCreated?: (chatId: string) => void
     ): Promise<string | null> {
+        if (isGuest && guestChatStorage.exists()) {
+            onCreated?.(GUEST_CHAT_ROUTE_ID);
+            return GUEST_CHAT_ROUTE_ID;
+        }
+
         isSending.value = true;
         const userMsg: ChatHistoryMessage = {
             sender: 'user',
@@ -82,17 +105,24 @@ export function useUserChats(autoFetchList = true) {
 
         try {
             if (isGuest) {
+                const created = guestChatStorage.create(prompt);
+                guestChatStorage.appendMessages([userMsg]);
+
+                sidebarChats.value = [{ id: GUEST_CHAT_ROUTE_ID, title: created.name }];
                 sharedGuestMessages.value = [userMsg];
                 messages.value = [userMsg];
-                activeStreamChatId.value = 'guest';
-                onCreated?.('guest');
+                activeStreamChatId.value = GUEST_CHAT_ROUTE_ID;
+                onCreated?.(GUEST_CHAT_ROUTE_ID);
 
                 const replyRes = await sendGuestMessage({ content: prompt });
                 if (replyRes.ok) {
-                    sharedGuestMessages.value.push(replyRes.data.message);
+                    const updated = guestChatStorage.appendMessages([replyRes.data.message]);
+                    sharedGuestMessages.value = updated
+                        ? [...updated.messages]
+                        : [...sharedGuestMessages.value, replyRes.data.message];
                     messages.value = [...sharedGuestMessages.value];
                 }
-                return 'guest';
+                return GUEST_CHAT_ROUTE_ID;
             }
 
             const createRes = await createChat({ message: prompt });
@@ -131,7 +161,10 @@ export function useUserChats(autoFetchList = true) {
             message: content,
         };
         messages.value.push(optimisticUserMsg);
-        if (isGuest) sharedGuestMessages.value.push(optimisticUserMsg);
+        if (isGuest) {
+            sharedGuestMessages.value.push(optimisticUserMsg);
+            guestChatStorage.appendMessages([optimisticUserMsg]);
+        }
 
         try {
             const res = isGuest
@@ -140,7 +173,10 @@ export function useUserChats(autoFetchList = true) {
 
             if (res.ok) {
                 messages.value.push(res.data.message);
-                if (isGuest) sharedGuestMessages.value.push(res.data.message);
+                if (isGuest) {
+                    sharedGuestMessages.value.push(res.data.message);
+                    guestChatStorage.appendMessages([res.data.message]);
+                }
             }
         } finally {
             isSending.value = false;
@@ -155,7 +191,10 @@ export function useUserChats(autoFetchList = true) {
             message: `Покажи рецепт «${title}»`,
         };
         messages.value.push(userChoiceMsg);
-        if (isGuest) sharedGuestMessages.value.push(userChoiceMsg);
+        if (isGuest) {
+            sharedGuestMessages.value.push(userChoiceMsg);
+            guestChatStorage.appendMessages([userChoiceMsg]);
+        }
 
         try {
             const res = isGuest
@@ -164,18 +203,31 @@ export function useUserChats(autoFetchList = true) {
 
             if (res.ok) {
                 messages.value.push(res.data.message);
-                if (isGuest) sharedGuestMessages.value.push(res.data.message);
+                if (isGuest) {
+                    sharedGuestMessages.value.push(res.data.message);
+                    guestChatStorage.appendMessages([res.data.message]);
+                }
             }
         } finally {
             isSending.value = false;
         }
     }
 
-    async function removeChat(chatId: string) {
+    async function removeChat(chatId: string): Promise<boolean> {
+        if (userStore.isGuest || chatId === GUEST_CHAT_ROUTE_ID) {
+            guestChatStorage.clear();
+            sharedGuestMessages.value = [];
+            messages.value = [];
+            sidebarChats.value = [];
+            return true;
+        }
+
         const res = await deleteChat({ chatId: Number(chatId) });
         if (res.ok) {
             sidebarChats.value = sidebarChats.value.filter((c) => c.id !== chatId);
+            return true;
         }
+        return false;
     }
 
     async function updateChatTitle(chatId: string, name: string) {

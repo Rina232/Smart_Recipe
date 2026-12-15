@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import SidePanel, { type ChatSummary } from '@/components/SidePanel.vue';
-import { useUserStore } from '@/stores/user';
-import { getChatList, deleteChat } from '@/api';
+import SidePanel from '@/components/SidePanel.vue';
+import { useUserChats } from '@/composables/useUserChats';
 
-const route = useRoute();
 const router = useRouter();
+const route = useRoute();
 
 const isSidebarCollapsed = ref(false);
-const chats = ref<ChatSummary[]>([]);
+const {
+    sidebarChats: chats,
+    isLoadingList: isLoadingChats,
+    removeChat,
+} = useUserChats(true);
 
 // Automatically highlights the active chat when on /chat/:chatId
 const activeChatId = computed<string | null>(() => {
@@ -17,34 +20,6 @@ const activeChatId = computed<string | null>(() => {
     const rawId = route.params.chatId;
     return typeof rawId === 'string' && rawId ? rawId : null;
 });
-
-
-const userStore = useUserStore();
-
-const isLoadingChats = ref(false);
-
-async function loadChats() {
-    if (userStore.isGuest) {
-        chats.value = [];
-        return;
-    }
-    isLoadingChats.value = true;
-    try {
-        const result = await getChatList();
-        if (result.ok) {
-            chats.value = result.data.chats.map((chat) => ({
-                id: String(chat.chatId),
-                title: chat.name,
-            }));
-        }
-    } finally {
-        isLoadingChats.value = false;
-    }
-}
-
-
-
-onMounted(loadChats);
 
 function toggleSidebar() {
     isSidebarCollapsed.value = !isSidebarCollapsed.value;
@@ -60,10 +35,8 @@ function handleSelectChat(id: string) {
 }
 
 async function handleDeleteChat(id: string) {
-    const result = await deleteChat({ chatId: Number(id) });
-    if (!result.ok) return;
-
-    chats.value = chats.value.filter((chat) => chat.id !== id);
+    const deleted = await removeChat(id);
+    if (!deleted) return;
 
     if (activeChatId.value === id) {
         router.push({ name: 'chat-new' });
@@ -78,10 +51,11 @@ async function handleDeleteChat(id: string) {
             @select-chat="handleSelectChat" @delete-chat="handleDeleteChat" />
 
         <main class="main-layout__content">
-            <RouterView @chat-created="loadChats" />
+            <RouterView />
         </main>
     </div>
 </template>
+
 
 <style scoped lang="scss">
 @use '@/scss/variables' as *;
