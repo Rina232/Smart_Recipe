@@ -23,7 +23,7 @@ const renderedHtml = computed(() => {
     const rawMarkdown = props.message.reduce((acc, line, idx) => {
         if (idx === 0) return line;
         const prev = props.message[idx - 1];
-        const separator = isListOrQuote(prev) && isListOrQuote(line) ? '\n' : '\n\n';
+        const separator = isListOrQuote(prev ?? '') && isListOrQuote(line) ? '\n' : '\n\n';
         return acc + separator + line;
     }, '');
 

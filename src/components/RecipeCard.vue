@@ -31,6 +31,10 @@ function handleImageError() {
 }
 
 function formatIngredient(item: Ingredient): string {
+    if (item.quantity == null) {
+        return `${item.name} — ${item.unit}`
+    }
+
     if (item.pluralize) {
         const unitLabel = item.quantity === null ? item.unit : pluralizeUnit(item.quantity, item.unit)
         return `${item.name} — ${item.quantity} ${unitLabel}`

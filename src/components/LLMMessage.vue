@@ -24,7 +24,7 @@ const renderedHtml = computed(() => {
         if (idx === 0) return line;
         const prev = props.message[idx - 1];
         // Если соседние строки — элементы списка или цитаты, соединяем одним \n, иначе — двойным \n\n
-        const separator = isListOrQuote(prev) && isListOrQuote(line) ? '\n' : '\n\n';
+        const separator = isListOrQuote(prev ?? '') && isListOrQuote(line) ? '\n' : '\n\n';
         return acc + separator + line;
     }, '');
 
