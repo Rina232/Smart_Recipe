@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+@mixin text-label-regular {
+    font-weight: $font-weight-regular;
+    font-size: $font-size-md;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-label-strong {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-md;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-body-regular {
+    font-weight: $font-weight-regular;
+    font-size: $font-size-md;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-body-strong {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-md;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-body-indicator {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xxxl;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-caption-regular {
+    font-weight: $font-weight-regular;
+    font-size: $font-size-xs;
+    font-family: $font-family-paragraph;
+}
+
+@mixin text-heading-h1 {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xxxl;
+    font-family: $font-family-heading;
+}
+
+@mixin text-heading-h2 {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xxl;
+    font-family: $font-family-heading;
+}
+
+@mixin text-heading-h3 {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xl;
+    font-family: $font-family-heading;
+}
+
+@mixin text-heading-h4 {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-lg;
+    font-family: $font-family-heading;
+}

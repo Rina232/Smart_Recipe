@@ -1,4 +1,5 @@
 import re
+from dataclasses import replace
 
 import pytest
 
@@ -53,7 +54,7 @@ def test_app_corpus_extends_benchmark_corpus():
     docs = load_corpus()
     benchmark_docs = load_corpus(config.DEFAULT_BENCHMARK_CORPUS_PATH)
     assert [d.id for d in docs] == [f"D{i:02d}" for i in range(1, 201)]
-    assert docs[:30] == benchmark_docs
+    assert [replace(d, nutrition=None, image_url=None) for d in docs[:30]] == benchmark_docs
     assert all(d.title and d.ingredients and d.steps for d in docs)
     urls = [d.source["url"] for d in docs]
     assert len(set(urls)) == len(urls)

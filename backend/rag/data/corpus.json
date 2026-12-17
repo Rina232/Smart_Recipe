@@ -39,8 +39,13 @@
         "Верните грибы, влейте сливки, убавьте огонь до среднего, посолите, поперчите и доведите до кипения.",
         "Всыпьте тёртый сыр и помешивайте, пока соус не станет однородным, затем снимите с огня. При подаче посыпьте укропом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 148.35,
+        "protein_g": 12.96,
+        "fat_g": 9.54,
+        "carbs_g": 2.17
+      },
+      "image_url": "https://s0.rbk.ru/v6_top_pics/resized/1200xH/media/img/1/38/347394583808381.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -101,8 +106,13 @@
         "Влейте в сковороду сливки и потушите пару минут, посолите и поперчите.",
         "Откиньте пасту, сразу смешайте горячие макароны с соусом и тёртым сыром и подавайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 177,
+        "protein_g": 11,
+        "fat_g": 6,
+        "carbs_g": 20
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/640253/640253_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -159,8 +169,13 @@
         "На сухой сковороде обжарьте муку, влейте сметану, посолите, поперчите и доведите до кипения. Соедините соус с грибами и курицей.",
         "Разложите массу по кокотницам или горшочкам, посыпьте тёртым сыром и запекайте в духовке при 180 °C 25–30 минут до золотистого сыра."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 123,
+        "protein_g": 11.1,
+        "fat_g": 7.4,
+        "carbs_g": 2.5
+      },
+      "image_url": "https://prostokvashino.ru/upload/resize_cache/iblock/232/800_800_0/232526f4d010cfd75c33784ee55f0175.jpg",
       "source": {
         "type": "web",
         "site": "RussianFood.com",
@@ -204,8 +219,13 @@
         "Накройте крышкой и готовьте на медленном огне, пока верх омлета не схватится.",
         "Нарежьте омлет на порции и посыпьте измельчённым зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 145,
+        "protein_g": 9,
+        "fat_g": 10.9,
+        "carbs_g": 2.8
+      },
+      "image_url": "https://hoff.ru/upload/medialibrary/329/6w6ng02auvw17l00v910bilzfcvhsgk4.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -262,8 +282,13 @@
         "Сделайте в овощах шесть углублений: в три вбейте целые яйца, в три положите только желтки. Посолите, поперчите и держите на огне, пока белки не побелеют, а желтки останутся жидкими.",
         "Подавайте горячей, например с лавашом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 130,
+        "protein_g": 7.6,
+        "fat_g": 9.2,
+        "carbs_g": 4
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/332/big_331048.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -307,8 +332,13 @@
         "Разбейте яйца в миску, посолите, поперчите и вылейте поверх помидоров.",
         "Накройте крышкой и жарьте около 3 минут на среднем огне, затем посыпьте рубленым зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 193,
+        "protein_g": 13.7,
+        "fat_g": 13.2,
+        "carbs_g": 5.4
+      },
+      "image_url": "https://www.cook-master.ru/images/re/2496.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -386,8 +416,13 @@
         "Положите мелко нашинкованную капусту, посолите, доведите до кипения и выключите огонь.",
         "Добавьте зелень, накройте кастрюлю, укутайте и дайте настояться 2–3 часа. Подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 26.2,
+        "protein_g": 1.4,
+        "fat_g": 1.1,
+        "carbs_g": 2.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/907138/907138_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -440,8 +475,13 @@
         "Положите в готовый бульон капусту и картофель и отварите их, затем добавьте пассеровку, соль и перец.",
         "Подавайте со сметаной или зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 46,
+        "protein_g": 3.2,
+        "fat_g": 2.5,
+        "carbs_g": 2.7
+      },
+      "image_url": "https://recipes.handmade39.ru/wp-content/uploads/2026/01/shchi-with-beef-and-fresh-cabbage.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -502,8 +542,13 @@
         "Залейте холодной кипячёной водой, добавьте лимонный сок, соль и сахар по вкусу.",
         "Заправьте сметаной и рубленым укропом, перемешайте и подавайте холодным."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 29.5,
+        "protein_g": 1.6,
+        "fat_g": 1.5,
+        "carbs_g": 2.4
+      },
+      "image_url": "https://images.gastronom.ru/MEDpf0NLz6-u2QskFzAOrLnlvBdPd8FmHKplN14i2xo/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzc3MDliNjU3LTcxYzItNGRhNC04N2NmLTA4NzJlMWFiMmE5Yi5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -556,8 +601,13 @@
         "Жарьте на разогретом масле на среднем огне по 3–4 минуты с каждой стороны до золотистого цвета.",
         "Подавайте со сметаной и вареньем."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 184.5,
+        "protein_g": 14.1,
+        "fat_g": 8.6,
+        "carbs_g": 12.4
+      },
+      "image_url": "https://prostokvashino.ru/upload/resize_cache/iblock/78f/800_800_0/78f07325f1b3a8c3629180b394f3c565.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -609,8 +659,13 @@
         "Взбейте массу блендером до однородности.",
         "Смажьте форму маслом, выложите массу и выпекайте при 180 °C 40 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 215.4,
+        "protein_g": 12.8,
+        "fat_g": 9.5,
+        "carbs_g": 18.7
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/324/big_323776.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -658,8 +713,13 @@
         "Нарежьте колбаски кусочками примерно по 1 см.",
         "Варите вареники партиями в кипящей подсоленной воде около 3 минут, пока не всплывут. Подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 204,
+        "protein_g": 13.8,
+        "fat_g": 7.3,
+        "carbs_g": 20.3
+      },
+      "image_url": "https://gipfel.ru/upload/iblock/a86/kqns2s15av30v4t3ni4vv5xfno9i5xzf.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -724,8 +784,13 @@
         "Сформируйте продолговатые котлеты длиной 6–7 см и обваляйте в сухарях.",
         "Обжарьте на разогретом масле на среднем огне по 6–7 минут с каждой стороны до плотной золотистой корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 235,
+        "protein_g": 13.3,
+        "fat_g": 15.1,
+        "carbs_g": 10.3
+      },
+      "image_url": "https://hoff.ru/upload/medialibrary/ddf/sfdbg665swf49eq9zq1c2s7j1j5w3b4j.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -774,8 +839,13 @@
         "Выложите в сковороду макароны и залейте их кипячёной водой, посолите и поперчите.",
         "Готовьте, помешивая, пока макароны не станут мягкими, а вода не выпарится."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 177,
+        "protein_g": 8.4,
+        "fat_g": 9.2,
+        "carbs_g": 14.4
+      },
+      "image_url": "https://gipfel.ru/upload/iblock/feb/18pqjeiucbluhdzm7ju7996p84ou8aq1.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -836,8 +906,13 @@
         "Застелите глубокую сковороду полосками капусты, выложите голубцы, накройте оставшимися листьями и залейте водой так, чтобы она их покрывала.",
         "Варите на среднем огне 30 минут, затем добавьте томатный сок, соль, перец и лавровый лист и варите ещё 20–30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 151,
+        "protein_g": 6.5,
+        "fat_g": 11.8,
+        "carbs_g": 4.8
+      },
+      "image_url": "https://images.gastronom.ru/kDwhOcA_pq8jgv0-Re742-H1sQKK_pW7ssNrrVZWaAI/pr:recipe-preview-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2U0NzYzZjdiLTlhZjEtNDc5My05OGZkLWM0ZTFiOTgxYzMzYi5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -881,8 +956,13 @@
         "Сформуйте тонкие оладьи и обжарьте на разогретом масле примерно по 3 минуты с каждой стороны до румяной корочки.",
         "Подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 180,
+        "protein_g": 2.7,
+        "fat_g": 13.1,
+        "carbs_g": 12.8
+      },
+      "image_url": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.veganika.ru%2Fcatalog%2F__6%2Fdraniki_klassicheskie_500g%2F&ved=0CBcQjRxqFwoTCLjJzezH0ZgDFQAAAAAdAAAAABA4&opi=89978449",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -922,8 +1002,13 @@
         "Слейте воду и подогрейте молоко.",
         "Добавьте сливочное масло и разомните картофель, затем влейте тёплое молоко и доведите пюре до однородности."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 56,
+        "protein_g": 1.2,
+        "fat_g": 2.3,
+        "carbs_g": 7.6
+      },
+      "image_url": "https://images.gastronom.ru/-BURK2Lb_b72n4Hiz_WQ6r32qBhFjnsgDItDP1-D4vc/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2I3ZDAxMzM3LWUwZjQtNGY3YS1hZDFlLWQzZTQxZjk4YTkxMy5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -971,8 +1056,13 @@
         "Выложите на противень с пергаментом в один слой и запекайте при 180 °C 20 минут, затем переверните и запекайте ещё 20 минут.",
         "Для соуса смешайте сметану с рубленым укропом и чесноком, посолите и подавайте отдельно."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 117,
+        "protein_g": 2.3,
+        "fat_g": 7.3,
+        "carbs_g": 11
+      },
+      "image_url":"https://images.gastronom.ru/m4o8i4TxE_YqIBiOBwFVGMBg1WyvzJ_H6mCebCFl79I/pr:article-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2NmMThmMGNiLWM0MjEtNGFkNy05Mjg2LTQzMzIwMzUyOTZiYS5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1041,8 +1131,13 @@
         "Смешайте сметану, сливки и оставшиеся соль и перец и полейте рыбу с овощами.",
         "Запекайте в духовке, разогретой до 190 °C, 40 минут до румяной корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 82,
+        "protein_g": 9,
+        "fat_g": 3.7,
+        "carbs_g": 3.2
+      },
+      "image_url": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.russianfood.com%2Frecipes%2Fbytype%2F%3Ffid%3D924%2C987&ved=0CBcQjRxqFwoTCMiGvo_I0ZgDFQAAAAAdAAAAABBW&opi=89978449",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1099,8 +1194,13 @@
         "Слепите небольшие котлеты и обваляйте в сухарях.",
         "Обжарьте на оставшемся масле по 5–7 минут с каждой стороны до золотистой корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 132,
+        "protein_g": 11.3,
+        "fat_g": 5.4,
+        "carbs_g": 7.3
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/421/big_420216.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1161,8 +1261,13 @@
         "Добавьте нарезанный помидор и томите 5 минут, затем приправу и соль и варите ещё 2 минуты.",
         "Подавайте, посыпав укропом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 45,
+        "protein_g": 3.4,
+        "fat_g": 1.0,
+        "carbs_g": 1.8
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/325/big_324608.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1213,8 +1318,13 @@
         "Соедините в салатнике огурцы, помидоры, лук, рубленую петрушку и зернистую горчицу.",
         "Посолите, добавьте сметану и хорошо перемешайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 20,
+        "protein_g": 1,
+        "fat_g": 0.1,
+        "carbs_g": 3.9
+      },
+      "image_url": "https://images.gastronom.ru/AsIakD5pvso1r9wvru1TzA0cLdfkJNZ53RqkTaT-5VQ/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzhlMDgzOTQyLWRhMDYtNGFiYS1iYTNiLTAzZjFiMjJmZTE0Ni5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1282,8 +1392,13 @@
         "Заправьте оливковым маслом и лимонным соком, добавьте травы, соль и перец и перемешайте.",
         "Нарежьте фету кубиками около 1 см, выложите сверху и слегка перемешайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 88,
+        "protein_g": 2.6,
+        "fat_g": 6.4,
+        "carbs_g": 3.8
+      },
+      "image_url": "https://hoff.ru/upload/medialibrary/d94/5q86zk61fdvuks4g1ecs5sv3yg5rsh88.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1331,8 +1446,13 @@
         "Сверху разложите нарезанные огурцы и помидоры.",
         "Добавьте кусочки тунца, полейте оливковым маслом и выложите сверху яйца."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 103,
+        "protein_g": 10,
+        "fat_g": 6.2,
+        "carbs_g": 1.8
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/718/big_717776.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1389,8 +1509,13 @@
         "Добавьте промытую гречку и обжарьте всё вместе, приправьте солью, перцем и чесноком.",
         "Залейте кипятком и тушите под крышкой до готовности."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 137,
+        "protein_g": 6.2,
+        "fat_g": 7,
+        "carbs_g": 12.9
+      },
+      "image_url": "https://club.mysamson.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/083/480_480_2/0hx7k6dilqco863v6w1zh4mekjfxsc9h.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1442,8 +1567,13 @@
         "Отварите гречку в подсоленной воде 20–25 минут, слейте воду.",
         "Добавьте гречку к грибам с луком и прогрейте на среднем огне 5–7 минут. Подавайте с кинзой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 106,
+        "protein_g": 3.8,
+        "fat_g": 3.9,
+        "carbs_g": 15.2
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/495/big_494596.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1495,8 +1625,13 @@
         "Мелко нарежьте лук, натрите морковь и обжарьте их на масле.",
         "Добавьте в суп картофель, зажарку и гречку, посолите и варите около 20 минут. По желанию добавьте зелень."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 50,
+        "protein_g": 3.2,
+        "fat_g": 2.4,
+        "carbs_g": 3.8
+      },
+      "image_url": "https://images.gastronom.ru/FkBhV38cF3jRUeZoW_WleoIIyqVs6vcfzheXrBf7RFs/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzljOGM3YzE4LTJiNTctNDQ1OS1iMWViLWY0ZTBlY2JjN2UyNS5qcGc.webp",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1556,8 +1691,13 @@
         "Соедините белки и желтки, добавьте масло и погашенную уксусом соду, просейте муку и аккуратно перемешайте.",
         "Выложите яблоки в форму, залейте тестом и выпекайте 40 минут при 180–190 °C. Перед подачей посыпьте сахарной пудрой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 166,
+        "protein_g": 3.7,
+        "fat_g": 2.3,
+        "carbs_g": 32.3
+      },
+      "image_url": "https://pteat.ru/wp-content/uploads/2022/09/MG_9982.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1597,8 +1737,13 @@
         "Наполните яблоки начинкой и положите сверху по кусочку масла.",
         "Выложите на противень, накройте верхушками и запекайте в духовке 40 минут. Подавайте остывшими, по желанию полив мёдом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 72,
+        "protein_g": 0.7,
+        "fat_g": 1.2,
+        "carbs_g": 13.8
+      },
+      "image_url": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.iamcook.ru%2Fshowrecipe%2F34151&ved=0CBcQjRxqFwoTCOjn9ZzJ0ZgDFQAAAAAdAAAAABBQ&opi=89978449",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1654,8 +1799,13 @@
         "Обжарьте оладьи на разогретой сковороде с растительным маслом с обеих сторон.",
         "Выложите на бумажное полотенце, чтобы ушло лишнее масло, и подавайте с мёдом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 166,
+        "protein_g": 4.5,
+        "fat_g": 4.2,
+        "carbs_g": 27.3
+      },
+      "image_url": "https://www.russianfood.com/dycontent/images_upl/355/big_354900.jpg",
       "source": {
         "type": "web",
         "site": "food.ru",
@@ -1720,8 +1870,13 @@
         "Обжарьте с двух сторон до корочки и допеките при 170 °C 7 минут.",
         "Подавайте с соусом из сметаны и песто."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 205,
+        "protein_g": 14.6,
+        "fat_g": 13.9,
+        "carbs_g": 6.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1338249/1338249_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -1786,8 +1941,13 @@
         "Запеките омлет в духовке или жарьте под крышкой на слабом огне и переверните.",
         "Нарежьте на 4 части и подавайте со страчателлой и черри."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 144,
+        "protein_g": 10,
+        "fat_g": 10.8,
+        "carbs_g": 1.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1338182/1338182_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -1843,8 +2003,13 @@
         "Варите рис в смеси воды, кокосового молока, сахарной пудры и ванили на слабом огне 15–20 минут.",
         "Подавайте с голубикой, рублеными орехами и мятой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 161,
+        "protein_g": 2.1,
+        "fat_g": 6.1,
+        "carbs_g": 19.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1337986/1337986_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -1908,8 +2073,13 @@
         "Посыпьте половинки белков специями и наполните желтковой массой.",
         "Дополните икрой, форелью, печёным перцем и зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 171,
+        "protein_g": 11,
+        "fat_g": 13,
+        "carbs_g": 3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1281701/1281701_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -1965,8 +2135,13 @@
         "Смешайте яйца с беконом, зелёным луком, специями и сливками.",
         "Подсушите тосты и выложите на них начинку."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 239,
+        "protein_g": 11,
+        "fat_g": 10,
+        "carbs_g": 25
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1281803/1281803_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2026,8 +2201,13 @@
         "Взбейте белки в пену и аккуратно вмешайте в тесто.",
         "Обжарьте оладьи на смазанной маслом сковороде."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 216,
+        "protein_g": 7,
+        "fat_g": 11,
+        "carbs_g": 24
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1277903/1277903_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2079,8 +2259,13 @@
         "Взбейте яйца с солью и перцем.",
         "Добавьте оставшееся масло, залейте овощи яйцами и жарьте около 5 минут на слабом огне, сверните пополам и готовьте ещё 2 минуты."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 127,
+        "protein_g": 5.1,
+        "fat_g": 9.3,
+        "carbs_g": 5.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/868578/868578_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2139,8 +2324,13 @@
         "Утром добавьте молоко, вяленую вишню и сливочное масло, доведите до кипения и варите 3–5 минут.",
         "Подавайте с тонко нарезанным яблоком, посыпав корицей."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 100.6,
+        "protein_g": 2.1,
+        "fat_g": 4.8,
+        "carbs_g": 12.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/852262/852262_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2183,8 +2373,13 @@
         "Добавьте в чуть остывшие хлопья мёд и соль и разложите по пиалам.",
         "Выложите сверху творог, полейте мёдом и по желанию украсьте ягодами или мятой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 173.7,
+        "protein_g": 9.9,
+        "fat_g": 4.7,
+        "carbs_g": 22.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/852266/852266_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2261,8 +2456,13 @@
         "Взбейте яйца с рубленой кинзой.",
         "Посыпьте овощи тёртым сыром, залейте яйцами и готовьте под крышкой 7–8 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 130,
+        "protein_g": 8.4,
+        "fat_g": 9.1,
+        "carbs_g": 3.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/869835/869835_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2305,8 +2505,13 @@
         "Утром нарежьте манго кубиками, орехи крупно порубите.",
         "Украсьте овсянку манго и орехами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 113,
+        "protein_g": 3.8,
+        "fat_g": 4.4,
+        "carbs_g": 16
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/852972/852972_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2358,8 +2563,13 @@
         "Разложите начинку по тортильям, накройте второй лепёшкой и прижмите.",
         "Запекайте в микроволновке 2–3 минуты, нарежьте на 4 части и подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 196,
+        "protein_g": 15,
+        "fat_g": 7,
+        "carbs_g": 17
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1317183/1317183_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2412,8 +2622,13 @@
         "Нагрейте сливки почти до кипения и растворите в них пармезан.",
         "Смешайте гречку с соусом и подавайте с яйцом, грибами и кедровыми орехами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 240,
+        "protein_g": 9,
+        "fat_g": 18,
+        "carbs_g": 13
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1338237/1338237_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2452,8 +2667,13 @@
         "Слегка измельчите кешью.",
         "Выложите в стакан слоями орехи, чиа с соком и йогурт, сверху посыпьте орехами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 178.9,
+        "protein_g": 6.5,
+        "fat_g": 10.9,
+        "carbs_g": 13.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/851550/851550_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2500,8 +2720,13 @@
         "Сформируйте 8 сырников примерно по 50 г.",
         "Обжарьте на кокосовом масле по 2 минуты с каждой стороны. Подавайте со сметаной и ягодами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 174,
+        "protein_g": 13.8,
+        "fat_g": 10.3,
+        "carbs_g": 7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/907402/907402_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2561,8 +2786,13 @@
         "Сделайте 3 углубления, вбейте яйца и готовьте под крышкой, пока белки не схватятся.",
         "Приправьте и подавайте со слайсами курицы."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 95,
+        "protein_g": 6.3,
+        "fat_g": 6.5,
+        "carbs_g": 2.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1565958/1565958_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2632,8 +2862,13 @@
         "Очистите картофель, нарежьте мелкими кубиками, добавьте в суп и варите 15–20 минут до готовности.",
         "Нарежьте огурцы мелкими кубиками, добавьте в суп вместе с томатной пастой, при необходимости посолите и поперчите, доведите до кипения, проварите ещё 5 минут и снимите с огня."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 42,
+        "protein_g": 2,
+        "fat_g": 1,
+        "carbs_g": 6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/558425/558425_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2702,8 +2937,13 @@
         "Нарежьте щавель, добавьте в самом конце, доведите до кипения и сразу снимите с огня, добавьте измельчённый укроп.",
         "Подавайте, положив в каждую тарелку половинку яйца и ложку сметаны."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 63,
+        "protein_g": 1.1,
+        "fat_g": 3.1,
+        "carbs_g": 3.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/724015/724015_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2786,8 +3026,13 @@
         "Добавьте мелко нарезанную колбасу, доведите до кипения и варите на небольшом огне около 20 минут.",
         "Положите оливки, поперчите, доведите до кипения и выключите огонь. Подавайте с петрушкой, долькой лимона и сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 78,
+        "protein_g": 3,
+        "fat_g": 7,
+        "carbs_g": 1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/558489/558489_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2853,8 +3098,13 @@
         "Когда горох почти сварится, добавьте картофель кубиками и лавровый лист и варите до готовности картофеля.",
         "Посолите, поперчите и подавайте с зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 76,
+        "protein_g": 4,
+        "fat_g": 4,
+        "carbs_g": 6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/558521/558521_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2920,8 +3170,13 @@
         "Процедите бульон в сковороду с луком и прогревайте, помешивая, 10–15 минут.",
         "Смажьте ломтики багета оливковым маслом, положите сверху сыр и запеките при 180 °C до расплавления сыра. Подавайте суп горячим с тостами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 140,
+        "protein_g": 5,
+        "fat_g": 10,
+        "carbs_g": 6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/634545/634545_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -2974,8 +3229,13 @@
         "Переложите овощи в сырный бульон, посолите, поперчите и варите около 10 минут до мягкости картофеля.",
         "Измельчите суп блендером или толкушкой и прогрейте на слабом огне ещё 5 минут. Подавайте с зеленью и гренками."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 97.19,
+        "protein_g": 4.19,
+        "fat_g": 5.17,
+        "carbs_g": 8.46
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1479859/1479859_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3045,8 +3305,13 @@
         "Доведите суп до кипения, добавьте фрикадельки и варите около 10 минут.",
         "Выдавите сок половинки лимона и подавайте, посыпав петрушкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 74,
+        "protein_g": 3,
+        "fat_g": 6,
+        "carbs_g": 3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/696330/696330_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3112,8 +3377,13 @@
         "Снимите мясо с голеней, нарежьте и верните в суп.",
         "Засыпьте яичную лапшу и варите до готовности. Подавайте с зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 47.4,
+        "protein_g": 3.6,
+        "fat_g": 1.8,
+        "carbs_g": 3.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1642178/1642178_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3178,8 +3448,13 @@
         "Переложите зажарку и картофель к нуту и варите на медленном огне до мягкости картофеля.",
         "Подавайте, посыпав рубленым укропом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 23.48,
+        "protein_g": 1.02,
+        "fat_g": 0.29,
+        "carbs_g": 4.37
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1523521/1523521_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3264,8 +3539,13 @@
         "Положите тонко нашинкованную капусту и варите ещё 10 минут.",
         "Перед подачей добавьте в тарелку лимонный сок; по желанию дополните готовым нутом или чечевицей."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 38,
+        "protein_g": 1,
+        "fat_g": 1,
+        "carbs_g": 7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/667715/667715_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3329,8 +3609,13 @@
         "Переложите в кастрюлю, влейте рисовое молоко и бульон и варите 10 минут до мягкости капусты.",
         "Измельчите блендером в пюре и подавайте с фисташками и обжаренной капустой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 63,
+        "protein_g": 2,
+        "fat_g": 2,
+        "carbs_g": 9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/669425/669425_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3383,8 +3668,13 @@
         "Взбейте шпинат с укропом и небольшим количеством воды в блендере, добавьте картофель и быстро взбейте, чтобы суп не стал клейким.",
         "Подавайте тёплым или холодным с половинками яиц, горошком и зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 93,
+        "protein_g": 3,
+        "fat_g": 4,
+        "carbs_g": 11
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/487608/487608_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3462,8 +3752,13 @@
         "Залейте 3 л воды и варите на среднем огне около 20 минут до готовности картофеля.",
         "Добавьте рыбу, доведите до кипения и варите 1–2 минуты. Снимите с огня и добавьте зелень."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 40,
+        "protein_g": 4,
+        "fat_g": 1,
+        "carbs_g": 5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/516637/516637_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3498,8 +3793,13 @@
         "Когда молоко закипит, добавьте вермишель и сахар и варите по времени на упаковке, в среднем 7–10 минут.",
         "Накройте крышкой, снимите с плиты и дайте настояться 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 81,
+        "protein_g": 2.8,
+        "fat_g": 2.2,
+        "carbs_g": 12.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/756025/756025_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3581,8 +3881,13 @@
         "Доведите до кипения, добавьте лапшу и варите 3 минуты.",
         "Разложите по тарелкам, добавьте курицу, половинки яиц, морковь и лук, посыпьте кунжутом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 93.47,
+        "protein_g": 4.87,
+        "fat_g": 4.19,
+        "carbs_g": 8.89
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1479099/1479099_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3649,8 +3954,13 @@
         "Положите мясо с луком, варите 10 минут, добавьте дольки яблока и специи.",
         "Снимите с огня, добавьте зелень, посолите, накройте и настаивайте 10 минут. Подавайте очень горячим."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 136.48,
+        "protein_g": 11.98,
+        "fat_g": 6.3,
+        "carbs_g": 8.28
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1522726/1522726_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3698,8 +4008,13 @@
         "Сварите яйца вкрутую и нарежьте кубиком.",
         "Разложите холодную массу по тарелкам, добавьте яйца и зелень."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 94.8,
+        "protein_g": 2.8,
+        "fat_g": 4.7,
+        "carbs_g": 10.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1615320/1615320_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3764,8 +4079,13 @@
         "Обжаривайте свинину на хорошо разогретом масле около 7 минут до готовности.",
         "Добавьте овощи, увеличьте огонь, жарьте 3 минуты, вмешайте соус и дайте мясу глазироваться. Подавайте с рисом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 192.3,
+        "protein_g": 4.7,
+        "fat_g": 12.7,
+        "carbs_g": 14.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1715889/1715889_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3814,8 +4134,13 @@
         "Влейте 2–3 ст. л. перечного соуса, при желании немного воды, и томите около 15 минут.",
         "Подавайте с лапшой или рисом, посыпав зеленью и кунжутом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 134.5,
+        "protein_g": 9.6,
+        "fat_g": 9.3,
+        "carbs_g": 3.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1713734/1713734_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3893,8 +4218,13 @@
         "Распределите фарш на плёнке прямоугольником, выложите начинку, плотно сверните рулет и уберите в холодильник на 30–40 минут.",
         "Смажьте рулет взбитым яйцом и запекайте при 170 °C 40–50 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 217.8,
+        "protein_g": 7.4,
+        "fat_g": 17.4,
+        "carbs_g": 7.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1653605/1653605_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -3970,8 +4300,13 @@
         "Добавьте колбаски, специи, мёд и рубленый чеснок, перемешайте.",
         "Залейте стаканом воды и томите под крышкой на минимальном огне 40 минут. Подавайте с петрушкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 146.8,
+        "protein_g": 3.9,
+        "fat_g": 11.3,
+        "carbs_g": 7.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1652158/1652158_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4045,8 +4380,13 @@
         "Смешайте тонко нарезанную пекинскую капусту с маринованными грибами.",
         "Подавайте рёбра на гарнире, посыпав кунжутом и зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 233.1,
+        "protein_g": 7.5,
+        "fat_g": 20.6,
+        "carbs_g": 4.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1629116/1629116_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4115,8 +4455,13 @@
         "Нарежьте морковь кружочками, залейте 100 мл воды и бланшируйте 5–7 минут.",
         "Добавьте масло, соевый соус, горошек и чеснок и жарьте на сильном огне 3–4 минуты до глазури. Подавайте котлеты с гарниром."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 160.9,
+        "protein_g": 8.7,
+        "fat_g": 12.1,
+        "carbs_g": 4.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1627975/1627975_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4219,8 +4564,13 @@
         "Выстелите форму лавашем, выложите плов, накройте краями лаваша и смажьте растопленным маслом.",
         "Запекайте при 180 °C 30–40 минут, переверните на блюдо и украсьте гранатом и зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 169.9,
+        "protein_g": 5.8,
+        "fat_g": 6.7,
+        "carbs_g": 21.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1608846/1608846_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4285,8 +4635,13 @@
         "Обжарьте муку на сливочном масле, тонкой струйкой влейте тёплое молоко и немного бульона, посолите, поперчите и прогрейте 2–3 минуты.",
         "Добавьте в соус грибы и язык и тушите под крышкой 10 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 123,
+        "protein_g": 9.2,
+        "fat_g": 8.1,
+        "carbs_g": 3.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1535175/1535175_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4347,8 +4702,13 @@
         "Обжарьте лук кольцами с солью, паприкой и карри.",
         "Выложите в форму яблоки, печень и лук и прогрейте в духовке при 175 °C 5–7 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 120,
+        "protein_g": 13.8,
+        "fat_g": 2.5,
+        "carbs_g": 11.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1532347/1532347_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4405,8 +4765,13 @@
         "Добавьте лук и имбирь, через минуту — устричный соус и брокколи, жарьте 1–2 минуты, помешивая.",
         "Снимите с огня, заправьте лимонным соком и рубленой кинзой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 129.6,
+        "protein_g": 8.3,
+        "fat_g": 8.4,
+        "carbs_g": 4.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1711405/1711405_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4471,8 +4836,13 @@
         "На второй сковороде обжарьте медальоны на сильном огне по 1 минуте с каждой стороны.",
         "Переложите медальоны в соус и томите под крышкой 20–30 минут, переворачивая каждые 4–5 минут. Подавайте, полив соусом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 150.1,
+        "protein_g": 8.7,
+        "fat_g": 10,
+        "carbs_g": 6.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1627936/1627936_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4538,8 +4908,13 @@
         "Выложите в чашу аэрогриля отбивные, лук с грибами, соус, помидоры и сыр.",
         "Готовьте при 180 °C 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 101.9,
+        "protein_g": 5.9,
+        "fat_g": 7,
+        "carbs_g": 3.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1560169/1560169_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4601,8 +4976,13 @@
         "Залейте смесью сметаны и томатного соуса и запекайте при 180 °C 35 минут.",
         "За 5 минут до готовности посыпьте тёртым сыром."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 122.9,
+        "protein_g": 7.9,
+        "fat_g": 6.8,
+        "carbs_g": 7.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1662331/1662331_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4668,8 +5048,13 @@
         "Запекайте при 160 °C 35–40 минут, посыпьте оставшимся сыром и запекайте при 200 °C ещё 5 минут.",
         "Дайте постоять 5–7 минут и нарежьте порциями."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 169.5,
+        "protein_g": 9.9,
+        "fat_g": 8.7,
+        "carbs_g": 12.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1629223/1629223_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4742,8 +5127,13 @@
         "Добавьте соевый соус, кунжутное масло, уксус и сахар и готовьте на среднем огне 2–3 минуты.",
         "Сварите удон по инструкции и подавайте со свининой и кинзой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 141,
+        "protein_g": 7,
+        "fat_g": 8.2,
+        "carbs_g": 10.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1345730/1345730_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4820,8 +5210,13 @@
         "Смешайте листья салата с морковью, огурцом и половиной заправки.",
         "Подавайте стейк с салатом, полив оставшимся соусом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 80.98,
+        "protein_g": 7.03,
+        "fat_g": 1.7,
+        "carbs_g": 9.65
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1526126/1526126_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4893,8 +5288,13 @@
         "Добавьте овощи к мясу, перемешайте, оставьте на 30 минут и переложите в форму.",
         "Запекайте в аэрогриле при 180 °C 30–35 минут, 1–2 раза перемешав."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 87.1,
+        "protein_g": 8.2,
+        "fat_g": 4.7,
+        "carbs_g": 2.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1560557/1560557_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -4964,8 +5364,13 @@
         "Добавьте томаты и тушите под крышкой на минимальном огне 3–4 часа, подливая воду.",
         "За 10–15 минут до конца посолите и поперчите, дайте настояться 15–20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 97,
+        "protein_g": 8.5,
+        "fat_g": 5.3,
+        "carbs_g": 3.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1415917/1415917_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5026,8 +5431,13 @@
         "Залейте кипятком, придавите грузом и тушите 1 час после закипания.",
         "Подавайте с соусом из мацони, оставшегося чеснока и зелени."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 204,
+        "protein_g": 10,
+        "fat_g": 12.2,
+        "carbs_g": 11
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1395221/1395221_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5092,8 +5502,13 @@
         "Выложите в форму слоями фарш и макароны, залейте соусом и посыпьте сыром.",
         "Запекайте под фольгой при 160 °C 20–30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 175,
+        "protein_g": 10,
+        "fat_g": 8,
+        "carbs_g": 16
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1173209/1173209_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5162,8 +5577,13 @@
         "Верните мясо, посолите, добавьте специи и тушите под крышкой около часа.",
         "Добавьте нарезанные сливы и тушите ещё 15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 133,
+        "protein_g": 15.58,
+        "fat_g": 4.82,
+        "carbs_g": 5.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1430604/1430604_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5248,8 +5668,13 @@
         "Сделайте пюре из отварного картофеля со сливочным маслом, горячим молоком и петрушкой.",
         "Выложите в форму начинку, сверху пюре и запекайте при 200 °C 25–30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 120,
+        "protein_g": 7.3,
+        "fat_g": 7.1,
+        "carbs_g": 7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1444296/1444296_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5315,8 +5740,13 @@
         "Влейте остальные сливки и бульон, доведите до кипения и прогрейте на среднем огне.",
         "Снимите с огня и добавьте листья базилика."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 167.5,
+        "protein_g": 8.2,
+        "fat_g": 13.7,
+        "carbs_g": 2.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1713660/1713660_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5376,8 +5806,13 @@
         "На оставшемся масле прогрейте рис, добавьте соевый соус, уксус и горошек и готовьте 1 минуту.",
         "Верните курицу с овощами, перемешайте и прогрейте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 176.7,
+        "protein_g": 8.7,
+        "fat_g": 6.5,
+        "carbs_g": 20.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1708934/1708934_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5437,8 +5872,13 @@
         "Обваляйте каждый кусок в муке, яйце и сухарях.",
         "Обжарьте шницели на разогретой сковороде с маслом с двух сторон до золотистой корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 176.2,
+        "protein_g": 16.9,
+        "fat_g": 5,
+        "carbs_g": 15.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1685247/1685247_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5491,8 +5931,13 @@
         "Выложите в форму 23 × 33 см и запекайте с маринадом при 220 °C 30 минут.",
         "Переверните куски, посыпьте зелёным луком и запекайте ещё 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 184.7,
+        "protein_g": 14.7,
+        "fat_g": 12.7,
+        "carbs_g": 2.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1685257/1685257_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5545,8 +5990,13 @@
         "Запекайте при 190 °C около 30 минут, поливая соком каждые 10 минут, до 74 °C внутри.",
         "Подавайте, полив соком и посыпав петрушкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 196,
+        "protein_g": 14.2,
+        "fat_g": 14.9,
+        "carbs_g": 1.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1684481/1684481_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5612,8 +6062,13 @@
         "Слейте воду с гречки, положите крупу в сковороду, посолите, влейте 50 мл горячей воды и тушите под крышкой 7 минут.",
         "Дайте настояться минимум 10 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 141.3,
+        "protein_g": 10.4,
+        "fat_g": 3.4,
+        "carbs_g": 17.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1681313/1681313_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5669,8 +6124,13 @@
         "Срежьте верхушки перцев, удалите семена и наполните начинкой.",
         "Выложите перцы в форму, залейте измельчёнными томатами и тушите 30–40 минут до мягкости."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 55.8,
+        "protein_g": 4.6,
+        "fat_g": 1.4,
+        "carbs_g": 6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1681286/1681286_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5734,8 +6194,13 @@
         "Смешайте начинку с половиной тёртого сыра и сметаной.",
         "Разложите начинку на филе, посыпьте оставшимся сыром и запекайте при 180 °C 20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 136.6,
+        "protein_g": 17.1,
+        "fat_g": 7.2,
+        "carbs_g": 0.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1655679/1655679_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5799,8 +6264,13 @@
         "Запекайте при 200 °C около 15 минут, до 74 °C внутри.",
         "Подавайте с пастой, в булочке или с любым гарниром."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 123.8,
+        "protein_g": 20.4,
+        "fat_g": 3.1,
+        "carbs_g": 3.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1643930/1643930_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5869,8 +6339,13 @@
         "Влейте кокосовые сливки и тушите под крышкой на слабом огне 10–15 минут.",
         "Посолите, поперчите и подавайте с рисом или лепёшками."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 162.4,
+        "protein_g": 13,
+        "fat_g": 11.2,
+        "carbs_g": 2.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1643765/1643765_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5935,8 +6410,13 @@
         "Сформируйте котлеты и обваляйте в сухарях.",
         "Обжарьте на сковороде или готовьте в аэрогриле при 180 °C по 10 и 8–10 минут с каждой стороны."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 117.4,
+        "protein_g": 13.4,
+        "fat_g": 4.8,
+        "carbs_g": 5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1641241/1641241_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -5996,8 +6476,13 @@
         "Налейте на дно чаши аэрогриля полстакана воды и готовьте крылья при 190 °C около 15 минут.",
         "Обмажьте крылья медовым соусом и запекайте при 220 °C около 5 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 157.5,
+        "protein_g": 12,
+        "fat_g": 10.8,
+        "carbs_g": 2.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1560546/1560546_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6061,8 +6546,13 @@
         "Очистите печень от плёнок, добавьте к овощам, посолите, поперчите и обжарьте на сильном огне до готовности.",
         "По желанию влейте коньяк и томите под крышкой 5 минут. Подавайте с пюре."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 157.9,
+        "protein_g": 9.64,
+        "fat_g": 7,
+        "carbs_g": 14.18
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1531078/1531078_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6127,8 +6617,13 @@
         "Добавьте нарезанные томаты, нут и курагу соломкой, залейте бульоном и томатным соком.",
         "Доведите до кипения, верните курицу и запекайте под крышкой при 180 °C 45 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 179,
+        "protein_g": 9.98,
+        "fat_g": 11.5,
+        "carbs_g": 8.94
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1521245/1521245_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6189,8 +6684,13 @@
         "Смешайте мелко нарезанные помидоры и лук с оливковым маслом, солью и перцем.",
         "Подавайте курицу с кускусом, сальсой и дольками лимона."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 115,
+        "protein_g": 9.6,
+        "fat_g": 5.1,
+        "carbs_g": 7.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1345713/1345713_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6246,8 +6746,13 @@
         "Обваляйте курицу в муке, яйце и хлопьях.",
         "Выпекайте на смазанном противне при 180 °C 18–20 минут. Можно заморозить и хранить до 2 месяцев."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 176,
+        "protein_g": 16,
+        "fat_g": 3.1,
+        "carbs_g": 15.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1365636/1365636_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6307,8 +6812,13 @@
         "Смешайте фарш с овощами, яйцами и специями и сформируйте котлеты.",
         "Запеките при 180 °C 40 минут или обжарьте под крышкой по 8 минут с каждой стороны. Котлеты можно заморозить и хранить до 2 месяцев."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 130,
+        "protein_g": 14,
+        "fat_g": 6,
+        "carbs_g": 3.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1365561/1365561_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6385,8 +6895,13 @@
         "Влейте ложку соуса и карамелизуйте около минуты, затем остальной соус — ещё 1–2 минуты.",
         "Вмешайте базилик, через 15–20 секунд снимите с огня. Подавайте с рисом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 192.8,
+        "protein_g": 11.1,
+        "fat_g": 10.5,
+        "carbs_g": 13.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1708375/1708375_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6450,8 +6965,13 @@
         "Натрите обсушенные бёдра смесью масла, соли и специй.",
         "Положите курицу на сливы и запекайте около 30 минут до хрустящей корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 208,
+        "protein_g": 8.82,
+        "fat_g": 10.78,
+        "carbs_g": 21.03
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1430707/1430707_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6503,8 +7023,13 @@
         "Сбрызните лимонным соком и маслом.",
         "Запекайте в аэрогриле 25 минут при 250 °C."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 158.81,
+        "protein_g": 16.21,
+        "fat_g": 9.64,
+        "carbs_g": 2.35
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1459391/1459391_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6561,8 +7086,13 @@
         "Обжарьте креветки по 2 минуты с каждой стороны.",
         "Влейте соевый соус, перемешайте и жарьте 1 минуту. Подавайте с рисом или лапшой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 113.5,
+        "protein_g": 11.7,
+        "fat_g": 5.6,
+        "carbs_g": 4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1712718/1712718_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6627,8 +7157,13 @@
         "Влейте вино и уварите на треть, верните креветки, добавьте воду от пасты и доведите креветки до готовности.",
         "Снимите с огня, добавьте базилик, сливочное масло, лимонный сок и пасту и перемешайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 155.8,
+        "protein_g": 9.6,
+        "fat_g": 6.2,
+        "carbs_g": 15.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1705695/1705695_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6704,8 +7239,13 @@
         "Распределите сырную смесь по рыбе и запекайте ещё 8–10 минут.",
         "Обжарьте шпинат на оливковом масле 20–30 секунд, приправьте и посыпьте сыром. Подавайте с рыбой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 162,
+        "protein_g": 14.7,
+        "fat_g": 11.1,
+        "carbs_g": 0.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1705677/1705677_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6766,8 +7306,13 @@
         "Выложите в смазанную форму слоями картофель, начинку и тёртый сыр.",
         "Запекайте при 180 °C 15–20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 118.2,
+        "protein_g": 9.1,
+        "fat_g": 5,
+        "carbs_g": 9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1671901/1671901_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6831,8 +7376,13 @@
         "Выложите в смазанную форму слоями пасту, брокколи и сёмгу.",
         "Залейте смесью яйца, молока, тёртого сыра и мускатного ореха и запекайте при 220 °C 30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 186.6,
+        "protein_g": 10.3,
+        "fat_g": 10.8,
+        "carbs_g": 11.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1672070/1672070_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6896,8 +7446,13 @@
         "Выложите на пергамент кольца лимона, сверху филе, вокруг — овощи, горошек и черри.",
         "Полейте винной смесью, заверните пергамент конвертом и запекайте 15–20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 73,
+        "protein_g": 8.1,
+        "fat_g": 2.3,
+        "carbs_g": 3.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1387234/1387234_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6941,8 +7496,13 @@
         "Сварите яйцо пашот: влейте его в воронку слабо кипящей воды и варите 3–4 минуты.",
         "Разберите рыбу на кусочки, смешайте с рисом и горошком и подавайте с яйцом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 136.5,
+        "protein_g": 12.5,
+        "fat_g": 3.4,
+        "carbs_g": 14.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1345759/1345759_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -6998,8 +7558,13 @@
         "Бланшируйте брокколи 2–3 минуты.",
         "Подавайте стейк с песто, картофелем и брокколи."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 139,
+        "protein_g": 11,
+        "fat_g": 8.2,
+        "carbs_g": 6.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1345702/1345702_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7059,8 +7624,13 @@
         "Обжарьте креветки на оставшемся масле с солью и перцем.",
         "Смешайте орзо с креветками и тёртым пармезаном, сбрызните лимонным соком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 179,
+        "protein_g": 10.2,
+        "fat_g": 8.8,
+        "carbs_g": 14.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1361166/1361166_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7107,8 +7677,13 @@
         "Выложите в форму, посыпьте орегано, залейте сливками и посыпьте тёртым сыром.",
         "Запекайте при 180 °C около 15 минут. Подавайте с овощным салатом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 183,
+        "protein_g": 20,
+        "fat_g": 10,
+        "carbs_g": 1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/67521/67521_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7163,8 +7738,13 @@
         "Положите на филе рубленые травы и колечки помидора, полейте оливковым маслом.",
         "Плотно заверните в фольгу и запекайте при 190 °C 20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 149,
+        "protein_g": 19,
+        "fat_g": 7,
+        "carbs_g": 1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/67516/67516_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7220,8 +7800,13 @@
         "Положите рыбу, сверху остальной лук, дольки томатов и кружки лимона, посолите и поперчите.",
         "Запекайте ещё 15–20 минут. Подавайте с долькой лимона."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 170,
+        "protein_g": 12,
+        "fat_g": 10,
+        "carbs_g": 8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/549538/549538_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7295,8 +7880,13 @@
         "Прогрейте томаты с солью, сахаром и разведённым крахмалом, добавьте сельдерей и сметану.",
         "Залейте тефтели соусом и запекайте при 180 °C около 10 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 142,
+        "protein_g": 9,
+        "fat_g": 5,
+        "carbs_g": 16
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/433476/433476_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7379,8 +7969,13 @@
         "Измельчите сельдерей в пюре с горячим молоком и сливочным маслом.",
         "Подавайте рыбу с пюре и соусом из соевого соуса и лимонного сока."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 188,
+        "protein_g": 13,
+        "fat_g": 11,
+        "carbs_g": 9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/589641/589641_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7440,8 +8035,13 @@
         "Положите рыбу на фольгу, полейте маслом, посыпьте орегано и выложите сверху овощи.",
         "Заверните фольгу и запекайте при 180 °C около 25 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 153,
+        "protein_g": 13,
+        "fat_g": 13,
+        "carbs_g": 2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/411312/411312_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7485,8 +8085,13 @@
         "Плотно утрамбуйте в форму и охладите 30–60 минут.",
         "Нарежьте прямоугольниками и обжарьте с двух сторон до хрустящей корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 267.5,
+        "protein_g": 4.6,
+        "fat_g": 4.9,
+        "carbs_g": 51.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1527939/1527939_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7543,8 +8148,13 @@
         "Влейте вино и выпарите.",
         "Подливайте бульон понемногу с тимьяном и варите, помешивая, до готовности крупы; посолите."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 110.4,
+        "protein_g": 3.7,
+        "fat_g": 5.9,
+        "carbs_g": 10.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1699953/1699953_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7583,8 +8193,13 @@
         "Жарьте 20 минут при 200 °C, перевернув через 12 минут.",
         "Посолите и посыпьте тёртым пармезаном. Подавайте с соусом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 257.5,
+        "protein_g": 6.82,
+        "fat_g": 16.36,
+        "carbs_g": 21.68
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1459508/1459508_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7665,8 +8280,13 @@
         "Добавьте птитим, остаток оливкового масла, пармезан, зелень, сливочное масло и тимьян.",
         "Обжарьте креветки с двух сторон, посолите, поперчите и выложите на птитим."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 300.1,
+        "protein_g": 10.3,
+        "fat_g": 19.8,
+        "carbs_g": 18
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1448939/1448939_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7727,8 +8347,13 @@
         "Влейте овсяное молоко, приправьте и тушите 5–7 минут до загустения.",
         "Подавайте картофель с грибным соусом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 89.4,
+        "protein_g": 1.6,
+        "fat_g": 4.2,
+        "carbs_g": 11.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1616363/1616363_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7792,8 +8417,13 @@
         "Замочите белые грибы на 20–30 минут и нарежьте; обжарьте с соломкой из второй луковицы, моркови и остатков капусты — это подушка.",
         "Заверните начинку в листья, уложите на подушку, залейте водой до середины и тушите под крышкой 10 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 53.9,
+        "protein_g": 1.5,
+        "fat_g": 3.8,
+        "carbs_g": 3.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1616318/1616318_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7869,8 +8499,13 @@
         "Сформируйте котлеты и обваляйте в сухарях.",
         "Обжарьте с двух сторон до золотистости и томите под крышкой на минимальном огне 15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 123.8,
+        "protein_g": 3.95,
+        "fat_g": 3.6,
+        "carbs_g": 20.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1527902/1527902_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7926,8 +8561,13 @@
         "Смешайте тёртый картофель с мелко нашинкованной капустой, укропом и специями, добавьте размятый запечённый картофель.",
         "Сформируйте котлеты, по желанию обваляйте в сухарях и обжарьте с двух сторон."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 186.5,
+        "protein_g": 3.23,
+        "fat_g": 2.21,
+        "carbs_g": 19.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1526572/1526572_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -7991,8 +8631,13 @@
         "Добавьте специи и овсяную муку и вымесите.",
         "Сформируйте котлеты, обваляйте в сухарях и обжарьте с двух сторон, затем томите под крышкой 15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 117.2,
+        "protein_g": 3.05,
+        "fat_g": 2.71,
+        "carbs_g": 20.81
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1526020/1526020_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8061,8 +8706,13 @@
         "Залейте смесью шрирачи и терияки и глазируйте на слабом огне.",
         "Подавайте с морковью, кунжутом и кинзой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 152.4,
+        "protein_g": 11.3,
+        "fat_g": 10,
+        "carbs_g": 4.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1512545/1512545_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8118,8 +8768,13 @@
         "Смешайте кабачки с луком, зеленью, раскрошенной фетой и яйцами.",
         "Запекайте в смазанной форме при 190 °C 30–40 минут, через 20–25 минут посыпав тёртой гаудой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 130,
+        "protein_g": 6.5,
+        "fat_g": 10,
+        "carbs_g": 4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1361285/1361285_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8179,8 +8834,13 @@
         "Разделите пюре на 8 частей, сформируйте лодочки, положите по ложке начинки и защипните.",
         "Обваляйте в сухарях и обжарьте до золотистой корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 147.3,
+        "protein_g": 1.9,
+        "fat_g": 9.4,
+        "carbs_g": 13.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1565932/1565932_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8224,8 +8884,13 @@
         "Отварите пасту по инструкции.",
         "Разомните фету с помидорами в соус, смешайте с пастой и украсьте зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 192,
+        "protein_g": 7.4,
+        "fat_g": 6.3,
+        "carbs_g": 24.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1355594/1355594_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8285,8 +8950,13 @@
         "Срежьте грубые концы спаржи, варите 2–3 минуты в подсоленной воде, охладите в ледяной воде и обсушите.",
         "Сбрызните спаржу оливковым маслом и посыпьте гремолатой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 133.6,
+        "protein_g": 3,
+        "fat_g": 7.3,
+        "carbs_g": 13.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1596333/1596333_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8354,8 +9024,13 @@
         "Добавьте овощную смесь, мисо, соевый соус, кольца чили и сахар; при необходимости ¼ стакана воды.",
         "Добавьте нарезанные листья романо, обжарьте 1 минуту, смешайте с лапшой и подавайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 172.5,
+        "protein_g": 5.6,
+        "fat_g": 5.4,
+        "carbs_g": 25.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1715401/1715401_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8416,8 +9091,13 @@
         "Сформируйте лепёшки, положите начинку, закройте в зразы и обваляйте в сухарях.",
         "Обжарьте со всех сторон до золотистой корочки."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 321.7,
+        "protein_g": 9.9,
+        "fat_g": 13.7,
+        "carbs_g": 39.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1681422/1681422_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8481,8 +9161,13 @@
         "Смешайте зажарку с картофелем, яйцом и мукой и сформируйте 6 котлеток.",
         "Обжарьте драники на растительном масле. Подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 90.3,
+        "protein_g": 2,
+        "fat_g": 3.5,
+        "carbs_g": 12.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1573008/1573008_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8551,8 +9236,13 @@
         "Выньте мякоть баклажанов, оставив стенки 0,5 см, нарежьте и смешайте с овощами и булгуром.",
         "Наполните лодочки и запекайте при 180 °C 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 94,
+        "protein_g": 2.5,
+        "fat_g": 4,
+        "carbs_g": 12.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1418664/1418664_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8612,8 +9302,13 @@
         "Сформируйте котлеты примерно по 80 г и обваляйте в муке или сухарях.",
         "Обжарьте с двух сторон и доведите под крышкой на слабом огне 5–6 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 284,
+        "protein_g": 13.6,
+        "fat_g": 3.6,
+        "carbs_g": 49
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1508913/1508913_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8678,8 +9373,13 @@
         "Потушите оставшуюся зажарку с томатами 10 минут.",
         "Уложите перцы в соус и тушите под крышкой на слабом огне 20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 143,
+        "protein_g": 7.7,
+        "fat_g": 1,
+        "carbs_g": 27
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1509700/1509700_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8735,8 +9435,13 @@
         "Вылейте яйца в смазанную форму, добавьте овощи и запекайте при 180 °C до готовности.",
         "Посыпьте зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 129.9,
+        "protein_g": 8.1,
+        "fat_g": 9.4,
+        "carbs_g": 2.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1548216/1548216_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8809,8 +9514,13 @@
         "Обжарьте оставшийся лук с чесноком, добавьте томаты, соль и травы и тушите 10 минут.",
         "Заверните начинку в листья, уложите в соус и томите под крышкой 40 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 130,
+        "protein_g": 7.7,
+        "fat_g": 1,
+        "carbs_g": 23
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1511116/1511116_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8862,8 +9572,13 @@
         "Соберите салат слоями: картофель, морковь, селёдка, снова картофель и морковь, яйца, свёкла; каждый слой, кроме селёдки, смажьте майонезом.",
         "Уберите в холодильник на несколько часов и украсьте зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 165,
+        "protein_g": 6,
+        "fat_g": 12,
+        "carbs_g": 8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/378246/378246_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8924,8 +9639,13 @@
         "Выложите оставшийся картофель, морковь и белки, промазывая майонезом, сверху — желтки.",
         "Охладите 1–2 часа и украсьте зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 163.9,
+        "protein_g": 5.95,
+        "fat_g": 11.79,
+        "carbs_g": 7.36
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1361603/1361603_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -8976,8 +9696,13 @@
         "Смешайте яйца, огурцы и кукурузу без жидкости, посолите и поперчите.",
         "Перед подачей добавьте рубленую зелень и заправьте греческим йогуртом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 78.3,
+        "protein_g": 4.3,
+        "fat_g": 3.4,
+        "carbs_g": 7.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1624045/1624045_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9057,8 +9782,13 @@
         "Остудите грибы и смешайте с морковью по-корейски, кимчи и микрозеленью.",
         "Заправьте смесью соевого соуса и кунжутного масла."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 79.9,
+        "protein_g": 1.6,
+        "fat_g": 6.5,
+        "carbs_g": 3.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1618920/1618920_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9118,8 +9848,13 @@
         "Смешайте овощи с греческим йогуртом и горчицей.",
         "Добавьте запечённую пасту и сразу подавайте, пока она хрустит."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 119,
+        "protein_g": 5.5,
+        "fat_g": 1.4,
+        "carbs_g": 20.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1586124/1586124_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9179,8 +9914,13 @@
         "Смешайте кунжутное масло, соевый соус и специи.",
         "Соедините всё, полейте заправкой и сразу подавайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 61.8,
+        "protein_g": 3.4,
+        "fat_g": 3.9,
+        "carbs_g": 3.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1565925/1565925_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9244,8 +9984,13 @@
         "Смешайте всё в салатнице, посолите, поперчите и добавьте раскрошенную фету.",
         "Заправьте смесью оливкового масла, лимонного сока и уксуса."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 94.79,
+        "protein_g": 5.48,
+        "fat_g": 3.48,
+        "carbs_g": 10.64
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1521264/1521264_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9309,8 +10054,13 @@
         "Смешайте курицу, фасоль, сыр, кукурузу, огурцы, петрушку и сухарики.",
         "Заправьте йогуртом с соевым соусом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 156,
+        "protein_g": 10.97,
+        "fat_g": 4.29,
+        "carbs_g": 19.34
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1454716/1454716_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9381,8 +10131,13 @@
         "Мелко нарежьте курицу, помидор и перец, порубите лук, выдавите чеснок.",
         "Смешайте всё с грибами, заправьте майонезом и украсьте зеленью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 84.41,
+        "protein_g": 4.43,
+        "fat_g": 5.99,
+        "carbs_g": 2.89
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1454653/1454653_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9438,8 +10193,13 @@
         "Нарежьте курицу, огурцы и чернослив толстой соломкой.",
         "Разбавьте майонез несколькими ложками бульона, заправьте салат, посолите и перемешайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 141.27,
+        "protein_g": 5.95,
+        "fat_g": 8.42,
+        "carbs_g": 10.92
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1454606/1454606_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9483,8 +10243,13 @@
         "Смешайте яйца, лук и огурцы с майонезом, сверху выложите кусочки печени трески.",
         "Перед подачей украсьте зеленью и черри."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 263,
+        "protein_g": 11.1,
+        "fat_g": 21.1,
+        "carbs_g": 1.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1365726/1365726_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9554,8 +10319,13 @@
         "Разрежьте пополам яйца и черри, язык нарежьте соломкой.",
         "Выложите соус в центр тарелки, на него лук и квашеную капусту, вокруг — остальное. Украсьте петрушкой и подавайте, пока картофель тёплый."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 162.7,
+        "protein_g": 4.8,
+        "fat_g": 12.9,
+        "carbs_g": 6.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1654550/1654550_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9619,8 +10389,13 @@
         "Положите на дно банки лавровый лист, чеснок и мяту.",
         "Плотно утрамбуйте капусту, залейте соком и уберите в холодильник."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 34,
+        "protein_g": 1.9,
+        "fat_g": 0.4,
+        "carbs_g": 5.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1658044/1658044_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9676,8 +10451,13 @@
         "Мелко нарежьте лук, оливки и укроп.",
         "Смешайте всё, посолите, поперчите и заправьте соусом тартар. Подавайте тёплым или охлаждённым."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 148,
+        "protein_g": 11,
+        "fat_g": 9,
+        "carbs_g": 8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/408289/408289_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9733,8 +10513,13 @@
         "Взбейте масло, мёд и уксус для заправки.",
         "Выложите салатный микс, сыр, бекон и инжир, полейте заправкой и посыпьте орехами."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 289,
+        "protein_g": 8,
+        "fat_g": 25.8,
+        "carbs_g": 6.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1384642/1384642_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9798,8 +10583,13 @@
         "Смешайте сметану с солью и перцем.",
         "Заправьте салат сметаной и посыпьте петрушкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 168.2,
+        "protein_g": 7,
+        "fat_g": 14.3,
+        "carbs_g": 2.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1565953/1565953_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9863,8 +10653,13 @@
         "Заправьте овощи оливковым маслом, уксусом и солью.",
         "Покрошите сверху фету и украсьте маслинами и петрушкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 117,
+        "protein_g": 2.1,
+        "fat_g": 7.1,
+        "carbs_g": 4.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1327946/1327946_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9928,8 +10723,13 @@
         "Смешайте йогурт с горчицей, солью и перцем.",
         "Заправьте салат и охладите хотя бы час. Подавайте на листьях романо."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 121,
+        "protein_g": 2.1,
+        "fat_g": 6.1,
+        "carbs_g": 10.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1327909/1327909_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -9984,8 +10784,13 @@
         "Смешайте сметану, мёд, соевый соус, соль, перец и горчицу.",
         "Заправьте яйца и посыпьте зелёным луком."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 160,
+        "protein_g": 10,
+        "fat_g": 12,
+        "carbs_g": 3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1281734/1281734_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10037,8 +10842,13 @@
         "Нарежьте помидоры дольками, лук полукольцами, порвите базилик.",
         "Отожмите хлеб, смешайте с овощами, посолите, поперчите и заправьте оливковым маслом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 168,
+        "protein_g": 3,
+        "fat_g": 8,
+        "carbs_g": 21
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1327844/1327844_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10099,8 +10909,13 @@
         "Выложите в форму 35 × 20 см и выпекайте при 180 °C 35–40 минут.",
         "Смешайте сгущёнку с лимонным соком, полейте остывший корж и нарежьте полосками."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 344,
+        "protein_g": 5.5,
+        "fat_g": 15.2,
+        "carbs_g": 46
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1718006/1718006_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10181,8 +10996,13 @@
         "Выпекайте в смазанной форме при 160 °C около часа и остудите.",
         "Взбейте кокосовые сливки с сахарной пудрой, покройте кекс кремом и украсьте морковью."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 330.5,
+        "protein_g": 2.7,
+        "fat_g": 15.1,
+        "carbs_g": 45.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1690968/1690968_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10222,8 +11042,13 @@
         "Положите джем на широкий край и сверните рогалики.",
         "Выпекайте на смазанном противне при 200 °C около 15 минут, по желанию посыпьте сахарной пудрой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 331.2,
+        "protein_g": 5.4,
+        "fat_g": 16.6,
+        "carbs_g": 39.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1690043/1690043_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10287,8 +11112,13 @@
         "Раскатайте половину теста, вырежьте основы, выложите томатный соус, орегано, колбасу и сыр.",
         "Накройте вырезанными из второй половины крышками, защипните края и выпекайте при 180 °C 15–20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 332.4,
+        "protein_g": 9.7,
+        "fat_g": 21.1,
+        "carbs_g": 25.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1687928/1687928_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10340,8 +11170,13 @@
         "Смажьте бортики желтком, посыпьте миндалём и запекайте при 180 °C 20 минут.",
         "По желанию полейте мёдом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 206.7,
+        "protein_g": 6.7,
+        "fat_g": 14.3,
+        "carbs_g": 12.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1662379/1662379_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10398,8 +11233,13 @@
         "Выложите в смазанную форму слоями творожную массу и тонко нарезанные яблоки, начиная и заканчивая творогом.",
         "Выпекайте при 180 °C около 40 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 160.7,
+        "protein_g": 9.4,
+        "fat_g": 7,
+        "carbs_g": 14.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1658785/1658785_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10488,8 +11328,13 @@
         "Разделите на шарики по 75 г, положите по 40–50 г начинки и защипните.",
         "Обжарьте пирожки на масле с двух сторон."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 238.7,
+        "protein_g": 6.1,
+        "fat_g": 13.9,
+        "carbs_g": 22.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1654587/1654587_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10575,8 +11420,13 @@
         "Скрутите бантики, дайте подойти 20–30 минут и выпекайте при 180 °C 25–30 минут.",
         "Смажьте горячие булочки сиропом из сахара и воды."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 336,
+        "protein_g": 6.1,
+        "fat_g": 14,
+        "carbs_g": 46.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1650609/1650609_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10629,8 +11479,13 @@
         "Вылейте в форму и готовьте в аэрогриле при 160 °C 30–35 минут.",
         "Остудите в форме 5–10 минут и переложите на решётку."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 277,
+        "protein_g": 5.1,
+        "fat_g": 10.5,
+        "carbs_g": 40.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1639744/1639744_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10695,8 +11550,13 @@
         "Выложите тесто в форму, сверху положите половинки третьего банана срезом вверх.",
         "Выпекайте в аэрогриле при 160 °C 40–50 минут, остудите в форме 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 246.6,
+        "protein_g": 4.6,
+        "fat_g": 7.7,
+        "carbs_g": 39.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1638720/1638720_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10765,8 +11625,13 @@
         "Разделите тесто на 8 частей, заверните в каждую замороженную начинку и скатайте шарики.",
         "Выпекайте при 180 °C 30–35 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 138.9,
+        "protein_g": 5.7,
+        "fat_g": 16.2,
+        "carbs_g": 34.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1642849/1642849_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10827,8 +11692,13 @@
         "Распределите тесто по форме с бортиками и охладите ещё 15 минут.",
         "Вылейте творожную массу, разложите землянику, посыпьте крошкой и выпекайте при 180 °C 40–45 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 250,
+        "protein_g": 4,
+        "fat_g": 7,
+        "carbs_g": 35
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1658023/1658023_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10881,8 +11751,13 @@
         "Из оставшегося теста сделайте 5 шариков с начинкой и выложите в центр, украсьте жгутиками и смажьте яйцом.",
         "Выпекайте при 180 °C 40–45 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 250.7,
+        "protein_g": 9.4,
+        "fat_g": 9.3,
+        "carbs_g": 32.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1660326/1660326_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -10943,8 +11818,13 @@
         "Взбейте творог с оставшимся сахаром и сливками и вмешайте смородину.",
         "Выложите начинку на корж и выпекайте 40 минут при 180 °C, остудите в форме."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 230.6,
+        "protein_g": 7,
+        "fat_g": 10,
+        "carbs_g": 27.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1657128/1657128_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11000,8 +11880,13 @@
         "Разложите сверху кусочки форели и сыра.",
         "Залейте смесью яиц, молока, соли и перца и запекайте при 180 °C 1 час."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 109,
+        "protein_g": 5.3,
+        "fat_g": 8.2,
+        "carbs_g": 3.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1662289/1662289_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11053,8 +11938,13 @@
         "Соедините с манной смесью, просейте муку с разрыхлителем и перемешайте.",
         "Выпекайте в смазанной форме при 180 °C 30–35 минут и посыпьте сахарной пудрой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 273,
+        "protein_g": 6.7,
+        "fat_g": 3.5,
+        "carbs_g": 53.3
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1437663/1437663_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11123,8 +12013,13 @@
         "Разделите тесто на 16 частей, тонко раскатайте, выложите начинку на половину и защипните.",
         "Жарьте на сухой сковороде и смажьте горячие лепёшки сливочным маслом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 192,
+        "protein_g": 3.4,
+        "fat_g": 8.2,
+        "carbs_g": 26.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1394398/1394398_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11188,8 +12083,13 @@
         "Смешайте вишню с сахаром, влейте разведённый водой крахмал и уварите до загустения.",
         "Выложите в смазанную форму 25 см творожную массу и вишню, посыпьте крошкой и выпекайте при 180 °C 35–40 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 216.7,
+        "protein_g": 5.9,
+        "fat_g": 8.5,
+        "carbs_g": 29
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1644371/1644371_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11225,8 +12125,13 @@
         "Варите на медленном огне 5–7 минут с момента закипания, помешивая, затем полностью остудите под крышкой.",
         "Повторите цикл ещё два раза и разлейте горячее варенье в стерилизованную банку."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 190,
+        "protein_g": 0.8,
+        "fat_g": 0.4,
+        "carbs_g": 45.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1658069/1658069_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11258,8 +12163,13 @@
         "Доведите до кипения, снимите пену, варите 5 минут и остудите.",
         "Повторите варку ещё два раза по 5 минут и разлейте горячим по стерилизованным банкам."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 221,
+        "protein_g": 0,
+        "fat_g": 0.2,
+        "carbs_g": 54.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1653572/1653572_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11295,8 +12205,13 @@
         "Снова вскипятите сироп с яблоками и варите 5 минут, затем откиньте на сито.",
         "Сушите яблоки в духовке при 50 °C 8 часов и остудите с приоткрытой дверцей."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 152.6,
+        "protein_g": 0,
+        "fat_g": 0.2,
+        "carbs_g": 37.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1653517/1653517_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11332,8 +12247,13 @@
         "Распределите массу слоем 0,5–0,7 см на смазанном пергаменте и сушите при 60–70 °C с приоткрытой дверцей 4–5 часов.",
         "Сверните пласты в рулоны и храните в закрытом контейнере."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 78.9,
+        "protein_g": 0,
+        "fat_g": 0.8,
+        "carbs_g": 17.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1652605/1652605_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11394,8 +12314,13 @@
         "Разложите тесто в формочки чуть больше чем наполовину и посыпьте миндалём.",
         "Выпекайте в аэрогриле при 150 °C 20 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 282.4,
+        "protein_g": 8.1,
+        "fat_g": 12.6,
+        "carbs_g": 34.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1636937/1636937_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11452,8 +12377,13 @@
         "Распределите смесь по сливам и полейте растопленным маслом.",
         "Выпекайте при 175 °C около 40 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 280.8,
+        "protein_g": 1.9,
+        "fat_g": 12.3,
+        "carbs_g": 40.4
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1631551/1631551_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11538,8 +12468,13 @@
         "Смажьте корж джемом, распределите миндальную начинку и выложите дольки абрикосов.",
         "Выпекайте при 180 °C 25–30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 302.9,
+        "protein_g": 3.9,
+        "fat_g": 19.1,
+        "carbs_g": 28.7
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1625068/1625068_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11591,8 +12526,13 @@
         "Смажьте лаваш смесью яйца и молока, выложите начинку на край и плотно сверните рулеты.",
         "Уложите швом вниз, смажьте верх и выпекайте при 180 °C 10–15 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 161.9,
+        "protein_g": 3.3,
+        "fat_g": 1.5,
+        "carbs_g": 33.6
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1609414/1609414_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11648,8 +12588,13 @@
         "Раскатайте тесто, вырежьте кружки, положите начинку и слепите вареники.",
         "Варите порциями в подсоленной воде 3 минуты после всплытия. Подавайте со сметаной."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 182.7,
+        "protein_g": 3.6,
+        "fat_g": 3.1,
+        "carbs_g": 35
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1579145/1579145_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11713,8 +12658,13 @@
         "Вмешайте сырое яйцо, изюм и курагу.",
         "Выложите в смазанную и посыпанную сухарями форму и запекайте при 180 °C полчаса."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 169.1,
+        "protein_g": 5.8,
+        "fat_g": 4.3,
+        "carbs_g": 26.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1671998/1671998_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11775,8 +12725,13 @@
         "Вмешайте белки, взбитые со щепоткой соли.",
         "Выпекайте в смазанной форме при 180 °C 30 минут, остудите и посыпьте сахарной пудрой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 117.2,
+        "protein_g": 3.7,
+        "fat_g": 3.4,
+        "carbs_g": 17.8
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1671931/1671931_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11832,8 +12787,13 @@
         "Разогрейте масло, нарежьте колбаску теста кусочками и скатайте шарики.",
         "Жарьте во фритюре 3–4 минуты, обсушите на салфетке и посыпьте сахарной пудрой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 273,
+        "protein_g": 8.4,
+        "fat_g": 11.8,
+        "carbs_g": 33.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/907310/907310_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11873,8 +12833,13 @@
         "Добавьте молоко (можно растительное или йогурт).",
         "Взбивайте 30–40 секунд и сразу подавайте."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 41.9,
+        "protein_g": 1.4,
+        "fat_g": 0.8,
+        "carbs_g": 7.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1578095/1578095_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11910,8 +12875,13 @@
         "Опустите ягоды, после повторного закипания варите на слабом огне 4 минуты.",
         "Снимите с огня и настаивайте под крышкой 20–30 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 33.7,
+        "protein_g": 0.1,
+        "fat_g": 0.08,
+        "carbs_g": 8.1
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1577007/1577007_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -11975,8 +12945,13 @@
         "Добавьте яблоко, апельсин и лимонный сок, влейте гранатовый сок и подогрейте, не доводя до кипения.",
         "Настаивайте под крышкой минимум 30 минут, процедите и подсластите мёдом."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 67.5,
+        "protein_g": 0.7,
+        "fat_g": 0.4,
+        "carbs_g": 15.9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1413042/1413042_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -12020,8 +12995,13 @@
         "Добавьте мёд и залейте свежезаваренным зелёным чаем.",
         "Настаивайте под крышкой 6–8 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 75,
+        "protein_g": 0.4,
+        "fat_g": 0.2,
+        "carbs_g": 18.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1410141/1410141_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -12061,8 +13041,13 @@
         "В стакан кипятка или чёрного чая добавьте мяту, чайную ложку имбирного сока и 2 ст. л. малинового пюре.",
         "Для запаса заморозьте смесь в силиконовой форме порциями по 2,5 ст. л."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 53,
+        "protein_g": 0.8,
+        "fat_g": 0.3,
+        "carbs_g": 12.5
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1407761/1407761_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -12114,8 +13099,13 @@
         "Сложите облепиху, имбирь и специи в чайник, добавьте апельсиновый сок.",
         "Залейте кипятком и настаивайте 5 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 26,
+        "protein_g": 0.3,
+        "fat_g": 0.1,
+        "carbs_g": 6.2
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1407737/1407737_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -12158,8 +13148,13 @@
         "Взбейте 1–2 минуты до однородности.",
         "Подавайте с толстой трубочкой."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 102,
+        "protein_g": 3,
+        "fat_g": 5,
+        "carbs_g": 12
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1321013/1321013_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
@@ -12202,8 +13197,13 @@
         "Сложите розмарин, имбирь, апельсин и бруснику в чайник на 1 л и раздавите пестиком.",
         "Залейте 800 мл кипятка, добавьте мёд и настаивайте под крышкой 10 минут."
       ],
-      "nutrition": null,
-      "image_url": null,
+      "nutrition": {
+        "calories_kcal": 39.6,
+        "protein_g": 0.5,
+        "fat_g": 0.2,
+        "carbs_g": 9
+      },
+      "image_url": "https://vkusvill.ru/upload/resize/1409622/1409622_1200x836x90_c.webp",
       "source": {
         "type": "web",
         "site": "ВкусВилл, журнал «ЩИ»",
